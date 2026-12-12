@@ -1,6 +1,6 @@
 ---
 name: design-library
-description: Zugriff auf die gesammelte Design-Bibliothek — MotionSites-Bauanleitungen (708 von 911 Designs) und 21st.dev-Komponenten (4.150 von 11.403) liegen lokal. Einstieg fuer "bau mir <DesignName>", "such mir eine Komponente fuer X", "haben wir X?", Bestand/Luecken und Nachziehen. Auch fuer das GitHub-Repo amxn4/design-library.
+description: Bauanleitungen und fertige React-Komponenten liegen lokal — 708 MotionSites-Designs und ~20.000 Komponenten aus 156 Registries. PFLICHT vor jedem Seitenbau: erst hier nach Bauplan oder Bausteinen suchen, statt aus dem Kopf zu designen. Auch fuer "bau mir X", "bau ne Seite fuer Y", "gibt es was wie Z", Bestandspruefung und Repo-Pflege (amxn4/design-library).
 ---
 
 # Skill: design-library
@@ -9,8 +9,14 @@ EINE Bibliothek, zwei Quellen, ein Einstieg. Alles liegt unter `/workspace/desig
 
 ## Wann benutzen
 
-- **Immer zuerst**, wenn ein Design- oder Komponentenwunsch kommt („bau mir X", „gibt es eine
-  Hero mit Y", „kennst du was wie Z"). Nicht suchen, nicht raten — `find.py` fragen.
+**Regel: kein Seitenbau aus dem Kopf, solange hier etwas liegen koennte.**
+
+- **Immer zuerst** bei JEDEM Seiten-, Hero-, Sektions- oder Komponentenauftrag — auch bei
+  „bau mir einfach eine Seite fuer X", ohne dass ein MotionSites-Name fällt. Erst `find.py`
+  mit dem Thema (2–3 Begriffe), dann bauen: entweder nach gefundenem Bauplan oder mit
+  gefundenen Bausteinen.
+- Bei Namensnennung („AI Philosophy von motionsites", „das wie Living Portrait") sowieso.
+- Wenn geprueft werden soll, was da ist (`--stats`), oder wenn nachgezogen wird.
 - Wenn geprüft werden soll, was überhaupt da ist (`--stats`).
 - Wenn die Bibliothek nachgezogen oder das Repo aktualisiert werden soll.
 
@@ -55,6 +61,20 @@ Exit 0 = Treffer mit Datei, 2 = nichts, 3 = Bibliothek fehlt.
 - 21st: 7.253 Paare fehlen. 1.163 davon haben **keinen öffentlichen Weg** — nur über 21st
   selbst (Free-Account: 2 Kopien/Tag). Der Rest: `tools/21st-sweep.py` über Autoren-Domains.
 - Bei MotionSites zuerst `tools/motionsites-find.py` — es sagt, ob es frei oder paid ist.
+
+## Ablauf bei einem Seitenauftrag (verbindlich)
+
+1. Thema in 2–3 Suchlaeufen abklopfen: `find.py "<thema>"`, dann Varianten
+   (`--fulltext`, englische Begriffe, Synonyme).
+2. **Bauplan gefunden** → `motionsites/`-Datei lesen und danach bauen. Das ist der beste Fall:
+   Fonts, Farben, Sektionen und Abstaende sind vorgegeben.
+3. **Nur Bausteine gefunden** (`21st/`) → Komponenten als Grundlage nehmen, Rest eigenstaendig
+   bauen, Stack pruefen (React + Tailwind + shadcn noetig).
+4. **Nichts gefunden** → sagen, dass nichts liegt, und mit den naechsten Verwandten bauen —
+   nicht schweigen und nicht erfinden, es sei ein Original.
+
+Bei Schritt 2 und 3 die Lizenz mitdenken: MotionSites-Bauplaene sind Anleitungen (frei
+nachbaubar), 21st-Code ist fremder Code (MIT ueblich, Ausnahmen siehe unten).
 
 ## Wenn ein gewünschtes Design fehlt
 
