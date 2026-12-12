@@ -1,0 +1,19 @@
+"use client";
+// line-chart.tsx · ChartslibraryUI 1.8.0 · MIT License · Updating replaces this file: https://chartslibraryui.com/docs/upgrading
+
+import type { Row } from "./core/data";
+import type { ReactElement } from "react";
+import { SeriesChart, type SeriesChartProps } from "./core/series";
+
+export type LineChartProps<T extends object = Row> = SeriesChartProps<T>;
+
+/**
+ * Trends over time for one to four series. Missing values break the line (never interpolated).
+ *
+ * @example
+ * <LineChart data={rows} x="month" series={[{ key: "revenue", label: "Revenue" }]} format="currency" />
+ */
+export function LineChart<T extends object = Row>(props: LineChartProps<T>): ReactElement;
+export function LineChart(props: LineChartProps) {
+  return <SeriesChart kind="line" summaryName="line" {...props} />;
+}
