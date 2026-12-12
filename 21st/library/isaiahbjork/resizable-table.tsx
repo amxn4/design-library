@@ -1,0 +1,847 @@
+"use client";
+
+import { useState, useEffect, useMemo } from "react";
+import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
+import { useTheme } from "next-themes";
+import { Download, ChevronDown } from "lucide-react";
+import { Resizable } from "react-resizable";
+import "react-resizable/css/styles.css";
+import {
+  type BjorkTableThemeMode,
+  getBjorkSignalPalette,
+  getBjorkTablePalette,
+  useBjorkTableIsDark,
+} from "./table-theme";
+
+export interface Employee {
+  id: string;
+  name: string;
+  email: string;
+  department: string;
+  position: string;
+  salary: number;
+  hireDate: string;
+  status: "active" | "inactive" | "on-leave";
+  avatar?: string;
+}
+
+interface ResizableTableProps {
+  title?: string;
+  employees?: Employee[];
+  onEmployeeSelect?: (employeeId: string) => void;
+  onColumnResize?: (columnKey: string, newWidth: number) => void;
+  className?: string;
+  theme?: BjorkTableThemeMode;
+  enableAnimations?: boolean;
+}
+
+const defaultEmployees: Employee[] = [
+  {
+    id: "1",
+    name: "Sarah Chen",
+    email: "sarah.chen@company.com",
+    department: "Engineering",
+    position: "Senior Software Engineer",
+    salary: 125000,
+    hireDate: "2022-03-15",
+    status: "active"
+  },
+  {
+    id: "2",
+    name: "Michael Rodriguez",
+    email: "michael.rodriguez@company.com",
+    department: "Marketing",
+    position: "Marketing Manager",
+    salary: 95000,
+    hireDate: "2021-08-22",
+    status: "active"
+  },
+  {
+    id: "3",
+    name: "Emily Watson",
+    email: "emily.watson@company.com",
+    department: "Design",
+    position: "UX Designer",
+    salary: 88000,
+    hireDate: "2023-01-10",
+    status: "active"
+  },
+  {
+    id: "4",
+    name: "David Kim",
+    email: "david.kim@company.com",
+    department: "Engineering",
+    position: "Tech Lead",
+    salary: 145000,
+    hireDate: "2020-11-05",
+    status: "active"
+  },
+  {
+    id: "5",
+    name: "Lisa Anderson",
+    email: "lisa.anderson@company.com",
+    department: "HR",
+    position: "HR Director",
+    salary: 110000,
+    hireDate: "2019-06-12",
+    status: "on-leave"
+  },
+  {
+    id: "6",
+    name: "James Mitchell",
+    email: "james.mitchell@company.com",
+    department: "Sales",
+    position: "Sales Director",
+    salary: 130000,
+    hireDate: "2021-02-28",
+    status: "active"
+  },
+  {
+    id: "7",
+    name: "Jennifer Lee",
+    email: "jennifer.lee@company.com",
+    department: "Finance",
+    position: "Financial Analyst",
+    salary: 75000,
+    hireDate: "2023-04-18",
+    status: "active"
+  },
+  {
+    id: "8",
+    name: "Robert Chang",
+    email: "robert.chang@company.com",
+    department: "Engineering",
+    position: "DevOps Engineer",
+    salary: 105000,
+    hireDate: "2022-09-14",
+    status: "active"
+  },
+  {
+    id: "9",
+    name: "Amanda Pierce",
+    email: "amanda.pierce@company.com",
+    department: "Marketing",
+    position: "Content Manager",
+    salary: 72000,
+    hireDate: "2023-07-03",
+    status: "inactive"
+  },
+  {
+    id: "10",
+    name: "Christopher Hayes",
+    email: "chris.hayes@company.com",
+    department: "Operations",
+    position: "Operations Manager",
+    salary: 98000,
+    hireDate: "2021-12-01",
+    status: "active"
+  },
+  {
+    id: "11",
+    name: "Victoria Moore",
+    email: "victoria.moore@company.com",
+    department: "Design",
+    position: "Product Designer",
+    salary: 92000,
+    hireDate: "2022-05-20",
+    status: "active"
+  },
+  {
+    id: "12",
+    name: "Nicholas Brown",
+    email: "nicholas.brown@company.com",
+    department: "Engineering",
+    position: "Frontend Developer",
+    salary: 85000,
+    hireDate: "2023-03-08",
+    status: "active"
+  },
+  {
+    id: "13",
+    name: "Rebecca Sullivan",
+    email: "rebecca.sullivan@company.com",
+    department: "Sales",
+    position: "Account Executive",
+    salary: 78000,
+    hireDate: "2022-11-15",
+    status: "active"
+  },
+  {
+    id: "14",
+    name: "Thomas Wright",
+    email: "thomas.wright@company.com",
+    department: "Finance",
+    position: "Senior Financial Analyst",
+    salary: 95000,
+    hireDate: "2021-04-30",
+    status: "active"
+  },
+  {
+    id: "15",
+    name: "Maria Garcia",
+    email: "maria.garcia@company.com",
+    department: "HR",
+    position: "HR Specialist",
+    salary: 68000,
+    hireDate: "2023-08-12",
+    status: "active"
+  }
+];
+
+type SortField = "name" | "department" | "position" | "salary" | "hireDate";
+type SortOrder = "asc" | "desc";
+
+export function ResizableTable({
+  title = "Employee",
+  employees: initialEmployees = defaultEmployees,
+  onEmployeeSelect,
+  onColumnResize,
+  className = "",
+  theme = "auto",
+  enableAnimations = true
+}: ResizableTableProps = {}) {
+  const [selectedEmployees, setSelectedEmployees] = useState<string[]>([]);
+  const [mounted, setMounted] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sortField, setSortField] = useState<SortField | null>(null);
+  const [sortOrder, setSortOrder] = useState<SortOrder>("asc");
+  const [showSortMenu, setShowSortMenu] = useState(false);
+  const [showExportMenu, setShowExportMenu] = useState(false);
+  
+  const shouldReduceMotion = useReducedMotion();
+  const { resolvedTheme } = useTheme();
+  const forcedTheme = theme === "auto" ? undefined : theme;
+  const isDark = useBjorkTableIsDark(resolvedTheme, forcedTheme);
+  const palette = getBjorkTablePalette(isDark);
+
+  // Column width state with default values
+  const [columnWidths, setColumnWidths] = useState<Record<string, number>>({
+    checkbox: 50,
+    name: 200,
+    email: 220,
+    department: 140,
+    position: 180,
+    salary: 120,
+    hireDate: 120,
+    status: 100
+  });
+
+  const ITEMS_PER_PAGE = 10;
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const handleEmployeeSelect = (employeeId: string) => {
+    setSelectedEmployees(prev => {
+      if (prev.includes(employeeId)) {
+        return prev.filter(id => id !== employeeId);
+      } else {
+        return [...prev, employeeId];
+      }
+    });
+    if (onEmployeeSelect) {
+      onEmployeeSelect(employeeId);
+    }
+  };
+
+  const handleSelectAll = () => {
+    if (selectedEmployees.length === paginatedEmployees.length) {
+      setSelectedEmployees([]);
+    } else {
+      setSelectedEmployees(paginatedEmployees.map(e => e.id));
+    }
+  };
+
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortOrder(sortOrder === "asc" ? "desc" : "asc");
+    } else {
+      setSortField(field);
+      setSortOrder("asc");
+    }
+    setShowSortMenu(false);
+    setCurrentPage(1);
+  };
+
+  const sortedEmployees = useMemo(() => {
+    if (!sortField) {
+      return initialEmployees;
+    }
+
+    return [...initialEmployees].sort((a, b) => {
+      let aVal: string | number = a[sortField];
+      let bVal: string | number = b[sortField];
+
+      if (sortField === "hireDate") {
+        aVal = new Date(a.hireDate).getTime();
+        bVal = new Date(b.hireDate).getTime();
+      }
+
+      if (aVal < bVal) return sortOrder === "asc" ? -1 : 1;
+      if (aVal > bVal) return sortOrder === "asc" ? 1 : -1;
+      return 0;
+    });
+  }, [initialEmployees, sortField, sortOrder]);
+
+  const paginatedEmployees = useMemo(() => {
+    const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+    return sortedEmployees.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+  }, [sortedEmployees, currentPage]);
+
+  const totalPages = Math.ceil(sortedEmployees.length / ITEMS_PER_PAGE);
+
+  const getStatusColor = (status: string) => {
+    if (!mounted && theme === "auto") {
+      const statusMap: Record<string, { bgColor: string; borderColor: string; textColor: string; dotColor: string }> = {
+        "active": getBjorkSignalPalette("green", true),
+        "inactive": getBjorkSignalPalette("red", true),
+        "on-leave": getBjorkSignalPalette("orange", true),
+      };
+      return statusMap[status];
+    }
+
+    const statusMap: Record<string, { bgColor: string; borderColor: string; textColor: string; dotColor: string }> = {
+      "active": getBjorkSignalPalette("green", isDark),
+      "inactive": getBjorkSignalPalette("red", isDark),
+      "on-leave": getBjorkSignalPalette("orange", isDark),
+    };
+
+    return statusMap[status];
+  };
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
+  const handleResize = (columnKey: string, { size }: { size: { width: number } }) => {
+    const newWidth = Math.max(80, Math.min(400, size.width));
+    
+    setColumnWidths(prev => ({
+      ...prev,
+      [columnKey]: newWidth
+    }));
+    
+    if (onColumnResize) {
+      onColumnResize(columnKey, newWidth);
+    }
+  };
+
+  const exportToCSV = () => {
+    const headers = ["Name", "Email", "Department", "Position", "Salary", "Hire Date", "Status"];
+    const rows = sortedEmployees.map(employee => [
+      employee.name,
+      employee.email,
+      employee.department,
+      employee.position,
+      employee.salary,
+      employee.hireDate,
+      employee.status
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(","))
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `employees-${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+  };
+
+  const exportToJSON = () => {
+    const jsonContent = JSON.stringify(sortedEmployees, null, 2);
+    const blob = new Blob([jsonContent], { type: "application/json;charset=utf-8;" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `employees-${new Date().toISOString().split('T')[0]}.json`;
+    link.click();
+  };
+
+  const shouldAnimate = enableAnimations && !shouldReduceMotion;
+
+  const containerVariants = {
+    visible: {
+      transition: {
+        staggerChildren: 0.04,
+        delayChildren: 0.1,
+      },
+    }
+  };
+
+  const rowVariants = {
+    hidden: { 
+      opacity: 0, 
+      y: 20,
+      scale: 0.98,
+      filter: "blur(4px)" 
+    },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: {
+        type: "spring",
+        stiffness: 400,
+        damping: 25,
+        mass: 0.7,
+      },
+    },
+    exit: {
+      opacity: 0,
+      y: -10,
+      transition: { duration: 0.2 }
+    }
+  };
+
+
+  return (
+    <div className={`mx-auto w-full max-w-[1040px] ${className}`}>
+      <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-2">
+        </div>
+        
+        <div className="flex items-center gap-2 flex-wrap">
+          <div className="relative">
+            <button 
+              onClick={() => setShowSortMenu(!showSortMenu)}
+              className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm transition-colors ${palette.control}`}
+            >
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                <path d="M3 6L6 3L9 6M6 3V13M13 10L10 13L7 10M10 13V3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              Sort {sortField && <span className={`ml-1 rounded-sm px-1.5 py-0.5 text-xs ${palette.accentBg} ${palette.accent}`}>1</span>}
+              <ChevronDown size={14} className="opacity-50" />
+            </button>
+            
+            {showSortMenu && (
+              <>
+                <div 
+                  className="fixed inset-0 z-10"
+                  onClick={() => setShowSortMenu(false)}
+                />
+                <div className={`absolute right-0 z-20 mt-1 w-48 rounded-md border py-1 ${palette.menu}`}>
+                  <button
+                    onClick={() => handleSort("name")}
+                    className={`w-full px-3 py-2 text-left text-sm transition-colors ${palette.menuItem} ${sortField === "name" ? palette.menuActive : ''}`}
+                  >
+                    Name {sortField === "name" && `(${sortOrder === "asc" ? "A-Z" : "Z-A"})`}
+                  </button>
+                  <button
+                    onClick={() => handleSort("department")}
+                    className={`w-full px-3 py-2 text-left text-sm transition-colors ${palette.menuItem} ${sortField === "department" ? palette.menuActive : ''}`}
+                  >
+                    Department {sortField === "department" && `(${sortOrder === "asc" ? "↑" : "↓"})`}
+                  </button>
+                  <button
+                    onClick={() => handleSort("salary")}
+                    className={`w-full px-3 py-2 text-left text-sm transition-colors ${palette.menuItem} ${sortField === "salary" ? palette.menuActive : ''}`}
+                  >
+                    Salary {sortField === "salary" && `(${sortOrder === "asc" ? "↑" : "↓"})`}
+                  </button>
+                  <button
+                    onClick={() => handleSort("hireDate")}
+                    className={`w-full px-3 py-2 text-left text-sm transition-colors ${palette.menuItem} ${sortField === "hireDate" ? palette.menuActive : ''}`}
+                  >
+                    Hire Date {sortField === "hireDate" && `(${sortOrder === "asc" ? "↑" : "↓"})`}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="relative">
+            <button 
+              onClick={() => setShowExportMenu(!showExportMenu)}
+              className={`flex items-center gap-2 rounded-md border px-3 py-1.5 text-sm transition-colors ${palette.control}`}
+            >
+              <Download size={14} />
+              Export
+              <ChevronDown size={14} className="opacity-50" />
+            </button>
+            
+            {showExportMenu && (
+              <>
+                <div 
+                  className="fixed inset-0 z-10"
+                  onClick={() => setShowExportMenu(false)}
+                />
+                <div className={`absolute right-0 z-20 mt-1 w-32 rounded-md border ${palette.menu}`}>
+                  <button
+                    onClick={() => {
+                      exportToCSV();
+                      setShowExportMenu(false);
+                    }}
+                    className={`flex w-full items-center gap-2 px-3 py-2 text-left text-sm transition-colors ${palette.menuItem}`}
+                  >
+                    CSV
+                  </button>
+                  <button
+                    onClick={() => {
+                      exportToJSON();
+                      setShowExportMenu(false);
+                    }}
+                    className={`flex w-full items-center gap-2 border-t px-3 py-2 text-left text-sm transition-colors ${palette.divider} ${palette.menuItem}`}
+                  >
+                    JSON
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className={`relative overflow-hidden rounded-[18px] border ${palette.container}`}>
+        <div className="overflow-x-auto">
+          <div className="min-w-[1200px]">
+            <div className={`flex border-b py-3 text-xs font-medium uppercase tracking-wide ${palette.header}`}>
+              <div className={`flex items-center justify-center border-r pr-3 ${palette.divider}`} style={{ width: columnWidths.checkbox }}>
+                <input 
+                  type="checkbox" 
+                  className="w-4 h-4 rounded border-border/40 cursor-pointer"
+                  style={mounted ? {
+                    accentColor: palette.checkboxAccent
+                  } : {}}
+                  checked={paginatedEmployees.length > 0 && selectedEmployees.length === paginatedEmployees.length}
+                  onChange={handleSelectAll}
+                />
+              </div>
+              
+              <Resizable
+                width={columnWidths.name}
+                height={0}
+                onResize={(e, data) => handleResize('name', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.name }}>
+                  <span>{title}</span>
+                </div>
+              </Resizable>
+
+              <Resizable
+                width={columnWidths.email}
+                height={0}
+                onResize={(e, data) => handleResize('email', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.email }}>
+                  <span>Email</span>
+                </div>
+              </Resizable>
+
+              <Resizable
+                width={columnWidths.department}
+                height={0}
+                onResize={(e, data) => handleResize('department', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.department }}>
+                  <span>Department</span>
+                </div>
+              </Resizable>
+
+              <Resizable
+                width={columnWidths.position}
+                height={0}
+                onResize={(e, data) => handleResize('position', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.position }}>
+                  <span>Position</span>
+                </div>
+              </Resizable>
+
+              <Resizable
+                width={columnWidths.salary}
+                height={0}
+                onResize={(e, data) => handleResize('salary', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.salary }}>
+                  <span>Salary</span>
+                </div>
+              </Resizable>
+
+              <Resizable
+                width={columnWidths.hireDate}
+                height={0}
+                onResize={(e, data) => handleResize('hireDate', data)}
+                minConstraints={[80, 0]}
+                maxConstraints={[400, 0]}
+                handle={<div className="absolute bottom-0 right-0 top-0 w-1 cursor-col-resize bg-transparent transition-[background-color,border-color,color,opacity,transform] hover:w-1.5 hover:bg-[#ec5c13]/45" />}
+              >
+                <div className={`relative flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.hireDate }}>
+                  <span>Hire Date</span>
+                </div>
+              </Resizable>
+
+              <div className="flex items-center px-3" style={{ width: columnWidths.status }}>
+                <span>Status</span>
+              </div>
+
+
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={`page-${currentPage}`}
+                variants={shouldAnimate ? containerVariants : {}}
+                initial={shouldAnimate ? "hidden" : "visible"}
+                animate="visible"
+              >
+                {paginatedEmployees.map((employee) => (
+                  <motion.div key={employee.id} variants={shouldAnimate ? rowVariants : {}}>
+                    <div
+                      className={`group relative flex border-b py-3.5 transition-[background-color,border-color,color,opacity,transform] duration-150 ${
+                        selectedEmployees.includes(employee.id)
+                          ? palette.selectedRow
+                          : palette.row
+                      }`}
+                    >
+                      <div className={`flex items-center justify-center border-r pr-3 ${palette.divider}`} style={{ width: columnWidths.checkbox }}>
+                        <input 
+                          type="checkbox" 
+                          className="w-4 h-4 rounded border-border/40 cursor-pointer"
+                          style={mounted ? {
+                            accentColor: palette.checkboxAccent
+                          } : {}}
+                          checked={selectedEmployees.includes(employee.id)}
+                          onChange={() => handleEmployeeSelect(employee.id)}
+                        />
+                      </div>
+
+                      <div className={`flex min-w-0 items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.name }}>
+                        <span className={`truncate text-sm ${palette.primaryText}`}>{employee.name}</span>
+                      </div>
+
+                      <div className={`flex min-w-0 items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.email }}>
+                        <a 
+                          href={`mailto:${employee.email}`}
+                          className={`truncate text-sm ${palette.accent}`}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          {employee.email}
+                        </a>
+                      </div>
+
+                      <div className={`flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.department }}>
+                        <span className={`truncate text-sm ${palette.primaryText}`}>
+                          {employee.department}
+                        </span>
+                      </div>
+
+                      <div className={`flex min-w-0 items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.position }}>
+                        <span className={`truncate text-sm ${palette.primaryText}`}>
+                          {employee.position}
+                        </span>
+                      </div>
+
+                      <div className={`flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.salary }}>
+                        <span className={`text-sm font-semibold ${palette.primaryText}`}>
+                          {formatCurrency(employee.salary)}
+                        </span>
+                      </div>
+
+                      <div className={`flex items-center border-r px-3 ${palette.divider}`} style={{ width: columnWidths.hireDate }}>
+                        <span className={`text-sm ${palette.primaryText}`}>
+                          {formatDate(employee.hireDate)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center px-3" style={{ width: columnWidths.status }}>
+                        {(() => {
+                          const { bgColor, borderColor, textColor, dotColor } = getStatusColor(employee.status);
+                          return (
+                            <div className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-medium ${bgColor} ${borderColor} ${textColor}`}>
+                              <div className={`w-1.5 h-1.5 rounded-full ${dotColor}`}></div>
+                              {employee.status.charAt(0).toUpperCase() + employee.status.slice(1).replace('-', ' ')}
+                            </div>
+                          );
+                        })()}
+                      </div>
+
+
+                    </div>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+
+      </div>
+
+      {totalPages > 1 && (
+        <div className="mt-4 flex items-center justify-between px-2">
+          <div className="text-xs tabular-nums text-muted-foreground/70">
+            Page {currentPage} of {totalPages} • {sortedEmployees.length} employees
+          </div>
+          
+          <div className="flex gap-1.5">
+            <button
+              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+              disabled={currentPage === 1}
+              className={`rounded-md border px-3 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${palette.control}`}
+            >
+              Previous
+            </button>
+            <button
+              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+              disabled={currentPage === totalPages}
+              className={`rounded-md border px-3 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${palette.control}`}
+            >
+              Next
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+import { useEffect, useState } from "react";
+
+export type BjorkTableThemeMode = "light" | "dark" | "auto";
+
+export function useBjorkTableIsDark(
+  resolvedTheme?: string,
+  forcedTheme?: Exclude<BjorkTableThemeMode, "auto">
+) {
+  const [documentTheme, setDocumentTheme] = useState<"light" | "dark" | null>(null);
+  const [previewTheme, setPreviewTheme] = useState<"light" | "dark" | null>(null);
+  // Server and first client render must agree, otherwise React keeps the
+  // server-rendered (dark) classes when the real theme resolves to light.
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    const syncDocumentTheme = () => {
+      const root = document.documentElement;
+      const searchParams = new URLSearchParams(window.location.search);
+      const theme = searchParams.get("theme");
+
+      setPreviewTheme(theme === "light" || theme === "dark" ? theme : null);
+
+      setDocumentTheme(
+        root.classList.contains("light")
+          ? "light"
+          : root.classList.contains("dark")
+            ? "dark"
+            : null
+      );
+    };
+
+    syncDocumentTheme();
+
+    const observer = new MutationObserver(syncDocumentTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  const activeTheme =
+    forcedTheme ?? previewTheme ?? documentTheme ?? (mounted ? resolvedTheme : undefined);
+
+  return activeTheme !== "light";
+}
+
+export function getBjorkTablePalette(isDark: boolean) {
+  return {
+    container: isDark
+      ? "border-[#1c1c1c] bg-[#121212] shadow-[inset_0_7px_14px_rgba(255,255,255,0.03),inset_0_0.5px_0.5px_rgba(255,255,255,0.06),0_14px_20px_-6px_rgba(0,0,0,0.45)]"
+      : "border-[#f5ede2] bg-[#fffcf6] shadow-[inset_0_7px_14px_rgba(88,72,49,0.045),inset_0_0.5px_0.5px_rgba(255,255,255,0.92),inset_1px_0_0_rgba(88,72,49,0.026),inset_-1px_0_0_rgba(255,255,255,0.68),0_14px_22px_-9px_rgba(66,52,33,0.11)]",
+    header: isDark
+      ? "border-[#232323] bg-[#181818] text-[#ededed]/42"
+      : "border-[#f1e8dc] bg-[#fbf7ef] text-[#171717]/60",
+    row: isDark
+      ? "border-[#232323] hover:bg-[#181818]/70"
+      : "border-[#f1e8dc] hover:bg-[#f8f2e7]/72",
+    selectedRow: isDark
+      ? "border-[#2a2a2a] bg-[#181818]"
+      : "border-[#eadfce] bg-[#f8f2e7]",
+    control: isDark
+      ? "border-[#232323] bg-[#181818] text-[#ededed]/70 hover:bg-[#202020] shadow-[inset_0_1px_0_rgba(255,255,255,0.045)]"
+      : "border-[#eadfce] bg-[#fffcf6] text-[#171717]/68 shadow-[var(--bjork-shadow-soft)] hover:bg-[#f8f2e7]",
+    menu: isDark
+      ? "border-[#232323] bg-[#181818] text-[#ededed]/76 shadow-[inset_0_1px_0_rgba(255,255,255,0.055),inset_0_12px_24px_rgba(255,255,255,0.018),0_22px_42px_-22px_rgba(0,0,0,0.9)]"
+      : "border-[#eadfce] bg-[#fffcf6] text-[#171717]/76 shadow-[inset_0_1px_0_rgba(88,72,49,0.04),inset_0_12px_24px_rgba(88,72,49,0.022),0_22px_44px_-26px_rgba(66,52,33,0.22)]",
+    menuItem: isDark ? "hover:bg-[#232323]" : "hover:bg-[#f8f2e7]",
+    menuActive: isDark ? "bg-[#232323]" : "bg-[#f8f2e7]",
+    divider: isDark ? "border-[#232323]" : "border-[#f1e8dc]",
+    primaryText: isDark ? "text-[#ededed]/90" : "text-[#171717]/86",
+    secondaryText: isDark ? "text-[#ededed]/38" : "text-[#171717]/60",
+    mutedSurface: isDark ? "bg-[#181818]" : "bg-[#f8f2e7]",
+    popover: isDark ? "bg-[#111] text-[#ededed]" : "bg-[#fffcf6] text-[#171717]",
+    accent: isDark ? "text-[#d86a2c]" : "text-[#bd4514]",
+    accentBg: isDark ? "bg-[#ec5c13]/12" : "bg-[#ec5c13]/14",
+    accentBorder: isDark ? "border-[#ec5c13]/24" : "border-[#bd4514]/22",
+    checkboxAccent: isDark ? "#d86a2c" : "#bd4514",
+  };
+}
+
+export function getBjorkSignalPalette(
+  tone: "green" | "red" | "orange" | "neutral",
+  isDark: boolean
+) {
+  const palettes = {
+    green: {
+      bgColor: isDark ? "bg-[#3e6f52]/18" : "bg-[#dce8dc]",
+      borderColor: isDark ? "border-[#5f9f78]/28" : "border-[#bad0bd]",
+      textColor: isDark ? "text-[#77b58b]" : "text-[#47785c]",
+      dotColor: isDark ? "bg-[#77b58b]" : "bg-[#47785c]",
+      color: isDark ? "#77b58b" : "#47785c",
+    },
+    red: {
+      bgColor: isDark ? "bg-[#87463f]/18" : "bg-[#eadad5]",
+      borderColor: isDark ? "border-[#c46a61]/28" : "border-[#d7bcb4]",
+      textColor: isDark ? "text-[#cf7c72]" : "text-[#9d5149]",
+      dotColor: isDark ? "bg-[#cf7c72]" : "bg-[#9d5149]",
+      color: isDark ? "#cf7c72" : "#9d5149",
+    },
+    orange: {
+      bgColor: isDark ? "bg-[#ec5c13]/14" : "bg-[#ead9cb]",
+      borderColor: isDark ? "border-[#ec5c13]/28" : "border-[#d5b59f]",
+      textColor: isDark ? "text-[#d86a2c]" : "text-[#9f4317]",
+      dotColor: isDark ? "bg-[#d86a2c]" : "bg-[#9f4317]",
+      color: isDark ? "#d86a2c" : "#9f4317",
+    },
+    neutral: {
+      bgColor: isDark ? "bg-[#ededed]/8" : "bg-[#ded7ca]",
+      borderColor: isDark ? "border-[#ededed]/14" : "border-[#cfc6b7]",
+      textColor: isDark ? "text-[#ededed]/58" : "text-[#171717]/60",
+      dotColor: isDark ? "bg-[#ededed]/45" : "bg-[#171717]/42",
+      color: isDark ? "#a3a3a3" : "#706b62",
+    },
+  } as const;
+
+  return palettes[tone];
+}
