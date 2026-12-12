@@ -9,7 +9,7 @@ import base64, json, os, re, subprocess, sys, tempfile, time
 
 KEY = os.environ.get("MCP_COMPOSIO_API_KEY", "")
 URL = "https://connect.composio.dev/mcp"
-BATCH = 40
+BATCH = 25
 
 
 def call(name, args):
@@ -64,9 +64,22 @@ def main():
                           "upserts": upserts}}]})
         blob = json.dumps(r)
         ok = '"successful": true' in blob or '"successful":true' in blob
+        tries = 0
+        while not ok and ("403" in blob or "rate limit" in blob) and tries < 12:
+            tries += 1
+            wait = 180 if "rate limit" in blob else 15 * tries
+            print(f"  warte {wait}s (Versuch {tries})", flush=True)
+            time.sleep(wait)
+            r = call("COMPOSIO_MULTI_EXECUTE_TOOL", {"tools": [{
+                "tool_slug": "GITHUB_COMMIT_MULTIPLE_FILES",
+                "arguments": {"owner": owner, "repo": repo, "branch": branch,
+                              "message": f"Add {chunk[0][0]} ({len(chunk)} Dateien)",
+                              "upserts": upserts}}]})
+            blob = json.dumps(r)
+            ok = '"successful": true' in blob or '"successful":true' in blob
         print(f"{start + i + len(chunk)}/{start + len(files)} "
               f"{'ok' if ok else 'FEHLER ' + blob[:140]}", flush=True)
-        time.sleep(2.5)
+        time.sleep(6)
 
 
 if __name__ == "__main__":

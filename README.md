@@ -12,7 +12,7 @@ Gesammelte Design-Bauanleitungen und React-Komponenten aus zwei Quellen, zusamme
 | `motionsites/free/` | Dieselben Bauanleitungen für die offiziell freien Designs | 400 |
 | `motionsites/org/` | Community-Prompts der Zweitdomain | 653 |
 | `motionsites/community/` | Community-Prompts ausserhalb des Katalogs | 332 |
-| `21st/library/` | React/Tailwind-Komponenten (tsx) | 4.159 |
+| `21st/library/` | React/Tailwind-Komponenten (tsx) | 19.863 |
 | `tools/` | Skripte, mit denen beides nachgezogen werden kann | – |
 
 Alles reiner Text. Keine Binärmedien, keine Node-Module.
@@ -33,8 +33,11 @@ Details und alle Messwerte stehen in `motionsites/README.md` und `21st/README.md
 
 - MotionSites: 708 von 911 Designs (77,7 %), alle 400 freien vollständig. Die 203 fehlenden
   sind bezahlte Designs, die in keinem Mirror liegen.
-- 21st.dev: 4.150 von 11.403 Paaren (36,4 %). 1.163 Paare haben überhaupt keinen
+- 21st.dev selbst: 4.150 von 11.403 Paaren (36,4 %). 1.163 Paare haben keinen
   öffentlichen Weg — nur über einen 21st-Account.
+- Der weit grössere Teil der Komponenten kommt nicht von 21st, sondern aus 156
+  öffentlichen Registries (23.540 Stück, davon ~16.000 mit Export). Die Quellen
+  stehen in `21st/wide-quellen.md`.
 
 ## Rechte
 
