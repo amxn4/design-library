@@ -1,0 +1,192 @@
+import React from "react";
+
+import { cn } from "@/lib/utils";
+
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "../avatar";
+import { Badge } from "../badge";
+import { Card, CardContent, CardHeader } from "../card";
+import HealthBar from "../health-bar";
+import ManaBar from "../mana-bar";
+import { Progress } from "../progress";
+import "../styles/retro.css";
+
+export interface PlayerStats {
+  health?: {
+    current: number;
+    max: number;
+  };
+  mana?: {
+    current: number;
+    max: number;
+  };
+  experience?: {
+    current: number;
+    max: number;
+  };
+  level?: number;
+  [key: string]: unknown; // Allow custom stats
+}
+
+export interface PlayerProfileCardProps {
+  className?: string;
+  playerName: string;
+  avatarSrc?: string;
+  avatarFallback?: string;
+  level?: number;
+  stats?: PlayerStats;
+  playerClass?: string;
+  showLevel?: boolean;
+  showHealth?: boolean;
+  showMana?: boolean;
+  showExperience?: boolean;
+  customStats?: Array<{
+    label: string;
+    value: number;
+    max?: number;
+    color?: string;
+    variant?: "retro" | "default";
+  }>;
+}
+
+export default function PlayerProfileCard({
+  className,
+  playerName,
+  avatarSrc,
+  avatarFallback,
+  level = 1,
+  stats,
+  playerClass,
+  showLevel = true,
+  showHealth = true,
+  showMana = true,
+  showExperience = true,
+  customStats = [],
+  ...props
+}: PlayerProfileCardProps) {
+  return (
+    <Card className={cn("w-full max-w-md", className)} {...props}>
+      <CardHeader className="pb-4">
+        <div className="flex items-center gap-4">
+          <Avatar className="size-16" variant="pixel" font="retro">
+            <AvatarImage src={avatarSrc} alt={playerName} />
+            <AvatarFallback className="text-lg">
+              {avatarFallback || playerName.charAt(0).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+
+          <div className="flex-1 min-w-0">
+            <div className="space-y-2">
+              <div className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2 justify-between">
+                <h3 className="font-bold truncate">{playerName}</h3>
+                {showLevel && (
+                  <span>
+                    <Badge className="text-[9px]">Lv.{level}</Badge>
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-wrap gap-1">
+                {playerClass && (
+                  <span className="text-xs text-muted-foreground">
+                    {playerClass}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {/* Health Bar */}
+        {showHealth && stats?.health && (
+          <div className="space-y-1">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium">Health</span>
+              <span className="text-[9px] sm:text-xs text-muted-foreground retro">
+                {stats.health.current}/{stats.health.max}
+              </span>
+            </div>
+            <HealthBar
+              className="h-3"
+              max={stats.health.max}
+              value={stats.health.current}
+              variant="retro"
+            />
+          </div>
+        )}
+
+        {/* Mana Bar */}
+        {showMana && stats?.mana && (
+          <div className="space-y-1">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium">Mana</span>
+              <span className="text-[9px] sm:text-xs text-muted-foreground retro">
+                {stats.mana.current}/{stats.mana.max}
+              </span>
+            </div>
+            <ManaBar
+              className="h-3"
+              max={stats.mana.max}
+              value={stats.mana.current}
+              variant="retro"
+            />
+          </div>
+        )}
+
+        {/* Experience Bar */}
+        {showExperience && stats?.experience && (
+          <div className="space-y-1">
+            <div className="flex justify-between items-center">
+              <span className="text-sm font-medium">Experience</span>
+              <span className="text-[9px] sm:text-xs text-muted-foreground retro">
+                {stats.experience.current}/{stats.experience.max} XP
+              </span>
+            </div>
+            <Progress
+              aria-label="Experience"
+              className="h-3"
+              max={stats.experience.max}
+              progressBg="bg-yellow-500"
+              value={stats.experience.current}
+              variant="retro"
+            />
+          </div>
+        )}
+
+        {/* Custom Stats */}
+        {customStats.length > 0 && (
+          <div className="space-y-2">
+            {customStats.map((stat, index) => {
+              const percentage = stat.max
+                ? Math.round((stat.value / stat.max) * 100)
+                : 0;
+
+              return (
+                <div key={index} className="space-y-1">
+                  <div className="flex justify-between items-center">
+                    <span className="text-sm font-medium">{stat.label}</span>
+                    <span className="text-[9px] sm:text-xs text-muted-foreground retro">
+                      {stat.value}
+                      {stat.max ? `/${stat.max}` : ""}
+                    </span>
+                  </div>
+                  <Progress
+                    aria-label={stat.label}
+                    value={percentage}
+                    variant={stat.variant || "retro"}
+                    progressBg={stat.color || "bg-primary"}
+                    className="h-3"
+                  />
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
