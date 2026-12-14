@@ -1,6 +1,6 @@
 ---
 name: design-library
-description: Bauanleitungen und fertige React-Komponenten liegen lokal — 708 MotionSites-Designs und ~20.000 Komponenten aus 156 Registries. PFLICHT vor jedem Seitenbau: erst hier nach Bauplan oder Bausteinen suchen, statt aus dem Kopf zu designen. Auch fuer "bau mir X", "bau ne Seite fuer Y", "gibt es was wie Z", Bestandspruefung und Repo-Pflege (amxn4/design-library).
+description: Bauanleitungen, fertige React-Komponenten und 53 lauffähige Motion-Effekte liegen lokal — 708 MotionSites-Designs, ~20.000 Komponenten aus 156 Registries, Effekt-Atlas-Effekte. PFLICHT vor jedem Seitenbau: erst hier nach Bauplan oder Bausteinen suchen, statt aus dem Kopf zu designen. Auch fuer "bau mir X", "bau ne Seite fuer Y", "gibt es was wie Z", Bestandspruefung und Repo-Pflege (amxn4/design-library).
 ---
 
 # Skill: design-library
@@ -24,6 +24,7 @@ EINE Bibliothek, zwei Quellen, ein Einstieg. Alles liegt unter `/workspace/desig
 python3 /root/skills/design-library/scripts/find.py "synapticforge"
 python3 /root/skills/design-library/scripts/find.py --slug drawer
 python3 /root/skills/design-library/scripts/find.py "hero" --fulltext
+python3 /root/skills/design-library/scripts/find.py "curtain menu"     # Effekt
 python3 /root/skills/design-library/scripts/find.py --stats
 ```
 
@@ -38,6 +39,7 @@ Exit 0 = Treffer mit Datei, 2 = nichts, 3 = Bibliothek fehlt.
 | `motionsites/org/` | Community-Prompts (Zweitdomain) | ~700 |
 | `motionsites/community/` | Community-Prompts ausserhalb des Katalogs | 332 |
 | `21st/library/<autor>/<slug>.tsx` | React/Tailwind-Komponenten | 4.150 |
+| `effects/<slug>/` | Fertige Motion-Effekte (index.html + effect.css + effect.js) | 53 |
 | `tools/` | Ernte- und Push-Skripte | – |
 
 `motionsites/free.txt` und `paid.txt` sind die Kataloglisten (Wahrheitsquelle für Abgleich).
@@ -46,6 +48,10 @@ Exit 0 = Treffer mit Datei, 2 = nichts, 3 = Bibliothek fehlt.
 
 - **MotionSites-Bauanleitungen** sind Prosa-Baupläne (Fonts, Hex/HSL, Sektionen, Dependencies).
   Direkt in Lovable/Cursor/Claude kippbar. Das ist der Normalfall bei „bau mir X".
+- **Effekte** sind fertige Web-Effekte, kein Bauplan: Ordner kopieren, `effect.css` einbinden,
+  `effect.js` laden, Mount-Funktion aus der Tabelle rufen. Katalog: `effects/README.md` /
+  `effects/catalog.json`. Lizenz: Effect Atlas License 1.0 — Einbau auch in Kundenprojekten
+  frei, Weiterverkauf als Set und Spiegeln nicht.
 - **21st-Komponenten** sind fertiger tsx-Code. Passend bei „eine Komponente für X" — aber vor
   dem Einbau prüfen, ob sie zum Stack passt (meist React + Tailwind + shadcn).
 - **Dateien mit `__from-` oder `__fuzzy-` im Namen** sind unsichere Zuordnungen; ohne Suffix

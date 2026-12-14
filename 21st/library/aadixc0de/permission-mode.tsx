@@ -1,0 +1,638 @@
+"use client"
+
+// From chatcn, chat, voice and agent UI for shadcn: https://chatcn.dev
+
+import * as React from "react"
+import { forwardRef, createElement, type SVGAttributes, type ForwardRefExoticComponent, type RefAttributes } from "react"
+import { cn } from "@/lib/utils"
+import { Menu as MenuPrimitive } from "@base-ui/react/menu"
+
+/** chatcn theme variables and utilities this file uses, light and dark. */
+const CHATCN_CSS = ":root{--chatcn-accent:var(--chatcn-gray-1000);--chatcn-alpha-300:oklch(0 0 0 / 0.08);--chatcn-alpha-500:oklch(0 0 0 / 0.14);--chatcn-alpha-600:oklch(0 0 0 / 0.2);--chatcn-bg:oklch(1 0 0);--chatcn-card:oklch(1 0 0);--chatcn-ease-out:cubic-bezier(0.23, 1, 0.32, 1);--chatcn-ease-standard:ease;--chatcn-fg:var(--chatcn-gray-1000);--chatcn-fg-faint:var(--chatcn-gray-700);--chatcn-fg-muted:var(--chatcn-gray-900);--chatcn-fg-subtle:var(--chatcn-gray-800);--chatcn-fill:var(--chatcn-gray-100);--chatcn-fill-hover:var(--chatcn-gray-200);--chatcn-gray-100:oklch(0.970 0 0);--chatcn-gray-1000:oklch(0.145 0 0);--chatcn-gray-200:oklch(0.950 0 0);--chatcn-gray-700:oklch(0.700 0 0);--chatcn-gray-800:oklch(0.525 0 0);--chatcn-gray-900:oklch(0.440 0 0);--chatcn-press-scale:0.97;--chatcn-press-scale-icon:0.94;--chatcn-primary:var(--chatcn-gray-1000);--chatcn-primary-fg:var(--chatcn-bg);--chatcn-primary-hover:var(--chatcn-gray-900);--chatcn-radius-lg:12px;--chatcn-radius-md:8px;--chatcn-radius-sm:6px;--chatcn-radius-xl:16px;--chatcn-radius-xs:4px;--chatcn-scrollbar:var(--chatcn-alpha-500);--chatcn-scrollbar-hover:var(--chatcn-alpha-600);--chatcn-shadow-md:0 0 0 1px oklch(0 0 0 / 0.06), 0 2px 4px -1px oklch(0 0 0 / 0.06), 0 8px 16px -4px oklch(0 0 0 / 0.08);--chatcn-shadow-sm:0 0 0 1px oklch(0 0 0 / 0.06), 0 1px 2px -1px oklch(0 0 0 / 0.06), 0 2px 4px oklch(0 0 0 / 0.04);--chatcn-shadow-xs:0 0 0 1px oklch(0 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.04);--chatcn-surface:oklch(1 0 0)}.dark{--chatcn-accent:var(--chatcn-gray-1000);--chatcn-alpha-300:oklch(1 0 0 / 0.09);--chatcn-alpha-500:oklch(1 0 0 / 0.16);--chatcn-alpha-600:oklch(1 0 0 / 0.24);--chatcn-bg:oklch(0.145 0 0);--chatcn-card:oklch(0.175 0 0);--chatcn-fg:var(--chatcn-gray-1000);--chatcn-fg-faint:var(--chatcn-gray-700);--chatcn-fg-muted:var(--chatcn-gray-900);--chatcn-fg-subtle:var(--chatcn-gray-800);--chatcn-fill:var(--chatcn-gray-100);--chatcn-fill-hover:var(--chatcn-gray-200);--chatcn-gray-100:oklch(0.195 0 0);--chatcn-gray-1000:oklch(0.970 0 0);--chatcn-gray-200:oklch(0.225 0 0);--chatcn-gray-700:oklch(0.500 0 0);--chatcn-gray-800:oklch(0.620 0 0);--chatcn-gray-900:oklch(0.720 0 0);--chatcn-primary:var(--chatcn-gray-1000);--chatcn-primary-fg:var(--chatcn-bg);--chatcn-primary-hover:var(--chatcn-gray-900);--chatcn-scrollbar:var(--chatcn-alpha-500);--chatcn-scrollbar-hover:var(--chatcn-alpha-600);--chatcn-shadow-md:0 0 0 1px oklch(1 0 0 / 0.09), inset 0 1px 0 oklch(1 0 0 / 0.04), 0 8px 16px -4px oklch(0 0 0 / 0.5);--chatcn-shadow-sm:0 0 0 1px oklch(1 0 0 / 0.08), inset 0 1px 0 oklch(1 0 0 / 0.03), 0 2px 4px oklch(0 0 0 / 0.4);--chatcn-shadow-xs:0 0 0 1px oklch(1 0 0 / 0.08), 0 1px 2px oklch(0 0 0 / 0.4);--chatcn-surface:oklch(0.205 0 0)}.chatcn-focus{}.chatcn-focus:focus-visible{outline: 2px solid var(--chatcn-accent); outline-offset: 2px;}.chatcn-scroll{scrollbar-width: thin; scrollbar-color: var(--chatcn-scrollbar) transparent;}.chatcn-scroll:hover{scrollbar-color: var(--chatcn-scrollbar-hover) transparent;}.chatcn-scroll::-webkit-scrollbar{width: 10px; height: 10px;}.chatcn-scroll::-webkit-scrollbar-track, .chatcn-scroll::-webkit-scrollbar-corner{background: transparent;}.chatcn-scroll::-webkit-scrollbar-thumb{background-color: var(--chatcn-scrollbar); background-clip: content-box; border: 3px solid transparent; border-radius: 9999px;}.chatcn-scroll::-webkit-scrollbar-thumb:hover{background-color: var(--chatcn-scrollbar-hover);}@media (prefers-reduced-motion: reduce){:root{--chatcn-press-scale:1;--chatcn-press-scale-icon:1;--chatcn-enter-scale:1}}"
+if (typeof document !== "undefined" && !document.getElementById("chatcn-permission-mode")) {
+  const style = document.createElement("style")
+  style.id = "chatcn-permission-mode"
+  style.textContent = CHATCN_CSS
+  document.head.appendChild(style)
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Modes
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PermissionModeOption {
+  id: string
+  /** Short label for the trigger and the menu, for example "Ask before edits". */
+  label: string
+  icon: React.ReactNode
+  /** One line in the menu under the label. */
+  description?: string
+  /**
+   * The agent acts without asking in this mode. The trigger inverts so nobody forgets it is on,
+   * and picking it asks for confirmation once per session.
+   */
+  risky?: boolean
+  disabled?: boolean
+}
+
+interface IconProps extends SVGAttributes<SVGSVGElement> {
+  /** Width and height. Number means px. Default 24. */
+  size?: number | string
+  /** Stroke width in viewBox units (24 grid). Default 1.5. */
+  strokeWidth?: number | string
+  /** Keep the rendered stroke at `strokeWidth` px at any size. */
+  absoluteStrokeWidth?: boolean
+  /** Stroke color. Default currentColor. */
+  color?: string
+  /** Accessible name. Renders <title> and sets role="img"; without it the icon is aria-hidden. */
+  title?: string
+}
+
+export type Icon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGSVGElement>>
+
+/** Shape elements an icon may contain. */
+type IconElement = "path" | "circle" | "rect" | "ellipse" | "line" | "polyline" | "polygon"
+
+/** An icon's drawing: a flat list of [element, attributes] pairs, lucide compatible. */
+export type IconNode = ReadonlyArray<readonly [IconElement, Readonly<Record<string, string>>]>
+
+const toPascal = (name: string): string =>
+  name
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join("")
+
+/**
+ * Builds a React icon component from an icon node.
+ * `name` is the kebab-case icon name, used for the class `chatcn-icon-<name>` and displayName.
+ */
+export function createIcon(name: string, iconNode: IconNode): Icon {
+  // biome-ignore lint/correctness/noComponentHookFactories: runs once per icon at module load
+  const Component = forwardRef<SVGSVGElement, IconProps>(function ChatcnIcon(
+    {
+      size = 24,
+      strokeWidth = 1.5,
+      absoluteStrokeWidth = false,
+      color = "currentColor",
+      title,
+      className,
+      children,
+      ...rest
+    },
+    ref,
+  ) {
+    const stroke = absoluteStrokeWidth
+      ? (Number(strokeWidth) * 24) / Number.parseFloat(String(size))
+      : strokeWidth
+    const labelled = Boolean(title || rest["aria-label"] || rest["aria-labelledby"])
+    return createElement(
+      "svg",
+      {
+        ref,
+        xmlns: "http://www.w3.org/2000/svg",
+        width: size,
+        height: size,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: color,
+        strokeWidth: stroke,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "data-slot": "icon",
+        className: className
+          ? `chatcn-icon chatcn-icon-${name} ${className}`
+          : `chatcn-icon chatcn-icon-${name}`,
+        ...(labelled ? { role: "img" } : { "aria-hidden": true }),
+        ...rest,
+      },
+      title ? createElement("title", null, title) : null,
+      ...iconNode.map(([tag, attrs], i) => createElement(tag, { key: i, ...attrs })),
+      children,
+    )
+  })
+  Component.displayName = `${toPascal(name)}Icon`
+  return Component
+}
+
+const iconNode: IconNode = [
+  ["path", {"d":"M6.25 14.5V8.25A1.75 1.75 0 0 1 8 6.5a1.75 1.75 0 0 1 1.75 1.75v3.25"}],
+  ["path", {"d":"M9.75 11V6a1.75 1.75 0 0 1 1.75-1.75A1.75 1.75 0 0 1 13.25 6v5"}],
+  ["path", {"d":"M13.25 11V7A1.75 1.75 0 0 1 15 5.25 1.75 1.75 0 0 1 16.75 7v4.5"}],
+  ["path", {"d":"M16.75 12v-2a1.75 1.75 0 0 1 1.75-1.75A1.75 1.75 0 0 1 20.25 10v6.75a4.5 4.5 0 0 1-4.5 4.5H10.1a3 3 0 0 1-2.25-1.01l-4.32-4.89a1.25 1.25 0 0 1-.2-1.33l.02-.06a1.25 1.25 0 0 1 1.91-.48l.99.77"}],
+]
+
+const HandIcon: Icon = /* @__PURE__ */ createIcon("hand", iconNode)
+
+const iconNode2: IconNode = [
+  ["path", {"d":"m3.79 18.63.87-2.6a1.5 1.5 0 0 1 .36-.58l9.65-9.65a2.5 2.5 0 0 1 3.53 0 2.5 2.5 0 0 1 0 3.53l-9.65 9.65a1.5 1.5 0 0 1-.58.36l-2.6.87a1.25 1.25 0 0 1-1.58-1.58"}],
+  ["path", {"d":"m13.25 7.21 3.54 3.54"}],
+]
+
+const PencilIcon: Icon = /* @__PURE__ */ createIcon("pencil", iconNode2)
+
+const iconNode3: IconNode = [
+  ["path", {"d":"m3 6.5 1.04 1.04a1 1 0 0 0 1.42 0L8.5 4.5"}],
+  ["path", {"d":"m3 17.5 1.04 1.04a1 1 0 0 0 1.42 0L8.5 15.5"}],
+  ["path", {"d":"M12.5 6h8"}],
+  ["path", {"d":"M12.5 12h8"}],
+  ["path", {"d":"M12.5 18h8"}],
+]
+
+const ListChecksIcon: Icon = /* @__PURE__ */ createIcon("list-checks", iconNode3)
+
+/** The usual three. Add `fullAccessMode` or your own to extend them. */
+export const permissionModes: PermissionModeOption[] = [
+  {
+    id: "ask",
+    label: "Ask before edits",
+    icon: <HandIcon />,
+    description: "Reads freely. Asks before it edits a file or runs a command.",
+  },
+  {
+    id: "auto",
+    label: "Edit automatically",
+    icon: <PencilIcon />,
+    description: "Edits files without asking. Still asks before commands.",
+  },
+  {
+    id: "plan",
+    label: "Plan only",
+    icon: <ListChecksIcon />,
+    description: "Reads and writes a plan. Changes nothing until you approve.",
+  },
+]
+
+/* -------------------------------------------------------------------------------------------------
+ * PermissionMode
+ * -----------------------------------------------------------------------------------------------*/
+
+export interface PermissionModeProps {
+  modes?: PermissionModeOption[]
+  value?: string
+  defaultValue?: string
+  onValueChange?: (value: string) => void
+  /**
+   * Called before a risky mode turns on. Return false (or resolve false) to stay put. Defaults to
+   * an inline confirmation inside the menu, shown once per mount.
+   */
+  confirmRisky?: (mode: PermissionModeOption) => boolean | Promise<boolean>
+  /** Hide the label and show the icon only, for very narrow composers. */
+  iconOnly?: boolean
+  disabled?: boolean
+  side?: "top" | "bottom"
+  className?: string
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Root and trigger
+ * -----------------------------------------------------------------------------------------------*/
+
+/** Root. Controlled with `open` and `onOpenChange`, or uncontrolled. Modal by default. */
+function Menu(props: MenuPrimitive.Root.Props) {
+  return <MenuPrimitive.Root {...props} />
+}
+
+/** The button that opens the menu. Pass `render={<Button />}` to use your own element. */
+function MenuTrigger(props: MenuPrimitive.Trigger.Props) {
+  return <MenuPrimitive.Trigger data-slot="menu-trigger" {...props} />
+}
+
+type ButtonVariant = "solid" | "outline" | "ghost" | "subtle"
+
+type ButtonSize = "xs" | "sm" | "md" | "lg" | "icon-xs" | "icon-sm" | "icon-md" | "icon-lg"
+
+interface ButtonProps extends React.ComponentProps<"button"> {
+  variant?: ButtonVariant
+  size?: ButtonSize
+}
+
+const base = cn(
+  "chatcn-focus inline-flex shrink-0 items-center justify-center gap-1.5 font-medium whitespace-nowrap select-none",
+  "ease-(--chatcn-ease-standard) transition-[background-color,color,box-shadow,scale] duration-150",
+  "active:scale-(--chatcn-press-scale) active:duration-100 disabled:pointer-events-none disabled:opacity-50",
+  "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+)
+
+const variants: Record<ButtonVariant, string> = {
+  solid: "bg-(color:--chatcn-primary) text-(color:--chatcn-primary-fg) hover:bg-(color:--chatcn-primary-hover)",
+  outline: "bg-(color:--chatcn-card) text-(color:--chatcn-fg) shadow-(--chatcn-shadow-xs) hover:bg-(color:--chatcn-fill-hover)",
+  ghost: "text-(color:--chatcn-fg-muted) hover:bg-(color:--chatcn-fill-hover) hover:text-(color:--chatcn-fg)",
+  subtle: "bg-(color:--chatcn-fill) text-(color:--chatcn-fg) hover:bg-(color:--chatcn-fill-hover)",
+}
+
+// Heights follow the control scale: 24, 28, 32, 36. Radii stay concentric inside 12 px surfaces.
+const sizes: Record<ButtonSize, string> = {
+  xs: "h-6 rounded-(--chatcn-radius-sm) px-2 text-[0.75rem]/[1rem] [&_svg]:size-3.5",
+  sm: "h-7 rounded-(--chatcn-radius-sm) px-2.5 text-[0.8125rem]/[1.25rem] [&_svg]:size-3.5",
+  md: "h-8 rounded-(--chatcn-radius-md) px-3 text-[0.875rem]/[1.25rem] tracking-[-0.003em] [&_svg]:size-4",
+  lg: "h-9 rounded-(--chatcn-radius-md) px-3.5 text-[0.875rem]/[1.25rem] tracking-[-0.003em] [&_svg]:size-4",
+  "icon-xs": "size-6 rounded-(--chatcn-radius-sm) active:scale-(--chatcn-press-scale-icon) [&_svg]:size-3.5",
+  "icon-sm": "size-7 rounded-(--chatcn-radius-sm) active:scale-(--chatcn-press-scale-icon) [&_svg]:size-3.5",
+  "icon-md": "size-8 rounded-(--chatcn-radius-md) active:scale-(--chatcn-press-scale-icon) [&_svg]:size-4",
+  "icon-lg": "size-9 rounded-(--chatcn-radius-md) active:scale-(--chatcn-press-scale-icon) [&_svg]:size-4",
+}
+
+/** Class names for anything that should look like a button, such as a link. */
+function buttonVariants({
+  variant = "ghost",
+  size = "md",
+}: {
+  variant?: ButtonVariant
+  size?: ButtonSize
+} = {}) {
+  return cn(base, variants[variant], sizes[size])
+}
+
+export function Button({
+  variant = "ghost",
+  size = "md",
+  type = "button",
+  className,
+  ...props
+}: ButtonProps) {
+  return (
+    <button
+      type={type}
+      data-slot="button"
+      data-variant={variant}
+      className={cn(buttonVariants({ variant, size }), className)}
+      {...props}
+    />
+  )
+}
+
+const iconNode4: IconNode = [
+  ["path", {"d":"m6 9.25 4.23 4.23a2.5 2.5 0 0 0 3.54 0L18 9.25"}],
+]
+
+const ChevronDownIcon: Icon = /* @__PURE__ */ createIcon("chevron-down", iconNode4)
+
+/* -------------------------------------------------------------------------------------------------
+ * Content
+ * -----------------------------------------------------------------------------------------------*/
+
+interface MenuContentProps extends MenuPrimitive.Popup.Props {
+  /** Default `bottom`. Flips when there is no room. */
+  side?: MenuPrimitive.Positioner.Props["side"]
+  /** Default `start`, so the menu lines up with the trigger's leading edge. */
+  align?: MenuPrimitive.Positioner.Props["align"]
+  /** Gap to the trigger in px. Default 6. */
+  sideOffset?: MenuPrimitive.Positioner.Props["sideOffset"]
+  alignOffset?: MenuPrimitive.Positioner.Props["alignOffset"]
+  container?: MenuPrimitive.Portal.Props["container"]
+}
+
+/** Surface shared by popovers and menus: 12 px radius, surface fill, medium shadow. */
+const popupSurface = cn(
+  "bg-(color:--chatcn-surface) text-(color:--chatcn-fg) shadow-(--chatcn-shadow-md) rounded-(--chatcn-radius-lg) outline-none",
+  "max-h-(--available-height) max-w-(--available-width)",
+  // Shadows vanish in forced colors; keep an edge.
+  "forced-colors:outline-1 forced-colors:outline-solid",
+)
+
+/* -------------------------------------------------------------------------------------------------
+ * Motion
+ *
+ * Enter: opacity, scale from 0.96 and 4 px of travel away from the trigger, 180 ms ease-(--chatcn-ease-out),
+ * growing out of the trigger through `--transform-origin`. Exit: 140 ms to scale 0.98, no travel.
+ * Opened or dismissed with the keyboard, Base UI sets `data-instant` and nothing animates.
+ * Reduced motion keeps the fade and drops scale and travel.
+ * -----------------------------------------------------------------------------------------------*/
+
+const popupMotion = cn(
+  "ease-(--chatcn-ease-out) origin-(--transform-origin) transition-[opacity,scale,translate] duration-180",
+  "data-[starting-style]:scale-96 data-[starting-style]:opacity-0",
+  "data-[side=bottom]:data-[starting-style]:-translate-y-1 data-[side=top]:data-[starting-style]:translate-y-1",
+  "data-[side=left]:data-[starting-style]:translate-x-1 data-[side=right]:data-[starting-style]:-translate-x-1",
+  "data-[side=inline-end]:data-[starting-style]:-translate-x-1 data-[side=inline-start]:data-[starting-style]:translate-x-1",
+  "data-[ending-style]:scale-98 data-[ending-style]:opacity-0 data-[ending-style]:duration-140",
+  "data-[instant]:transition-none",
+  "motion-reduce:translate-none! motion-reduce:scale-none!",
+)
+
+/** The floating list. Portalled, positioned and at least as wide as its trigger. */
+function MenuContent({
+  side = "bottom",
+  align = "start",
+  sideOffset = 6,
+  alignOffset = 0,
+  container,
+  className,
+  ...props
+}: MenuContentProps) {
+  return (
+    <MenuPrimitive.Portal container={container}>
+      <MenuPrimitive.Positioner
+        side={side}
+        align={align}
+        sideOffset={sideOffset}
+        alignOffset={alignOffset}
+        className="z-50 outline-none"
+      >
+        <MenuPrimitive.Popup
+          data-slot="menu-content"
+          className={cn(
+            popupSurface,
+            popupMotion,
+            "chatcn-scroll min-w-[max(11rem,var(--anchor-width))] overflow-y-auto p-1",
+            className,
+          )}
+          {...props}
+        />
+      </MenuPrimitive.Positioner>
+    </MenuPrimitive.Portal>
+  )
+}
+
+/** Inline confirmation inside the menu. Focus moves to Cancel, the safe choice. */
+function RiskyConfirm({
+  mode,
+  onCancel,
+  onConfirm,
+}: {
+  mode: PermissionModeOption
+  onCancel: () => void
+  onConfirm: () => void
+}) {
+  const cancelRef = React.useRef<HTMLButtonElement>(null)
+  // Unique per instance: two composers on one page must not share a label id.
+  const titleId = React.useId()
+  React.useEffect(() => cancelRef.current?.focus({ preventScroll: true }), [])
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset would add form semantics inside a menu
+    <div
+      role="group"
+      aria-labelledby={titleId}
+      data-slot="permission-mode-confirm"
+      className="flex flex-col gap-3 p-2"
+      onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.stopPropagation()
+          onCancel()
+        }
+      }}
+    >
+      <div className="flex flex-col gap-1">
+        <p id={titleId} className="text-[0.875rem]/[1.25rem] tracking-[-0.003em] text-(color:--chatcn-fg) font-medium">
+          Turn on {mode.label.toLowerCase()}?
+        </p>
+        <p className="text-[0.8125rem]/[1.25rem] text-(color:--chatcn-fg-muted) text-pretty">
+          The agent will edit files and run commands without asking. Hard blocks still apply.
+        </p>
+      </div>
+      <div className="flex justify-end gap-1.5">
+        <Button ref={cancelRef} size="sm" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button size="sm" variant="solid" onClick={onConfirm}>
+          Turn on
+        </Button>
+      </div>
+    </div>
+  )
+}
+
+/** Groups radio items. Controlled with `value` and `onValueChange`. */
+function MenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
+  return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Structure
+ * -----------------------------------------------------------------------------------------------*/
+
+function MenuGroup(props: MenuPrimitive.Group.Props) {
+  return <MenuPrimitive.Group data-slot="menu-group" {...props} />
+}
+
+/** Names the group it sits in. Must be inside a `MenuGroup` or `MenuRadioGroup`. Sentence case. */
+function MenuLabel({ className, ...props }: MenuPrimitive.GroupLabel.Props) {
+  return (
+    <MenuPrimitive.GroupLabel
+      data-slot="menu-label"
+      className={cn(
+        "text-[0.75rem]/[1rem] text-(color:--chatcn-fg-subtle) flex h-7 items-center gap-1.5 px-2 font-medium select-none",
+        "[&_svg]:size-3.5",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
+/* -------------------------------------------------------------------------------------------------
+ * Geometry: a 12 px container with 4 px padding holds 8 px items, so the radii stay concentric.
+ * Highlight is instant: menus are used too often for an animated hover.
+ * -----------------------------------------------------------------------------------------------*/
+
+const item = cn(
+  "group/menu-item rounded-(--chatcn-radius-md) relative flex min-h-8 w-full cursor-default items-center gap-2 px-2 py-1.5",
+  "text-[0.875rem]/[1.25rem] tracking-[-0.003em] text-(color:--chatcn-fg) text-start outline-none select-none",
+  "data-[highlighted]:bg-(color:--chatcn-fill-hover) data-[popup-open]:bg-(color:--chatcn-fill)",
+  "data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+  "[&>svg]:text-(color:--chatcn-fg-subtle) data-[highlighted]:[&>svg]:text-(color:--chatcn-fg) [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "pointer-coarse:min-h-11",
+)
+
+/** Reserved slot at the end of the row, so checking an item never shifts its label. */
+function IndicatorSlot({ children }: { children: React.ReactNode }) {
+  return (
+    <span aria-hidden="true" className="ms-auto grid size-4 shrink-0 place-items-center ps-1">
+      {children}
+    </span>
+  )
+}
+
+const iconNode5: IconNode = [
+  ["path", {"d":"m4.5 12.75 3.23 3.23a2.5 2.5 0 0 0 3.54 0l8.48-8.48"}],
+]
+
+const CheckIcon: Icon = /* @__PURE__ */ createIcon("check", iconNode5)
+
+/** One choice of a radio group. The check sits at the end of the row. */
+function MenuRadioItem({
+  className,
+  children,
+  ...props
+}: MenuPrimitive.RadioItem.Props & { children?: React.ReactNode }) {
+  return (
+    <MenuPrimitive.RadioItem data-slot="menu-radio-item" className={cn(item, className)} {...props}>
+      {children}
+      <IndicatorSlot>
+        <MenuPrimitive.RadioItemIndicator className="text-(color:--chatcn-fg) grid place-items-center">
+          <CheckIcon />
+        </MenuPrimitive.RadioItemIndicator>
+      </IndicatorSlot>
+    </MenuPrimitive.RadioItem>
+  )
+}
+
+/**
+ * Compact permission selector for the composer: Ask before edits, Edit automatically, Plan only.
+ * The trigger shows the current mode as an icon and a short label. A risky mode inverts the
+ * trigger, so the state is legible at a glance without a color.
+ */
+export function PermissionMode({
+  modes = permissionModes,
+  value: valueProp,
+  defaultValue,
+  onValueChange,
+  confirmRisky,
+  iconOnly = false,
+  disabled,
+  side = "top",
+  className,
+}: PermissionModeProps) {
+  const [valueState, setValueState] = React.useState(defaultValue ?? modes[0]?.id ?? "")
+  const value = valueProp ?? valueState
+  const current = modes.find((m) => m.id === value) ?? modes[0]
+  const [open, setOpen] = React.useState(false)
+  const [confirming, setConfirming] = React.useState<PermissionModeOption>()
+  const confirmed = React.useRef(new Set<string>())
+
+  const commit = (id: string) => {
+    if (valueProp === undefined) setValueState(id)
+    onValueChange?.(id)
+  }
+
+  const choose = async (id: string) => {
+    const mode = modes.find((m) => m.id === id)
+    if (!mode || id === value) return
+    if (mode.risky && !confirmed.current.has(id)) {
+      if (confirmRisky) {
+        setOpen(false)
+        if (await confirmRisky(mode)) {
+          confirmed.current.add(id)
+          commit(id)
+        }
+        return
+      }
+      setConfirming(mode)
+      return
+    }
+    commit(id)
+    setOpen(false)
+  }
+
+  if (!current) return null
+  const risky = current.risky === true
+
+  return (
+    <Menu
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (!next) setConfirming(undefined)
+      }}
+    >
+      <MenuTrigger
+        disabled={disabled}
+        aria-label={iconOnly ? `Permissions: ${current.label}` : undefined}
+        render={
+          <Button
+            variant="ghost"
+            size="sm"
+            data-slot="permission-mode-trigger"
+            data-permission-mode={current.id}
+            data-risky={risky ? "" : undefined}
+            className={cn(
+              "gap-1.5 ps-2 pe-1.5 pointer-coarse:h-11",
+              "data-[popup-open]:bg-(color:--chatcn-fill-hover) data-[popup-open]:text-(color:--chatcn-fg)",
+              risky &&
+                "bg-(color:--chatcn-fg) text-(color:--chatcn-bg) hover:bg-(color:--chatcn-gray-900) hover:text-(color:--chatcn-bg) data-[popup-open]:bg-(color:--chatcn-gray-900) data-[popup-open]:text-(color:--chatcn-bg)",
+              iconOnly && "pe-1",
+              className,
+            )}
+          />
+        }
+      >
+        <span
+          key={current.id}
+          aria-hidden="true"
+          className="grid place-items-center motion-safe:animate-[chatcn-swap_150ms_var(--chatcn-ease-out)]"
+        >
+          {current.icon}
+        </span>
+        {iconOnly ? null : <span className="truncate">{current.label}</span>}
+        <ChevronDownIcon
+          aria-hidden="true"
+          className={cn("opacity-60", risky ? "text-(color:--chatcn-bg)" : "text-(color:--chatcn-fg-subtle)")}
+        />
+      </MenuTrigger>
+      <MenuContent side={side} className="w-80">
+        {confirming ? (
+          <RiskyConfirm
+            mode={confirming}
+            onCancel={() => setConfirming(undefined)}
+            onConfirm={() => {
+              confirmed.current.add(confirming.id)
+              commit(confirming.id)
+              setConfirming(undefined)
+              setOpen(false)
+            }}
+          />
+        ) : (
+          <MenuRadioGroup value={value} onValueChange={(id) => void choose(id as string)}>
+            <MenuGroup>
+              <MenuLabel>Permissions</MenuLabel>
+              {modes.map((mode) => (
+                <MenuRadioItem
+                  key={mode.id}
+                  value={mode.id}
+                  disabled={mode.disabled}
+                  closeOnClick={false}
+                  className="items-start gap-2.5 py-2"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="text-(color:--chatcn-fg-subtle) group-data-[highlighted]/menu-item:text-(color:--chatcn-fg) mt-px grid shrink-0 place-items-center"
+                  >
+                    {mode.icon}
+                  </span>
+                  <span className="flex min-w-0 flex-col">
+                    <span className="flex items-center gap-1.5">
+                      {mode.label}
+                      {mode.risky ? (
+                        <span className="text-[0.75rem]/[1rem] text-(color:--chatcn-fg-subtle)">No approvals</span>
+                      ) : null}
+                    </span>
+                    {mode.description ? (
+                      <span className="text-[0.75rem]/[1rem] text-(color:--chatcn-fg-subtle) text-pretty">
+                        {mode.description}
+                      </span>
+                    ) : null}
+                  </span>
+                </MenuRadioItem>
+              ))}
+            </MenuGroup>
+          </MenuRadioGroup>
+        )}
+      </MenuContent>
+    </Menu>
+  )
+}
+
+/** The mode after `value`, wrapping around. Bind it to Shift+Tab in the composer. */
+export function nextPermissionMode(modes: PermissionModeOption[], value: string) {
+  const enabled = modes.filter((m) => !m.disabled)
+  if (enabled.length === 0) return value
+  const i = enabled.findIndex((m) => m.id === value)
+  return enabled[(i + 1) % enabled.length]?.id ?? value
+}
+
+const iconNode6: IconNode = [
+  ["path", {"d":"M14.5 2.75 9.19 9.82a1.5 1.5 0 0 0 1.43 2.39l2.76-.42a1.5 1.5 0 0 1 1.43 2.39L9.5 21.25"}],
+]
+
+const ZapIcon: Icon = /* @__PURE__ */ createIcon("zap", iconNode6)
+
+/** Opt-in fourth mode. Marked risky: the trigger inverts and choosing it asks once. */
+export const fullAccessMode: PermissionModeOption = {
+  id: "full",
+  label: "Full access",
+  icon: <ZapIcon />,
+  description: "Edits and runs commands without asking. Use in a sandbox.",
+  risky: true,
+}
+
+export default PermissionMode
