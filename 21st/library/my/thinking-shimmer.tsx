@@ -1,0 +1,30 @@
+// karaui.kamisama-v0.my.id/components/agents/loading-states
+import type { ReactNode } from "react";
+import { TextShimmer } from "@/components/ui/text-shimmer";
+import { cn } from "@/lib/utils";
+
+export interface ThinkingShimmerProps {
+  /** Loading message shown to the user. */
+  children?: ReactNode;
+  /** Seconds taken for one shimmer pass. */
+  duration?: number;
+  className?: string;
+}
+
+export function ThinkingShimmer({
+  children = "Thinking…",
+  duration = 1.8,
+  className,
+}: ThinkingShimmerProps) {
+  return (
+    <TextShimmer
+      as="span"
+      duration={duration}
+      className={cn("font-medium", className)}
+    >
+      {children}
+    </TextShimmer>
+  );
+}
+
+export default ThinkingShimmer;

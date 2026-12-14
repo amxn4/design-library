@@ -1,0 +1,159 @@
+"use client"
+
+// Sona UI (sona-ui.vercel.app) by Dinil Thilakarathne, MIT License.
+// Source: https://github.com/Dinil-Thilakarathne/sona-ui/blob/master/src/registry/sonaui/link-preview/link-preview.tsx
+
+import useMeasure from "react-use-measure";
+import { type Transition, AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { useCallback, useState, useSyncExternalStore } from "react"
+import { FaArrowUpRightFromSquare } from "react-icons/fa6"
+import { cn } from "@/lib/utils"
+
+/** Shared easing curves for stateful Sona UI motion. */
+export const motionEasing = {
+  enter: [0.23, 1, 0.32, 1],
+  exit: [0.4, 0, 1, 1],
+  move: [0.65, 0, 0.35, 1],
+} as const;
+
+/** Semantic motion transitions. Choose by interaction purpose, not component. */
+export const motionTransition = {
+  instant: { duration: 0 },
+  reduced: { duration: 0.12, ease: motionEasing.enter },
+  feedback: { type: "spring", bounce: 0, duration: 0.22 },
+  enter: { duration: 0.18, ease: motionEasing.enter },
+  exit: { duration: 0.12, ease: motionEasing.exit },
+  spatial: { type: "spring", bounce: 0, duration: 0.35 },
+  expressive: { type: "spring", bounce: 0.18, duration: 0.4 },
+} satisfies Record<string, Transition>;
+
+function useMediaQuery(query: string) {
+  const getSnapshot = useCallback(
+    () => window.matchMedia(query).matches,
+    [query],
+  );
+  const subscribe = useCallback(
+    (callback: () => void) => {
+      const mediaQuery = window.matchMedia(query);
+      mediaQuery.addEventListener("change", callback);
+      return () => mediaQuery.removeEventListener("change", callback);
+    },
+    [query],
+  );
+
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
+}
+
+interface LinkPreviewProps extends React.HTMLAttributes<HTMLAnchorElement> {
+  /** The URL of the link to preview. */
+  link: string;
+  /** The text to display for the link. */
+  text: string;
+  /**
+   * Whether to show an icon next to the link text.
+   * @default true
+   */
+  showIcon?: boolean;
+}
+
+export default function LinkPreview({
+  link,
+  text,
+  showIcon = true,
+  className,
+  onMouseEnter,
+  onMouseLeave,
+  onFocus,
+  onBlur,
+  ...linkProps
+}: LinkPreviewProps) {
+  // scroll: true keeps viewport coordinates fresh while the page scrolls
+  const [containerRef, containerBounds] = useMeasure({ scroll: true });
+  const desktop = useMediaQuery("(min-width: 768px)");
+  const shouldReduceMotion = useReducedMotion();
+
+  const [isHover, setIsHover] = useState(false);
+
+  return (
+    <>
+      <a
+        href={link}
+        className={cn(
+          "inline-flex relative items-center underline underline-offset-3 cursor-pointer",
+          className,
+        )}
+        onMouseEnter={(e) => {
+          onMouseEnter?.(e);
+          if (desktop) setIsHover(true);
+        }}
+        onMouseLeave={(e) => {
+          onMouseLeave?.(e);
+          setIsHover(false);
+        }}
+        onFocus={(e) => {
+          onFocus?.(e);
+          if (desktop) setIsHover(true);
+        }}
+        onBlur={(e) => {
+          onBlur?.(e);
+          setIsHover(false);
+        }}
+        ref={containerRef}
+        {...linkProps}
+      >
+        {text}
+        {showIcon && (
+          <span className="ml-1 text-sm">
+            <FaArrowUpRightFromSquare />
+          </span>
+        )}
+      </a>
+      <AnimatePresence>
+        {isHover && desktop && (
+          <aside
+            aria-label={`Link preview for ${link}`}
+            className="fixed z-50 -translate-x-1/2 -translate-y-full pointer-events-auto"
+            style={{
+              left: containerBounds.left + containerBounds.width / 2,
+              top: containerBounds.top - 8,
+            }}
+            onMouseEnter={() => setIsHover(true)}
+            onMouseLeave={() => setIsHover(false)}
+          >
+            <motion.div
+              className="overflow-clip w-fit bg-popover text-popover-foreground border border-border rounded-xl shadow-xl origin-bottom"
+              initial={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.95, y: 4 }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={
+                shouldReduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.97 }
+              }
+              transition={
+                shouldReduceMotion
+                  ? motionTransition.reduced
+                  : motionTransition.enter
+              }
+            >
+              <div className="flex flex-col gap-y-2 px-4 py-2 w-fit rounded-xl">
+                <div className="flex justify-between gap-x-4 w-full text-sm">
+                  External Link
+                  <a href={link} aria-label={`Open ${link}`}>
+                    <FaArrowUpRightFromSquare />
+                  </a>
+                </div>
+                <a href={link} className="text-nowrap underline">
+                  {link}
+                </a>
+              </div>
+            </motion.div>
+          </aside>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
