@@ -1,0 +1,2 @@
+0:{"a":"$@1","f":"","q":"","i":false}
+1:{"_apiError":{"code":"rate_limited","message":"You've used today's free copy — sign in for unlimited free prompts."}}

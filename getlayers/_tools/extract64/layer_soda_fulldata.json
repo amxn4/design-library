@@ -1,0 +1,238 @@
+{
+ "id": "soda",
+ "title": "Soda",
+ "category": "template",
+ "tags": [
+  "hero"
+ ],
+ "stack": [
+  "hero"
+ ],
+ "tier": "Free",
+ "description": "A 3D soda can floats and follows your cursor while berries scatter from your touch and the whole world shifts color when you pick a flavor.",
+ "image": "https://storage.getlayers.ai/templates/soda.webp",
+ "posterVideo": "https://storage.getlayers.ai/templates/soda.mp4",
+ "posterVideoPreview": "https://storage.getlayers.ai/templates/soda-preview.mp4",
+ "mockupDesktop": "https://storage.getlayers.ai/templates/soda-desktop.mp4",
+ "mockupMobile": "https://storage.getlayers.ai/templates/soda-mobile.mp4",
+ "optimizationReport": {
+  "performance": {
+   "mobile": {
+    "testedAt": "2026-10-05T20:02:03.697Z",
+    "runs": 3,
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "cpuSlowdown": 4,
+    "network": "4g",
+    "input": "touch",
+    "p50": 9.1,
+    "p95": 17.7,
+    "p99": 25.4,
+    "max": 34,
+    "droppedPct": 1.64,
+    "over50": 0,
+    "over100": 0,
+    "frames": 362,
+    "verdict": "smooth"
+   },
+   "desktop": {
+    "testedAt": "2026-10-05T20:02:03.697Z",
+    "runs": 3,
+    "viewport": {
+     "width": 1440,
+     "height": 900
+    },
+    "cpuSlowdown": 1,
+    "network": "wifi",
+    "input": "wheel",
+    "p50": 8.3,
+    "p95": 10,
+    "p99": 10.3,
+    "max": 10.4,
+    "droppedPct": 0,
+    "over50": 0,
+    "over100": 0,
+    "frames": 974,
+    "verdict": "ideal"
+   }
+  },
+  "seo": {
+   "mobile": {
+    "reportUrl": "https://storage.getlayers.ai/reports/soda-pagespeed-mobile-45cb2e3a4f.html",
+    "testedAt": "2026-10-08T16:34:35.619Z",
+    "lighthouse": "13.5.0",
+    "scores": {
+     "performance": 97,
+     "accessibility": 100,
+     "bestPractices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "FCP": 901,
+     "LCP": 2551,
+     "TBT": 22,
+     "CLS": 0,
+     "SI": 901
+    }
+   },
+   "desktop": {
+    "reportUrl": "https://storage.getlayers.ai/reports/soda-pagespeed-desktop-a5fe78a4a8.html",
+    "testedAt": "2026-10-08T16:34:57.407Z",
+    "lighthouse": "13.5.0",
+    "scores": {
+     "performance": 100,
+     "accessibility": 100,
+     "bestPractices": 100,
+     "seo": 100
+    },
+    "metrics": {
+     "FCP": 281,
+     "LCP": 541,
+     "TBT": 20,
+     "CLS": 0,
+     "SI": 343
+    }
+   },
+   "audits": [
+    {
+     "id": "is-crawlable",
+     "title": "Page isn\u00e2\u0080\u0099t blocked from indexing",
+     "pass": true
+    },
+    {
+     "id": "document-title",
+     "title": "Document has a `<title>` element",
+     "pass": true
+    },
+    {
+     "id": "meta-description",
+     "title": "Document has a meta description",
+     "pass": true
+    },
+    {
+     "id": "http-status-code",
+     "title": "Page has successful HTTP status code",
+     "pass": true
+    },
+    {
+     "id": "link-text",
+     "title": "Links have descriptive text",
+     "pass": true
+    },
+    {
+     "id": "crawlable-anchors",
+     "title": "Links are crawlable",
+     "pass": true
+    },
+    {
+     "id": "robots-txt",
+     "title": "robots.txt is valid",
+     "pass": true
+    },
+    {
+     "id": "image-alt",
+     "title": "Image elements have `[alt]` attributes",
+     "pass": true
+    },
+    {
+     "id": "hreflang",
+     "title": "Document has a valid `hreflang`",
+     "pass": true
+    },
+    {
+     "id": "canonical",
+     "title": "Document has a valid `rel=canonical`",
+     "pass": true
+    }
+   ],
+   "declares": {
+    "jsonLd": [
+     "Organization",
+     "WebSite"
+    ],
+    "openGraph": true,
+    "twitterCard": true,
+    "canonical": true,
+    "sitemap": true,
+    "robots": true,
+    "llms": false
+   }
+  }
+ },
+ "likes": 522,
+ "createdAt": "2026-06-07",
+ "typeTags": [
+  "hero",
+  "ecommerce"
+ ],
+ "tone": "dark",
+ "mood": [
+  "organic",
+  "playful"
+ ],
+ "keywords": [
+  "hero",
+  "product",
+  "beverage",
+  "3d",
+  "model-viewer",
+  "gsap",
+  "parallax",
+  "glass",
+  "static",
+  "soda",
+  "single",
+  "screen",
+  "zero",
+  "sugar",
+  "real",
+  "time",
+  "can",
+  "floats",
+  "dead",
+  "center",
+  "inside",
+  "emerald",
+  "radial",
+  "glow",
+  "while",
+  "cursive",
+  "pure",
+  "refreshingly",
+  "clean",
+  "headlines",
+  "flank",
+  "swarm",
+  "cherries",
+  "leaves",
+  "cursor",
+  "frosted",
+  "chrome",
+  "nav",
+  "flavor",
+  "cards",
+  "frames",
+  "edges",
+  "image",
+  "bubbles",
+  "drift",
+  "continuously",
+  "clicking",
+  "card",
+  "spins",
+  "cross",
+  "fades",
+  "whole",
+  "background",
+  "green",
+  "blue",
+  "swaps",
+  "fruit",
+  "blueberries",
+  "ecommerce"
+ ],
+ "stackPreview": "/mocks/stack-preview-v2.webp",
+ "hasFigma": false
+}

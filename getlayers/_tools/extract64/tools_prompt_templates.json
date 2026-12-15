@@ -1,0 +1,2348 @@
+[
+ {
+  "slug": "svg-to-3d",
+  "name": "SVG to 3D",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "depth",
+    "label": "Extrusion depth",
+    "min": 0,
+    "max": 200,
+    "step": 5,
+    "value": 60,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "bevel",
+    "label": "Bevel",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "value": 4,
+    "unit": "px"
+   },
+   {
+    "kind": "select",
+    "key": "material",
+    "label": "Material",
+    "options": [
+     "Brushed metal",
+     "Frosted glass",
+     "Matte plastic",
+     "Liquid chrome",
+     "Clay"
+    ],
+    "value": "Liquid chrome"
+   },
+   {
+    "kind": "select",
+    "key": "lighting",
+    "label": "Lighting",
+    "options": [
+     "Studio three-point",
+     "Rim + fill",
+     "Single key",
+     "Overcast dome"
+    ],
+    "value": "Rim + fill"
+   },
+   {
+    "kind": "toggle",
+    "key": "spin",
+    "label": "Idle rotation",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a Three.js scene that extrudes the supplied SVG path into a 3D mesh.\n\nGeometry: extrude to {{depth}} with a {{bevel}} bevel, smooth normals.\nMaterial: {{material}}, physically based, subtle roughness variation.\nLighting: {{lighting}}, soft shadows, neutral environment.\nMotion: {{spin}} idle rotation on Y.\n\nRender at device pixel ratio, resize with the container, and pause the loop when off-screen.",
+  "defaults": {
+   "depth": "60",
+   "bevel": "4",
+   "material": "Liquid chrome",
+   "lighting": "Rim + fill",
+   "spin": "true"
+  },
+  "rendered_default_prompt": "Build a Three.js scene that extrudes the supplied SVG path into a 3D mesh.\n\nGeometry: extrude to 60 with a 4 bevel, smooth normals.\nMaterial: Liquid chrome, physically based, subtle roughness variation.\nLighting: Rim + fill, soft shadows, neutral environment.\nMotion: true idle rotation on Y.\n\nRender at device pixel ratio, resize with the container, and pause the loop when off-screen.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "holographic-cloth",
+  "name": "Holographic Cloth",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "specTint",
+    "label": "Spec tint",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "value": 0.33
+   },
+   {
+    "kind": "range",
+    "key": "holoIntensity",
+    "label": "Holo intensity",
+    "min": 0,
+    "max": 8,
+    "step": 0.01,
+    "value": 3.78
+   },
+   {
+    "kind": "range",
+    "key": "wind",
+    "label": "Wind",
+    "min": 0,
+    "max": 2,
+    "step": 0.01,
+    "value": 0.85
+   },
+   {
+    "kind": "select",
+    "key": "finish",
+    "label": "Finish",
+    "options": [
+     "Glossy",
+     "Satin",
+     "Matte"
+    ],
+    "value": "Matte"
+   }
+  ],
+  "promptTemplate": "Build a real-time holographic cloth in three.js: a CPU verlet simulation rendered with a stock MeshPhysicalMaterial plus onBeforeCompile injections. Tint the SPECULAR with a view-angle rainbow at {{specTint}}, keep the emissive holo layer the small half at {{holoIntensity}}, drive folds with a travelling-wave wind at {{wind}}, and use a {{finish}} finish. Grabbable and pokeable; image-based lighting only.",
+  "defaults": {
+   "specTint": "0.33",
+   "holoIntensity": "3.78",
+   "wind": "0.85",
+   "finish": "Matte"
+  },
+  "rendered_default_prompt": "Build a real-time holographic cloth in three.js: a CPU verlet simulation rendered with a stock MeshPhysicalMaterial plus onBeforeCompile injections. Tint the SPECULAR with a view-angle rainbow at 0.33, keep the emissive holo layer the small half at 3.78, drive folds with a travelling-wave wind at 0.85, and use a Matte finish. Grabbable and pokeable; image-based lighting only.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "image-to-depth-scene",
+  "name": "Image to Depth Scene",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "displacement",
+    "label": "Displacement",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 45,
+    "unit": "%"
+   },
+   {
+    "kind": "range",
+    "key": "parallax",
+    "label": "Camera parallax",
+    "min": 0,
+    "max": 60,
+    "step": 5,
+    "value": 25,
+    "unit": "px"
+   },
+   {
+    "kind": "select",
+    "key": "edges",
+    "label": "Edge handling",
+    "options": [
+     "Stretch",
+     "Inpaint",
+     "Fade out"
+    ],
+    "value": "Inpaint"
+   }
+  ],
+  "promptTemplate": "Build a parallax depth scene from a single image.\n\nDisplace a subdivided plane by the estimated depth map at {{displacement}} strength.\nCamera drifts with pointer at {{parallax}} of travel, eased.\nEdges: {{edges}}.\n\nKeep the plane pixel-aligned at rest so the still reads as the original photograph.",
+  "defaults": {
+   "displacement": "45",
+   "parallax": "25",
+   "edges": "Inpaint"
+  },
+  "rendered_default_prompt": "Build a parallax depth scene from a single image.\n\nDisplace a subdivided plane by the estimated depth map at 45 strength.\nCamera drifts with pointer at 25 of travel, eased.\nEdges: Inpaint.\n\nKeep the plane pixel-aligned at rest so the still reads as the original photograph.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "text-to-3d-lettering",
+  "name": "3D Lettering",
+  "family": "3d",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "face",
+    "label": "Typeface",
+    "options": [
+     "Geometric sans",
+     "Grotesk",
+     "Didone serif",
+     "Monospace",
+     "Condensed display"
+    ],
+    "value": "Didone serif"
+   },
+   {
+    "kind": "range",
+    "key": "depth",
+    "label": "Depth",
+    "min": 10,
+    "max": 300,
+    "step": 10,
+    "value": 120,
+    "unit": "px"
+   },
+   {
+    "kind": "select",
+    "key": "finish",
+    "label": "Finish",
+    "options": [
+     "Polished chrome",
+     "Anodised",
+     "Velvet",
+     "Wet glass"
+    ],
+    "value": "Wet glass"
+   }
+  ],
+  "promptTemplate": "Render extruded 3D lettering.\n\nTypeface: {{face}}. Depth: {{depth}}. Finish: {{finish}}.\nCentre the word, light it so the bevel reads, and let it settle with a spring rather than a linear ease.",
+  "defaults": {
+   "face": "Didone serif",
+   "depth": "120",
+   "finish": "Wet glass"
+  },
+  "rendered_default_prompt": "Render extruded 3D lettering.\n\nTypeface: Didone serif. Depth: 120. Finish: Wet glass.\nCentre the word, light it so the bevel reads, and let it settle with a spring rather than a linear ease.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "mesh-morph-lab",
+  "name": "Mesh Morph Lab",
+  "family": "3d",
+  "tier": "full_stack",
+  "params": [
+   {
+    "kind": "range",
+    "key": "steps",
+    "label": "Morph steps",
+    "min": 2,
+    "max": 24,
+    "step": 1,
+    "value": 8
+   },
+   {
+    "kind": "select",
+    "key": "driver",
+    "label": "Driven by",
+    "options": [
+     "Scroll",
+     "Pointer",
+     "Time",
+     "Click"
+    ],
+    "value": "Scroll"
+   },
+   {
+    "kind": "toggle",
+    "key": "wire",
+    "label": "Show wireframe",
+    "value": false
+   }
+  ],
+  "promptTemplate": "Build a morph between two meshes.\n\n{{steps}} interpolation steps, driven by {{driver}}.\nWireframe overlay: {{wire}}.\nUse spring interpolation, never a linear tween — the shape should overshoot slightly and settle.",
+  "defaults": {
+   "steps": "8",
+   "driver": "Scroll",
+   "wire": "false"
+  },
+  "rendered_default_prompt": "Build a morph between two meshes.\n\n8 interpolation steps, driven by Scroll.\nWireframe overlay: false.\nUse spring interpolation, never a linear tween — the shape should overshoot slightly and settle.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "particle-forms",
+  "name": "Particle Forms",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "count",
+    "label": "Particles",
+    "min": 1000,
+    "max": 200000,
+    "step": 1000,
+    "value": 40000
+   },
+   {
+    "kind": "range",
+    "key": "turbulence",
+    "label": "Turbulence",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 30,
+    "unit": "%"
+   },
+   {
+    "kind": "select",
+    "key": "response",
+    "label": "Pointer response",
+    "options": [
+     "Attract",
+     "Repel",
+     "Swirl",
+     "None"
+    ],
+    "value": "Repel"
+   }
+  ],
+  "promptTemplate": "Scatter the supplied geometry into a GPU particle field.\n\n{{count}} points, curl-noise turbulence at {{turbulence}}.\nPointer: {{response}}, with a falloff radius of roughly a fifth of the viewport.\nInstanced draw, one buffer, no per-frame allocation.",
+  "defaults": {
+   "count": "40000",
+   "turbulence": "30",
+   "response": "Repel"
+  },
+  "rendered_default_prompt": "Scatter the supplied geometry into a GPU particle field.\n\n40000 points, curl-noise turbulence at 30.\nPointer: Repel, with a falloff radius of roughly a fifth of the viewport.\nInstanced draw, one buffer, no per-frame allocation.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "product-turntable",
+  "name": "Product Turntable",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "select",
+    "key": "stage",
+    "label": "Stage",
+    "options": [
+     "Infinite floor",
+     "Pedestal",
+     "Floating",
+     "Reflective pool"
+    ],
+    "value": "Reflective pool"
+   },
+   {
+    "kind": "range",
+    "key": "turns",
+    "label": "Turns per page",
+    "min": 0.25,
+    "max": 4,
+    "step": 0.25,
+    "value": 1
+   },
+   {
+    "kind": "toggle",
+    "key": "shadow",
+    "label": "Contact shadow",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a scroll-driven product turntable.\n\nStage: {{stage}}. {{turns}} full rotations across the scroll range.\nContact shadow: {{shadow}}.\nLock the model's vertical position — only rotation is driven by scroll.",
+  "defaults": {
+   "stage": "Reflective pool",
+   "turns": "1",
+   "shadow": "true"
+  },
+  "rendered_default_prompt": "Build a scroll-driven product turntable.\n\nStage: Reflective pool. 1 full rotations across the scroll range.\nContact shadow: true.\nLock the model's vertical position — only rotation is driven by scroll.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "mesh-gradient-builder",
+  "name": "Mesh Gradient Builder",
+  "family": "gradient",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "points",
+    "label": "Colour points",
+    "min": 2,
+    "max": 12,
+    "step": 1,
+    "value": 5
+   },
+   {
+    "kind": "range",
+    "key": "blur",
+    "label": "Blend softness",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 65,
+    "unit": "%"
+   },
+   {
+    "kind": "select",
+    "key": "motion",
+    "label": "Motion",
+    "options": [
+     "Still",
+     "Slow drift",
+     "Breathing",
+     "Pointer-led"
+    ],
+    "value": "Slow drift"
+   },
+   {
+    "kind": "toggle",
+    "key": "grain",
+    "label": "Film grain",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Write a WebGL2 fragment shader for an animated mesh gradient.\n\n{{points}} colour points, blend softness {{blur}}.\nMotion: {{motion}}. Film grain: {{grain}}.\n\nExpose every colour through a CONFIG uniform map so the palette can be swapped without touching the shader body.",
+  "defaults": {
+   "points": "5",
+   "blur": "65",
+   "motion": "Slow drift",
+   "grain": "true"
+  },
+  "rendered_default_prompt": "Write a WebGL2 fragment shader for an animated mesh gradient.\n\n5 colour points, blend softness 65.\nMotion: Slow drift. Film grain: true.\n\nExpose every colour through a CONFIG uniform map so the palette can be swapped without touching the shader body.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "palette-from-image",
+  "name": "Palette from Image",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "size",
+    "label": "Swatches",
+    "min": 3,
+    "max": 12,
+    "step": 1,
+    "value": 6
+   },
+   {
+    "kind": "select",
+    "key": "space",
+    "label": "Colour space",
+    "options": [
+     "OKLCH",
+     "LAB",
+     "HSL",
+     "sRGB"
+    ],
+    "value": "OKLCH"
+   },
+   {
+    "kind": "toggle",
+    "key": "contrast",
+    "label": "Force AA contrast pairs",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Extract a {{size}}-swatch palette from the supplied image in {{space}}.\n\nEnforce AA contrast pairs: {{contrast}}.\nReturn design tokens — a named role for each swatch (ground, surface, ink, muted, accent), not raw hex values in a list.",
+  "defaults": {
+   "size": "6",
+   "space": "OKLCH",
+   "contrast": "true"
+  },
+  "rendered_default_prompt": "Extract a 6-swatch palette from the supplied image in OKLCH.\n\nEnforce AA contrast pairs: true.\nReturn design tokens — a named role for each swatch (ground, surface, ink, muted, accent), not raw hex values in a list.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "gradient-roller",
+  "name": "Gradient Roller",
+  "family": "gradient",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "select",
+    "key": "mood",
+    "label": "Mood",
+    "options": [
+     "Warm",
+     "Cool",
+     "Neon",
+     "Muted",
+     "Monochrome",
+     "Anything"
+    ],
+    "value": "Anything"
+   },
+   {
+    "kind": "range",
+    "key": "complexity",
+    "label": "Complexity",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "value": 5
+   }
+  ],
+  "promptTemplate": "Generate an animated gradient shader.\n\nMood: {{mood}}. Complexity: {{complexity}} of 10.\nKeep the motion under a two-second loop and expose the palette as uniforms.",
+  "defaults": {
+   "mood": "Anything",
+   "complexity": "5"
+  },
+  "rendered_default_prompt": "Generate an animated gradient shader.\n\nMood: Anything. Complexity: 5 of 10.\nKeep the motion under a two-second loop and expose the palette as uniforms.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "css-gradient-generator",
+  "name": "CSS Gradient Generator",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "type",
+    "label": "Type",
+    "options": [
+     "Linear",
+     "Radial",
+     "Conic"
+    ],
+    "value": "Linear"
+   },
+   {
+    "kind": "range",
+    "key": "angle",
+    "label": "Angle",
+    "min": 0,
+    "max": 360,
+    "step": 15,
+    "value": 135,
+    "unit": "°"
+   },
+   {
+    "kind": "range",
+    "key": "stops",
+    "label": "Stops",
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "value": 3
+   },
+   {
+    "kind": "toggle",
+    "key": "fallback",
+    "label": "sRGB fallback",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Write a {{type}} CSS gradient at {{angle}} with {{stops}} stops.\n\nInterpolate in OKLCH so midpoints keep their chroma.\nInclude an sRGB fallback: {{fallback}}.\nEmit it as a custom property, not an inline background.",
+  "defaults": {
+   "type": "Linear",
+   "angle": "135",
+   "stops": "3",
+   "fallback": "true"
+  },
+  "rendered_default_prompt": "Write a Linear CSS gradient at 135 with 3 stops.\n\nInterpolate in OKLCH so midpoints keep their chroma.\nInclude an sRGB fallback: true.\nEmit it as a custom property, not an inline background.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "colour-ramp-studio",
+  "name": "Colour Ramp Studio",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "steps",
+    "label": "Steps",
+    "min": 5,
+    "max": 15,
+    "step": 2,
+    "value": 11
+   },
+   {
+    "kind": "select",
+    "key": "curve",
+    "label": "Lightness curve",
+    "options": [
+     "Linear",
+     "Ease-out",
+     "S-curve"
+    ],
+    "value": "S-curve"
+   },
+   {
+    "kind": "toggle",
+    "key": "dark",
+    "label": "Emit dark-mode twin",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a {{steps}}-step perceptual colour ramp from the seed colour.\n\nLightness curve: {{curve}}. Emit a dark-mode twin: {{dark}}.\nHold chroma steady across the ramp so no step reads muddier than its neighbours.",
+  "defaults": {
+   "steps": "11",
+   "curve": "S-curve",
+   "dark": "true"
+  },
+  "rendered_default_prompt": "Build a 11-step perceptual colour ramp from the seed colour.\n\nLightness curve: S-curve. Emit a dark-mode twin: true.\nHold chroma steady across the ramp so no step reads muddier than its neighbours.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "duotone-mapper",
+  "name": "Duotone Mapper",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "midpoint",
+    "label": "Midpoint",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 50,
+    "unit": "%"
+   },
+   {
+    "kind": "range",
+    "key": "contrast",
+    "label": "Contrast",
+    "min": 0,
+    "max": 200,
+    "step": 10,
+    "value": 110,
+    "unit": "%"
+   },
+   {
+    "kind": "toggle",
+    "key": "grain",
+    "label": "Add grain",
+    "value": false
+   }
+  ],
+  "promptTemplate": "Apply a luminance-mapped duotone to the supplied image.\n\nMidpoint {{midpoint}}, contrast {{contrast}}, grain {{grain}}.\nMap through luminance, never a multiply blend — the shadows must keep detail.",
+  "defaults": {
+   "midpoint": "50",
+   "contrast": "110",
+   "grain": "false"
+  },
+  "rendered_default_prompt": "Apply a luminance-mapped duotone to the supplied image.\n\nMidpoint 50, contrast 110, grain false.\nMap through luminance, never a multiply blend — the shadows must keep detail.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "shader-backgrounds",
+  "name": "Shader Backgrounds",
+  "family": "background",
+  "tier": "full_stack",
+  "params": [
+   {
+    "kind": "select",
+    "key": "preset",
+    "label": "Preset",
+    "options": [
+     "Caustics",
+     "Liquid metal",
+     "Aurora",
+     "Silk",
+     "Plasma",
+     "Halftone"
+    ],
+    "value": "Caustics"
+   },
+   {
+    "kind": "range",
+    "key": "speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 300,
+    "step": 10,
+    "value": 100,
+    "unit": "%"
+   },
+   {
+    "kind": "range",
+    "key": "scale",
+    "label": "Scale",
+    "min": 25,
+    "max": 400,
+    "step": 25,
+    "value": 100,
+    "unit": "%"
+   },
+   {
+    "kind": "toggle",
+    "key": "pointer",
+    "label": "Pointer reactive",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Apply the {{preset}} shader preset as a full-bleed background.\n\nSpeed {{speed}}, scale {{scale}}, pointer reactive {{pointer}}.\nDrive every colour through the CONFIG uniform map — never edit the shader body to re-tint it.\nPause the render loop when the canvas leaves the viewport.",
+  "defaults": {
+   "preset": "Caustics",
+   "speed": "100",
+   "scale": "100",
+   "pointer": "true"
+  },
+  "rendered_default_prompt": "Apply the Caustics shader preset as a full-bleed background.\n\nSpeed 100, scale 100, pointer reactive true.\nDrive every colour through the CONFIG uniform map — never edit the shader body to re-tint it.\nPause the render loop when the canvas leaves the viewport.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "noise-texture-maker",
+  "name": "Noise Texture Maker",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "kind",
+    "label": "Kind",
+    "options": [
+     "Film grain",
+     "Paper fibre",
+     "Perlin",
+     "Blue noise",
+     "Halftone dot"
+    ],
+    "value": "Film grain"
+   },
+   {
+    "kind": "range",
+    "key": "density",
+    "label": "Density",
+    "min": 5,
+    "max": 100,
+    "step": 5,
+    "value": 35,
+    "unit": "%"
+   },
+   {
+    "kind": "range",
+    "key": "size",
+    "label": "Tile size",
+    "min": 64,
+    "max": 1024,
+    "step": 64,
+    "value": 256,
+    "unit": "px"
+   }
+  ],
+  "promptTemplate": "Generate a seamless {{kind}} texture, {{size}} tile, density {{density}}.\n\nEmit it as a base64 data URI in a CSS custom property so it ships with the stylesheet and costs no request.",
+  "defaults": {
+   "kind": "Film grain",
+   "density": "35",
+   "size": "256"
+  },
+  "rendered_default_prompt": "Generate a seamless Film grain texture, 256 tile, density 35.\n\nEmit it as a base64 data URI in a CSS custom property so it ships with the stylesheet and costs no request.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "animated-mesh-backdrop",
+  "name": "Animated Mesh Backdrop",
+  "family": "background",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "speed",
+    "label": "Drift speed",
+    "min": 0,
+    "max": 200,
+    "step": 10,
+    "value": 60,
+    "unit": "%"
+   },
+   {
+    "kind": "range",
+    "key": "contrast",
+    "label": "Contrast",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 30,
+    "unit": "%"
+   },
+   {
+    "kind": "toggle",
+    "key": "vignette",
+    "label": "Vignette",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a full-bleed animated mesh backdrop.\n\nDrift {{speed}}, contrast {{contrast}}, vignette {{vignette}}.\nKeep luminance variation under 20% across the frame so overlaid text stays legible without a scrim.",
+  "defaults": {
+   "speed": "60",
+   "contrast": "30",
+   "vignette": "true"
+  },
+  "rendered_default_prompt": "Build a full-bleed animated mesh backdrop.\n\nDrift 60, contrast 30, vignette true.\nKeep luminance variation under 20% across the frame so overlaid text stays legible without a scrim.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "caustics-generator",
+  "name": "Caustics Generator",
+  "family": "background",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "range",
+    "key": "loop",
+    "label": "Loop length",
+    "min": 2,
+    "max": 30,
+    "step": 1,
+    "value": 12,
+    "unit": "s"
+   },
+   {
+    "kind": "range",
+    "key": "intensity",
+    "label": "Intensity",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 55,
+    "unit": "%"
+   },
+   {
+    "kind": "select",
+    "key": "depth",
+    "label": "Apparent depth",
+    "options": [
+     "Shallow",
+     "Mid",
+     "Deep"
+    ],
+    "value": "Mid"
+   }
+  ],
+  "promptTemplate": "Write a caustics shader with a seamless {{loop}} loop.\n\nIntensity {{intensity}}, apparent depth {{depth}}.\nUse two offset noise octaves so the loop point is not visible.",
+  "defaults": {
+   "loop": "12",
+   "intensity": "55",
+   "depth": "Mid"
+  },
+  "rendered_default_prompt": "Write a caustics shader with a seamless 12 loop.\n\nIntensity 55, apparent depth Mid.\nUse two offset noise octaves so the loop point is not visible.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "grain-overlay",
+  "name": "Grain Overlay",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "opacity",
+    "label": "Opacity",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "value": 6,
+    "unit": "%"
+   },
+   {
+    "kind": "toggle",
+    "key": "animate",
+    "label": "Animate",
+    "value": false
+   }
+  ],
+  "promptTemplate": "Add a grain overlay at {{opacity}} opacity to break gradient banding.\n\nAnimated: {{animate}}.\nApply it as a pseudo-element on the section, with `pointer-events: none`.",
+  "defaults": {
+   "opacity": "6",
+   "animate": "false"
+  },
+  "rendered_default_prompt": "Add a grain overlay at 6 opacity to break gradient banding.\n\nAnimated: false.\nApply it as a pseudo-element on the section, with `pointer-events: none`.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "pattern-tiler",
+  "name": "Pattern Tiler",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "motif",
+    "label": "Motif",
+    "options": [
+     "Grid",
+     "Isometric",
+     "Dots",
+     "Chevron",
+     "Organic"
+    ],
+    "value": "Isometric"
+   },
+   {
+    "kind": "range",
+    "key": "scale",
+    "label": "Scale",
+    "min": 8,
+    "max": 200,
+    "step": 8,
+    "value": 48,
+    "unit": "px"
+   },
+   {
+    "kind": "toggle",
+    "key": "wang",
+    "label": "Wang tiling",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a tileable {{motif}} pattern at {{scale}}.\n\nWang tiling: {{wang}} — so the repeat is not readable at full-page scale.\nEmit as an SVG data URI in a custom property.",
+  "defaults": {
+   "motif": "Isometric",
+   "scale": "48",
+   "wang": "true"
+  },
+  "rendered_default_prompt": "Build a tileable Isometric pattern at 48.\n\nWang tiling: true — so the repeat is not readable at full-page scale.\nEmit as an SVG data URI in a custom property.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "refract",
+  "name": "Refract",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "pattern",
+    "label": "Pattern",
+    "options": [
+     "Fluted",
+     "Cross-reeded",
+     "Glass block",
+     "Ripple",
+     "Rain",
+     "Wave",
+     "Hammered",
+     "Flemish",
+     "Frosted"
+    ],
+    "value": "Cross-reeded"
+   },
+   {
+    "kind": "range",
+    "key": "scale",
+    "label": "Cell size",
+    "min": 6,
+    "max": 220,
+    "step": 1,
+    "value": 26
+   },
+   {
+    "kind": "range",
+    "key": "relief",
+    "label": "Relief",
+    "min": 0,
+    "max": 3,
+    "step": 0.01,
+    "value": 1.07
+   },
+   {
+    "kind": "range",
+    "key": "thickness",
+    "label": "Depth",
+    "min": 0,
+    "max": 200,
+    "step": 1,
+    "value": 91
+   },
+   {
+    "kind": "range",
+    "key": "dispersion",
+    "label": "Dispersion",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "value": 0.1
+   }
+  ],
+  "promptTemplate": "Build a WebGL fragment shader that renders an image as if seen through obscure glass.\n\nPattern: {{pattern}}. Cell size {{scale}}, relief {{relief}}, depth {{thickness}}, dispersion {{dispersion}}.\nRefract (build a height field → surface normal → refract() a ray through glass of the given thickness), don't displace UVs. Refract red/green/blue at three indices for edge fringing. Measure lengths against a 1200px long edge and compute slope per cell, not per pixel, so exports scale. Fold the UVs at the frame edge rather than clamping. No animation loop — draw only when a parameter changes.",
+  "defaults": {
+   "pattern": "Cross-reeded",
+   "scale": "26",
+   "relief": "1.07",
+   "thickness": "91",
+   "dispersion": "0.1"
+  },
+  "rendered_default_prompt": "Build a WebGL fragment shader that renders an image as if seen through obscure glass.\n\nPattern: Cross-reeded. Cell size 26, relief 1.07, depth 91, dispersion 0.1.\nRefract (build a height field → surface normal → refract() a ray through glass of the given thickness), don't displace UVs. Refract red/green/blue at three indices for edge fringing. Measure lengths against a 1200px long edge and compute slope per cell, not per pixel, so exports scale. Fold the UVs at the frame edge rather than clamping. No animation loop — draw only when a parameter changes.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "section-composer",
+  "name": "Section Composer",
+  "family": "layout",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "select",
+    "key": "skeleton",
+    "label": "Skeleton",
+    "options": [
+     "Hero + rail",
+     "Split feature",
+     "Three-up",
+     "Stat band",
+     "Long-form"
+    ],
+    "value": "Split feature"
+   },
+   {
+    "kind": "range",
+    "key": "rhythm",
+    "label": "Vertical rhythm",
+    "min": 4,
+    "max": 16,
+    "step": 2,
+    "value": 8,
+    "unit": "rem"
+   },
+   {
+    "kind": "toggle",
+    "key": "sticky",
+    "label": "Sticky media column",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a {{skeleton}} page section.\n\nVertical rhythm {{rhythm}}. Sticky media column: {{sticky}}.\nUse real landmarks and one `h2` — never a `div` where a `section` belongs.\nLay siblings out with grid `gap`, not per-element margins.",
+  "defaults": {
+   "skeleton": "Split feature",
+   "rhythm": "8",
+   "sticky": "true"
+  },
+  "rendered_default_prompt": "Build a Split feature page section.\n\nVertical rhythm 8. Sticky media column: true.\nUse real landmarks and one `h2` — never a `div` where a `section` belongs.\nLay siblings out with grid `gap`, not per-element margins.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "type-scale-builder",
+  "name": "Type Scale Builder",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "ratio",
+    "label": "Ratio",
+    "options": [
+     "Minor third 1.2",
+     "Major third 1.25",
+     "Perfect fourth 1.333",
+     "Golden 1.618"
+    ],
+    "value": "Perfect fourth 1.333"
+   },
+   {
+    "kind": "range",
+    "key": "base",
+    "label": "Base size",
+    "min": 14,
+    "max": 22,
+    "step": 1,
+    "value": 17,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "steps",
+    "label": "Steps",
+    "min": 4,
+    "max": 10,
+    "step": 1,
+    "value": 7
+   }
+  ],
+  "promptTemplate": "Build a fluid modular type scale.\n\nRatio {{ratio}}, base {{base}}, {{steps}} steps.\nEmit each step as a `clamp()` custom property so it interpolates on viewport width rather than snapping at breakpoints.",
+  "defaults": {
+   "ratio": "Perfect fourth 1.333",
+   "base": "17",
+   "steps": "7"
+  },
+  "rendered_default_prompt": "Build a fluid modular type scale.\n\nRatio Perfect fourth 1.333, base 17, 7 steps.\nEmit each step as a `clamp()` custom property so it interpolates on viewport width rather than snapping at breakpoints.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "grid-generator",
+  "name": "Grid Generator",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "min",
+    "label": "Min column",
+    "min": 120,
+    "max": 480,
+    "step": 20,
+    "value": 260,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "gap",
+    "label": "Gap",
+    "min": 0,
+    "max": 64,
+    "step": 4,
+    "value": 16,
+    "unit": "px"
+   },
+   {
+    "kind": "toggle",
+    "key": "dense",
+    "label": "Dense packing",
+    "value": false
+   }
+  ],
+  "promptTemplate": "Write an intrinsic CSS grid.\n\nMinimum column {{min}}, gap {{gap}}, dense packing {{dense}}.\nUse `repeat(auto-fit, minmax(...))` — no media queries, and pick a column count the items actually fill.",
+  "defaults": {
+   "min": "260",
+   "gap": "16",
+   "dense": "false"
+  },
+  "rendered_default_prompt": "Write an intrinsic CSS grid.\n\nMinimum column 260, gap 16, dense packing false.\nUse `repeat(auto-fit, minmax(...))` — no media queries, and pick a column count the items actually fill.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "spring-motion-tuner",
+  "name": "Spring Motion Tuner",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "tension",
+    "label": "Tension",
+    "min": 20,
+    "max": 400,
+    "step": 10,
+    "value": 160
+   },
+   {
+    "kind": "range",
+    "key": "friction",
+    "label": "Friction",
+    "min": 5,
+    "max": 80,
+    "step": 1,
+    "value": 24
+   },
+   {
+    "kind": "select",
+    "key": "property",
+    "label": "Property",
+    "options": [
+     "Translate Y",
+     "Scale",
+     "Opacity",
+     "Rotate"
+    ],
+    "value": "Translate Y"
+   }
+  ],
+  "promptTemplate": "Animate {{property}} with a spring at tension {{tension}}, friction {{friction}}.\n\nUse @react-spring/web. No CSS transitions and no keyframes — the motion must be spring-driven so it stays interruptible.",
+  "defaults": {
+   "tension": "160",
+   "friction": "24",
+   "property": "Translate Y"
+  },
+  "rendered_default_prompt": "Animate Translate Y with a spring at tension 160, friction 24.\n\nUse @react-spring/web. No CSS transitions and no keyframes — the motion must be spring-driven so it stays interruptible.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "shadow-stack-builder",
+  "name": "Shadow Stack Builder",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "elevation",
+    "label": "Elevation",
+    "min": 1,
+    "max": 24,
+    "step": 1,
+    "value": 8
+   },
+   {
+    "kind": "range",
+    "key": "layers",
+    "label": "Layers",
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "value": 5
+   },
+   {
+    "kind": "select",
+    "key": "light",
+    "label": "Light source",
+    "options": [
+     "Top",
+     "Top-left",
+     "Top-right",
+     "Ambient only"
+    ],
+    "value": "Top"
+   }
+  ],
+  "promptTemplate": "Build a layered box-shadow stack.\n\nElevation {{elevation}}, {{layers}} layers, light from {{light}}.\nSeparate ambient from direct shadow and tint both toward the surface hue — never pure black.",
+  "defaults": {
+   "elevation": "8",
+   "layers": "5",
+   "light": "Top"
+  },
+  "rendered_default_prompt": "Build a layered box-shadow stack.\n\nElevation 8, 5 layers, light from Top.\nSeparate ambient from direct shadow and tint both toward the surface hue — never pure black.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "focus-ring-designer",
+  "name": "Focus Ring Designer",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "width",
+    "label": "Ring width",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "value": 2,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "offset",
+    "label": "Offset",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "value": 2,
+    "unit": "px"
+   },
+   {
+    "kind": "toggle",
+    "key": "inner",
+    "label": "Inner contrast ring",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Design a `:focus-visible` ring.\n\nWidth {{width}}, offset {{offset}}, inner contrast ring {{inner}}.\nVerify 3:1 against every surface it lands on, and never remove the outline without replacing it.",
+  "defaults": {
+   "width": "2",
+   "offset": "2",
+   "inner": "true"
+  },
+  "rendered_default_prompt": "Design a `:focus-visible` ring.\n\nWidth 2, offset 2, inner contrast ring true.\nVerify 3:1 against every surface it lands on, and never remove the outline without replacing it.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "text-animations",
+  "name": "Text Animations",
+  "family": "layout",
+  "tier": "free",
+  "params": [],
+  "promptTemplate": "Animate this text with the `spring-text-engine` library, spring-driven (no CSS transitions or framer-motion). Split it into letters/words/lines and stagger each from an out state to an in state.",
+  "defaults": {},
+  "rendered_default_prompt": "Animate this text with the `spring-text-engine` library, spring-driven (no CSS transitions or framer-motion). Split it into letters/words/lines and stagger each from an out state to an in state.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "image-motion",
+  "name": "Image Motion",
+  "family": "layout",
+  "tier": "free",
+  "params": [],
+  "promptTemplate": "Build an animated image showcase that arranges my images in a looping 3D composition with `@react-spring/web` (spring-driven, no CSS transitions or framer-motion). Use CSS 3D transforms — perspective on the stage, transform-style: preserve-3d on the rig.",
+  "defaults": {},
+  "rendered_default_prompt": "Build an animated image showcase that arranges my images in a looping 3D composition with `@react-spring/web` (spring-driven, no CSS transitions or framer-motion). Use CSS 3D transforms — perspective on the stage, transform-style: preserve-3d on the rig.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "custom-cursors",
+  "name": "Custom Cursors",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "ease",
+    "label": "Follow",
+    "min": 0.04,
+    "max": 0.4,
+    "step": 0.01,
+    "value": 0.14
+   },
+   {
+    "kind": "range",
+    "key": "ring",
+    "label": "Ring size",
+    "min": 18,
+    "max": 90,
+    "step": 1,
+    "value": 36,
+    "unit": "px"
+   }
+  ],
+  "promptTemplate": "Build a custom cursor effect in vanilla JS + CSS (no libraries). Track the pointer on a single requestAnimationFrame loop, size any canvas to devicePixelRatio, respect prefers-reduced-motion, and clean up listeners on teardown.",
+  "defaults": {
+   "ease": "0.14",
+   "ring": "36"
+  },
+  "rendered_default_prompt": "Build a custom cursor effect in vanilla JS + CSS (no libraries). Track the pointer on a single requestAnimationFrame loop, size any canvas to devicePixelRatio, respect prefers-reduced-motion, and clean up listeners on teardown.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "dither-art",
+  "name": "Dither Art",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "intensity",
+    "label": "Intensity",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 50
+   },
+   {
+    "kind": "range",
+    "key": "scale",
+    "label": "Scale",
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "value": 4
+   },
+   {
+    "kind": "range",
+    "key": "speed",
+    "label": "Speed",
+    "min": 0.1,
+    "max": 5,
+    "step": 0.1,
+    "value": 1,
+    "unit": "×"
+   }
+  ],
+  "promptTemplate": "Build an animated generative Canvas-2D artwork: an effect fills a grayscale field, an ordered-dither pass thresholds it to two colours, and a stack of post-processing passes finishes it. Render on a single <canvas> with a requestAnimationFrame loop, at devicePixelRatio, and pause when off-screen.",
+  "defaults": {
+   "intensity": "50",
+   "scale": "4",
+   "speed": "1"
+  },
+  "rendered_default_prompt": "Build an animated generative Canvas-2D artwork: an effect fills a grayscale field, an ordered-dither pass thresholds it to two colours, and a stack of post-processing passes finishes it. Render on a single <canvas> with a requestAnimationFrame loop, at devicePixelRatio, and pause when off-screen.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "orb-studio",
+  "name": "Orb Studio",
+  "family": "3d",
+  "tier": "unlimited_plus",
+  "params": [
+   {
+    "kind": "select",
+    "key": "state",
+    "label": "State",
+    "options": [
+     "Idle",
+     "Listening",
+     "Thinking",
+     "Speaking",
+     "Success",
+     "Error"
+    ],
+    "value": "Idle"
+   },
+   {
+    "kind": "select",
+    "key": "quality",
+    "label": "Quality",
+    "options": [
+     "Low",
+     "Balanced",
+     "High"
+    ],
+    "value": "Balanced"
+   },
+   {
+    "kind": "range",
+    "key": "intensity",
+    "label": "Intensity",
+    "min": 0.25,
+    "max": 2,
+    "step": 0.05,
+    "value": 0.95
+   },
+   {
+    "kind": "range",
+    "key": "glow",
+    "label": "Glow",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 0.9
+   },
+   {
+    "kind": "range",
+    "key": "size",
+    "label": "Size",
+    "min": 96,
+    "max": 420,
+    "step": 4,
+    "value": 264,
+    "unit": "px"
+   }
+  ],
+  "promptTemplate": "Add a voice-reactive WebGL orb using the `orbloom` npm package (one canvas, one fullscreen shader, no runtime deps). Install and wrap it — do not reimplement it. Import it client-only (the controller touches document in its constructor), create it once with createOrb and destroy on unmount, and push theme/state/quality changes through setTheme/setState/setQuality. Resolve the theme with createOrbTheme, drive the ambient float from theme.ambientMotion, handle a denied microphone, and fall back to the static gradient when WebGL is absent.",
+  "defaults": {
+   "state": "Idle",
+   "quality": "Balanced",
+   "intensity": "0.95",
+   "glow": "0.9",
+   "size": "264"
+  },
+  "rendered_default_prompt": "Add a voice-reactive WebGL orb using the `orbloom` npm package (one canvas, one fullscreen shader, no runtime deps). Install and wrap it — do not reimplement it. Import it client-only (the controller touches document in its constructor), create it once with createOrb and destroy on unmount, and push theme/state/quality changes through setTheme/setState/setQuality. Resolve the theme with createOrbTheme, drive the ambient float from theme.ambientMotion, handle a denied microphone, and fall back to the static gradient when WebGL is absent.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "image-compressor",
+  "name": "Image Compressor",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "format",
+    "label": "Format",
+    "options": [
+     "Auto",
+     "JPEG",
+     "PNG",
+     "WebP",
+     "AVIF",
+     "JPEG XL",
+     "Keep source"
+    ],
+    "value": "Auto"
+   },
+   {
+    "kind": "range",
+    "key": "quality",
+    "label": "Quality",
+    "min": 1,
+    "max": 100,
+    "step": 1,
+    "value": 75
+   },
+   {
+    "kind": "range",
+    "key": "targetKb",
+    "label": "Target size",
+    "min": 20,
+    "max": 5000,
+    "step": 10,
+    "value": 200,
+    "unit": "KB"
+   },
+   {
+    "kind": "toggle",
+    "key": "strip",
+    "label": "Strip metadata (GPS/EXIF)",
+    "value": true
+   }
+  ],
+  "promptTemplate": "Build a 100% client-side image compressor/converter. Output {{format}} at quality {{quality}} (or search quality to hit {{targetKb}} KB). Use WASM codecs (jSquash) for every encode — never canvas.toBlob(), which silently falls back to PNG. Run codecs in a Web Worker pool, bake EXIF orientation into pixels before {{strip}} metadata, matte alpha when the target is JPEG, resize in linear light, and skip the re-encode if it comes out larger. Nothing leaves the tab.",
+  "defaults": {
+   "format": "Auto",
+   "quality": "75",
+   "targetKb": "200",
+   "strip": "true"
+  },
+  "rendered_default_prompt": "Build a 100% client-side image compressor/converter. Output Auto at quality 75 (or search quality to hit 200 KB). Use WASM codecs (jSquash) for every encode — never canvas.toBlob(), which silently falls back to PNG. Run codecs in a Web Worker pool, bake EXIF orientation into pixels before true metadata, matte alpha when the target is JPEG, resize in linear light, and skip the re-encode if it comes out larger. Nothing leaves the tab.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "ascii-studio",
+  "name": "ASCII Studio",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "charset",
+    "label": "Charset",
+    "options": [
+     "Classic 70",
+     "Blocks",
+     "Minimal",
+     "Shade",
+     "Code",
+     "Binary"
+    ],
+    "value": "Classic 70"
+   },
+   {
+    "kind": "range",
+    "key": "cellSize",
+    "label": "Cell size",
+    "min": 4,
+    "max": 64,
+    "step": 1,
+    "value": 12,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "levels",
+    "label": "Tone levels",
+    "min": 2,
+    "max": 32,
+    "step": 1,
+    "value": 16
+   },
+   {
+    "kind": "range",
+    "key": "stability",
+    "label": "Stability",
+    "min": 0,
+    "max": 100,
+    "step": 5,
+    "value": 60,
+    "unit": "%"
+   },
+   {
+    "kind": "select",
+    "key": "colorMode",
+    "label": "Colour",
+    "options": [
+     "Source",
+     "Mono",
+     "Duotone",
+     "Palette"
+    ],
+    "value": "Source"
+   }
+  ],
+  "promptTemplate": "Build a WebGL2 ASCII shader that renders a photo or video frame as ASCII art. Reduce the frame to a cell grid (box-reduce each cell via a mip — never point-sample, or video strobes), compute luma in linear light, quantise to N tone levels and pick a glyph from a CALIBRATED atlas (measure each glyph's ink coverage and space the ramp evenly — the canonical ramps are not monotone). Add per-cell temporal hysteresis in a ping-pong state texture so video does not crawl, optional edge-following glyphs from a Sobel over the grid, and colour + composite the ink. Preview and export share one render function.",
+  "defaults": {
+   "charset": "Classic 70",
+   "cellSize": "12",
+   "levels": "16",
+   "stability": "60",
+   "colorMode": "Source"
+  },
+  "rendered_default_prompt": "Build a WebGL2 ASCII shader that renders a photo or video frame as ASCII art. Reduce the frame to a cell grid (box-reduce each cell via a mip — never point-sample, or video strobes), compute luma in linear light, quantise to N tone levels and pick a glyph from a CALIBRATED atlas (measure each glyph's ink coverage and space the ramp evenly — the canonical ramps are not monotone). Add per-cell temporal hysteresis in a ping-pong state texture so video does not crawl, optional edge-following glyphs from a Sobel over the grid, and colour + composite the ink. Preview and export share one render function.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "liquid-colour",
+  "name": "Liquid Colour",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "type",
+    "label": "Type",
+    "options": [
+     "Flow",
+     "Silk",
+     "Aurora",
+     "Watercolors",
+     "Prism",
+     "Glassy"
+    ],
+    "value": "Flow"
+   },
+   {
+    "kind": "range",
+    "key": "blur",
+    "label": "Blur",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "value": 0
+   },
+   {
+    "kind": "range",
+    "key": "grain",
+    "label": "Grain",
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "value": 0
+   },
+   {
+    "kind": "range",
+    "key": "speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 40
+   }
+  ],
+  "promptTemplate": "Build a full-bleed {{type}} gradient background from 2–8 colour stops. Render it into a canvas sized to its box × devicePixelRatio; blur the field by {{blur}} (CSS blur, over-scaled so the edges stay off-frame), overlay a static noise tile for grain {{grain}}, and animate at speed {{speed}} — pausing off-screen and under prefers-reduced-motion.",
+  "defaults": {
+   "type": "Flow",
+   "blur": "0",
+   "grain": "0",
+   "speed": "40"
+  },
+  "rendered_default_prompt": "Build a full-bleed Flow gradient background from 2–8 colour stops. Render it into a canvas sized to its box × devicePixelRatio; blur the field by 0 (CSS blur, over-scaled so the edges stay off-frame), overlay a static noise tile for grain 0, and animate at speed 40 — pausing off-screen and under prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "dither-reveal",
+  "name": "Dither Reveal",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "pattern",
+    "label": "Pattern",
+    "options": [
+     "Bayer",
+     "Blue noise",
+     "Floyd–Steinberg",
+     "Atkinson",
+     "Lines"
+    ],
+    "value": "Floyd–Steinberg"
+   },
+   {
+    "kind": "range",
+    "key": "pixelSize",
+    "label": "Pixel size",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "value": 2,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "revealRadius",
+    "label": "Reveal radius",
+    "min": 40,
+    "max": 300,
+    "step": 5,
+    "value": 200,
+    "unit": "px"
+   }
+  ],
+  "promptTemplate": "Build a WebGL2 dither-reveal effect: render an image as an ordered or error-diffused dither in two colours (ink / paper), and reveal the original photo wherever the pointer passes via a ping-pong mask texture that fades over time. Add a click shockwave and respect prefers-reduced-motion.",
+  "defaults": {
+   "pattern": "Floyd–Steinberg",
+   "pixelSize": "2",
+   "revealRadius": "200"
+  },
+  "rendered_default_prompt": "Build a WebGL2 dither-reveal effect: render an image as an ordered or error-diffused dither in two colours (ink / paper), and reveal the original photo wherever the pointer passes via a ping-pong mask texture that fades over time. Add a click shockwave and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "light-veils",
+  "name": "Light Veils",
+  "family": "gradient",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "mode",
+    "label": "Mode",
+    "options": [
+     "Central",
+     "Diagonal",
+     "Edge Glass",
+     "Halo",
+     "Ripple"
+    ],
+    "value": "Central"
+   },
+   {
+    "kind": "range",
+    "key": "glow",
+    "label": "Glow",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 43
+   },
+   {
+    "kind": "range",
+    "key": "grain",
+    "label": "Grain",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 50
+   }
+  ],
+  "promptTemplate": "Build a full-bleed WebGL2 hero background of flowing prism light in {{mode}} mode — layered, wave-displaced bands of colour with glow {{glow}} and film grain {{grain}} — that fills its positioned section behind the content, pauses off-screen and shows a still frame under prefers-reduced-motion.",
+  "defaults": {
+   "mode": "Central",
+   "glow": "43",
+   "grain": "50"
+  },
+  "rendered_default_prompt": "Build a full-bleed WebGL2 hero background of flowing prism light in Central mode — layered, wave-displaced bands of colour with glow 43 and film grain 50 — that fills its positioned section behind the content, pauses off-screen and shows a still frame under prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "live-wire",
+  "name": "Live Wire",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "strands",
+    "label": "Strands",
+    "min": 1,
+    "max": 6,
+    "step": 1,
+    "value": 4
+   },
+   {
+    "kind": "range",
+    "key": "crackle",
+    "label": "Crackle",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 1.5
+   },
+   {
+    "kind": "range",
+    "key": "glow",
+    "label": "Glow",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 1
+   }
+  ],
+  "promptTemplate": "Build a WebGL2 electric-logo effect: trace the logo into a signed distance field, then draw several noise-warped electric strands along its outline with a glow halo, short random arcs between edge points, cursor heat and click pulses. Pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "strands": "4",
+   "crackle": "1.5",
+   "glow": "1"
+  },
+  "rendered_default_prompt": "Build a WebGL2 electric-logo effect: trace the logo into a signed distance field, then draw several noise-warped electric strands along its outline with a glow halo, short random arcs between edge points, cursor heat and click pulses. Pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "holo-card",
+  "name": "Holo Card",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "tilt",
+    "label": "Tilt",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "value": 22
+   },
+   {
+    "kind": "range",
+    "key": "sparkle",
+    "label": "Sparkle",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 0.7
+   },
+   {
+    "kind": "range",
+    "key": "glare",
+    "label": "Glare",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 1
+   }
+  ],
+  "promptTemplate": "Build a holographic foil card in raw WebGL2: an extruded rounded card that tilts toward the cursor on an under-damped spring, with foil colour from a diffraction grating in the card's tangent frame (tilt {{tilt}}), flake glints {{sparkle}}, a clear-coat glare {{glare}}, a foil mask and embossed type, bloom, and a coloured glow under it. Pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "tilt": "22",
+   "sparkle": "0.7",
+   "glare": "1"
+  },
+  "rendered_default_prompt": "Build a holographic foil card in raw WebGL2: an extruded rounded card that tilts toward the cursor on an under-damped spring, with foil colour from a diffraction grating in the card's tangent frame (tilt 22), flake glints 0.7, a clear-coat glare 1, a foil mask and embossed type, bloom, and a coloured glow under it. Pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "ascii-type",
+  "name": "ASCII Type",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "cellSize",
+    "label": "Cell size",
+    "min": 4,
+    "max": 24,
+    "step": 1,
+    "value": 8,
+    "unit": "px"
+   },
+   {
+    "kind": "range",
+    "key": "waves",
+    "label": "Waves",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 1
+   },
+   {
+    "kind": "range",
+    "key": "scramble",
+    "label": "Scramble",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.6
+   }
+  ],
+  "promptTemplate": "Build a WebGL2 ASCII-text effect: rasterise a word to a texture, project it on a tilting, waving plane, and draw each screen cell as a glyph from an atlas chosen by brightness. Add a colour gradient, chromatic offset, cursor scramble, click ripples and a decode intro.",
+  "defaults": {
+   "cellSize": "8",
+   "waves": "1",
+   "scramble": "0.6"
+  },
+  "rendered_default_prompt": "Build a WebGL2 ASCII-text effect: rasterise a word to a texture, project it on a tilting, waving plane, and draw each screen cell as a glyph from an atlas chosen by brightness. Add a colour gradient, chromatic offset, cursor scramble, click ripples and a decode intro.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "particle-type",
+  "name": "Particle Type",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "intro",
+    "label": "Intro",
+    "options": [
+     "Gather",
+     "Rain",
+     "Spiral",
+     "Scan"
+    ],
+    "value": "Gather"
+   },
+   {
+    "kind": "range",
+    "key": "density",
+    "label": "Density",
+    "min": 2,
+    "max": 8,
+    "step": 1,
+    "value": 4
+   },
+   {
+    "kind": "range",
+    "key": "particleSize",
+    "label": "Particle size",
+    "min": 1,
+    "max": 4,
+    "step": 0.1,
+    "value": 2
+   }
+  ],
+  "promptTemplate": "Build a Canvas 2D particle-text effect: sample a headline's glyph pixels into particle targets, animate them in with a {{intro}} intro, push them away from the pointer, burst them on click with a damped spring back, and colour them by motion with an optional glow.",
+  "defaults": {
+   "intro": "Gather",
+   "density": "4",
+   "particleSize": "2"
+  },
+  "rendered_default_prompt": "Build a Canvas 2D particle-text effect: sample a headline's glyph pixels into particle targets, animate them in with a Gather intro, push them away from the pointer, burst them on click with a damped spring back, and colour them by motion with an optional glow.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "dot-globe",
+  "name": "Dot Globe",
+  "family": "3d",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "style",
+    "label": "Style",
+    "options": [
+     "Dots",
+     "Realistic",
+     "Flat map",
+     "Contour",
+     "Hologram"
+    ],
+    "value": "Dots"
+   },
+   {
+    "kind": "range",
+    "key": "density",
+    "label": "Dots on land",
+    "min": 500,
+    "max": 20000,
+    "step": 250,
+    "value": 6000
+   },
+   {
+    "kind": "range",
+    "key": "size",
+    "label": "Dot size",
+    "min": 0.8,
+    "max": 10,
+    "step": 0.1,
+    "value": 3.2,
+    "unit": "px"
+   }
+  ],
+  "promptTemplate": "Build a three.js dotted globe: sample points on a sphere (Fibonacci spiral, latitude rows or random), keep the ones that fall on land in an equirectangular land mask, and draw them as {{style}} point sprites from a shape atlas with back-face fade, plus a graticule, a filled core sphere, a rim glow and OrbitControls with auto-rotate.",
+  "defaults": {
+   "style": "Dots",
+   "density": "6000",
+   "size": "3.2"
+  },
+  "rendered_default_prompt": "Build a three.js dotted globe: sample points on a sphere (Fibonacci spiral, latitude rows or random), keep the ones that fall on land in an equirectangular land mask, and draw them as Dots point sprites from a shape atlas with back-face fade, plus a graticule, a filled core sphere, a rim glow and OrbitControls with auto-rotate.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "fluid",
+  "name": "Fluid",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "curl",
+    "label": "Swirl",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "value": 30
+   },
+   {
+    "kind": "range",
+    "key": "dissipation",
+    "label": "Fade",
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "value": 1
+   }
+  ],
+  "promptTemplate": "Build a WebGL fluid simulation (stable fluids: advection, divergence, pressure solve, curl/vorticity confinement) that the pointer stirs with coloured splats, rendered as a full-bleed background; pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "curl": "30",
+   "dissipation": "1"
+  },
+  "rendered_default_prompt": "Build a WebGL fluid simulation (stable fluids: advection, divergence, pressure solve, curl/vorticity confinement) that the pointer stirs with coloured splats, rendered as a full-bleed background; pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "physics-drop",
+  "name": "Physics Drop",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "gravity",
+    "label": "Gravity",
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "value": 1
+   },
+   {
+    "kind": "range",
+    "key": "bounce",
+    "label": "Bounce",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.4
+   }
+  ],
+  "promptTemplate": "Build a 2D rigid-body physics section: words, pills or logo images fall into a box, collide and stack, and the pointer can grab and throw them; start when the section scrolls into view and respect prefers-reduced-motion.",
+  "defaults": {
+   "gravity": "1",
+   "bounce": "0.4"
+  },
+  "rendered_default_prompt": "Build a 2D rigid-body physics section: words, pills or logo images fall into a box, collide and stack, and the pointer can grab and throw them; start when the section scrolls into view and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "grain",
+  "name": "Grain",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "type",
+    "label": "Grain",
+    "options": [
+     "Film",
+     "Fine",
+     "Coarse",
+     "Paper",
+     "Chroma",
+     "Halftone",
+     "Archive",
+     "Static",
+     "VHS",
+     "CRT",
+     "Scanlines"
+    ],
+    "value": "Archive"
+   },
+   {
+    "kind": "range",
+    "key": "amount",
+    "label": "Amount",
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "value": 50,
+    "unit": "%"
+   }
+  ],
+  "promptTemplate": "Build a seamless {{type}} grain overlay: render one tileable transparent tile in WebGL2 (power-of-two grain cells so it repeats with no seam), lay it over the section as a repeating background with mix-blend-mode at amount {{amount}}, optionally re-rolling it at 8–24 fps; pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "type": "Archive",
+   "amount": "50"
+  },
+  "rendered_default_prompt": "Build a seamless Archive grain overlay: render one tileable transparent tile in WebGL2 (power-of-two grain cells so it repeats with no seam), lay it over the section as a repeating background with mix-blend-mode at amount 50, optionally re-rolling it at 8–24 fps; pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "ocean",
+  "name": "Ocean",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "waveHeight",
+    "label": "Wave height",
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+   },
+   {
+    "kind": "range",
+    "key": "sunElevation",
+    "label": "Sun",
+    "min": -5,
+    "max": 90,
+    "step": 1,
+    "value": 4
+   }
+  ],
+  "promptTemplate": "Build a real-time 3D ocean hero in three.js: a large water plane with normal-mapped waves, sun reflection and a physically based sky, a slowly drifting camera; pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "waveHeight": "1",
+   "sunElevation": "4"
+  },
+  "rendered_default_prompt": "Build a real-time 3D ocean hero in three.js: a large water plane with normal-mapped waves, sun reflection and a physically based sky, a slowly drifting camera; pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "stained-glass",
+  "name": "Stained Glass",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "cells",
+    "label": "Cells",
+    "min": 50,
+    "max": 5000,
+    "step": 50,
+    "value": 900
+   },
+   {
+    "kind": "select",
+    "key": "style",
+    "label": "Style",
+    "options": [
+     "Stained glass",
+     "Low-poly",
+     "Crystal"
+    ],
+    "value": "Stained glass"
+   }
+  ],
+  "promptTemplate": "Rebuild an image as a Voronoi / Delaunay mosaic: sample seed points weighted by the image's edges, fill each cell with its mean colour, draw lead lines, optionally drift the seeds over time; export PNG and SVG.",
+  "defaults": {
+   "cells": "900",
+   "style": "Stained glass"
+  },
+  "rendered_default_prompt": "Rebuild an image as a Voronoi / Delaunay mosaic: sample seed points weighted by the image's edges, fill each cell with its mean colour, draw lead lines, optionally drift the seeds over time; export PNG and SVG.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "sketchify",
+  "name": "Sketchify",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "roughness",
+    "label": "Roughness",
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "value": 1.4
+   },
+   {
+    "kind": "select",
+    "key": "fill",
+    "label": "Fill",
+    "options": [
+     "Hachure",
+     "Cross-hatch",
+     "Zig-zag",
+     "Dots",
+     "Solid"
+    ],
+    "value": "Hachure"
+   }
+  ],
+  "promptTemplate": "Redraw an SVG in a hand-drawn sketch style: rough strokes, hachure fills, a fixed seed so it does not flicker, and an animated draw-on of each path (stroke-dashoffset driven by a spring); respect prefers-reduced-motion.",
+  "defaults": {
+   "roughness": "1.4",
+   "fill": "Hachure"
+  },
+  "rendered_default_prompt": "Redraw an SVG in a hand-drawn sketch style: rough strokes, hachure fills, a fixed seed so it does not flicker, and an animated draw-on of each path (stroke-dashoffset driven by a spring); respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "depth-swarm",
+  "name": "Depth Swarm",
+  "family": "3d",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "depth",
+    "label": "Depth",
+    "min": 0,
+    "max": 2,
+    "step": 0.05,
+    "value": 1
+   },
+   {
+    "kind": "select",
+    "key": "travel",
+    "label": "Travel",
+    "options": [
+     "Swarm",
+     "Melt"
+    ],
+    "value": "Swarm"
+   }
+  ],
+  "promptTemplate": "Turn an image into a 3D particle cloud: estimate depth in the browser, place one point per sampled pixel at its depth, let the points gather into the image, drift and react to the cursor, and swarm or melt into the next image; pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "depth": "1",
+   "travel": "Swarm"
+  },
+  "rendered_default_prompt": "Turn an image into a 3D particle cloud: estimate depth in the browser, place one point per sampled pixel at its depth, let the points gather into the image, drift and react to the cursor, and swarm or melt into the next image; pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "halftone-pulse",
+  "name": "Halftone Pulse",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "grid",
+    "label": "Grid",
+    "min": 6,
+    "max": 48,
+    "step": 1,
+    "value": 18
+   },
+   {
+    "kind": "select",
+    "key": "pulse",
+    "label": "Pulse",
+    "options": [
+     "Breathe",
+     "Ripple",
+     "Sweep"
+    ],
+    "value": "Ripple"
+   }
+  ],
+  "promptTemplate": "Render a logo as an animated halftone dot field (dot size from the logo's coverage per cell) that pulses as a loading / AI thinking indicator; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "grid": "18",
+   "pulse": "Ripple"
+  },
+  "rendered_default_prompt": "Render a logo as an animated halftone dot field (dot size from the logo's coverage per cell) that pulses as a loading / AI thinking indicator; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "light-trails",
+  "name": "Light Trails",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "count",
+    "label": "Strokes",
+    "min": 1,
+    "max": 60,
+    "step": 1,
+    "value": 14
+   },
+   {
+    "kind": "range",
+    "key": "tail",
+    "label": "Tail",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "value": 0.7
+   }
+  ],
+  "promptTemplate": "Draw luminous light strokes that move along smooth paths and leave fading long-exposure tails with additive glow, as an animated hero background; pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "count": "14",
+   "tail": "0.7"
+  },
+  "rendered_default_prompt": "Draw luminous light strokes that move along smooth paths and leave fading long-exposure tails with additive glow, as an animated hero background; pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "kinetic-type",
+  "name": "Kinetic Type",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "select",
+    "key": "form",
+    "label": "Form",
+    "options": [
+     "Tunnel",
+     "Coil",
+     "Wave",
+     "Stack",
+     "Sphere",
+     "Ribbon",
+     "Flag",
+     "Marquee"
+    ],
+    "value": "Coil"
+   },
+   {
+    "kind": "range",
+    "key": "speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 3,
+    "step": 0.05,
+    "value": 1
+   }
+  ],
+  "promptTemplate": "Animate a word as kinetic typography: repeat it along a 3D form (tunnel, coil, wave, stack, sphere, twisted ribbon, flag or marquee), twist and spin it over time, render crisp text; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "form": "Coil",
+   "speed": "1"
+  },
+  "rendered_default_prompt": "Animate a word as kinetic typography: repeat it along a 3D form (tunnel, coil, wave, stack, sphere, twisted ribbon, flag or marquee), twist and spin it over time, render crisp text; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "cutout-type",
+  "name": "Cut-out Type",
+  "family": "layout",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "rotation",
+    "label": "Rotation",
+    "min": 0,
+    "max": 30,
+    "step": 0.5,
+    "value": 8
+   },
+   {
+    "kind": "select",
+    "key": "mix",
+    "label": "Mix",
+    "options": [
+     "Magazine",
+     "Newspaper",
+     "Zine",
+     "Luxury",
+     "Punk",
+     "Kids",
+     "Retro",
+     "Pastel"
+    ],
+    "value": "Magazine"
+   }
+  ],
+  "promptTemplate": "Set a phrase as ransom-note lettering: each letter on its own seeded paper scrap with its own font, colour, rotation, torn edge and shadow; letters can be re-rolled; render as SVG/HTML.",
+  "defaults": {
+   "rotation": "8",
+   "mix": "Magazine"
+  },
+  "rendered_default_prompt": "Set a phrase as ransom-note lettering: each letter on its own seeded paper scrap with its own font, colour, rotation, torn edge and shadow; letters can be re-rolled; render as SVG/HTML.",
+  "unresolved_placeholders": []
+ },
+ {
+  "slug": "sky-clouds",
+  "name": "Sky Clouds",
+  "family": "background",
+  "tier": "free",
+  "params": [
+   {
+    "kind": "range",
+    "key": "hour",
+    "label": "Time of day",
+    "min": 0,
+    "max": 24,
+    "step": 0.25,
+    "value": 18
+   },
+   {
+    "kind": "range",
+    "key": "cover",
+    "label": "Cloud cover",
+    "min": -1,
+    "max": 1,
+    "step": 0.05,
+    "value": 0
+   }
+  ],
+  "promptTemplate": "Build an animated sky hero background in raw WebGL2: raymarched volumetric clouds (level-of-detail noise) with the sun and palette driven by a time of day, stars at night, cloud cover, wind and a slowly swaying camera; render at a reduced scale, pause off-screen and respect prefers-reduced-motion.",
+  "defaults": {
+   "hour": "18",
+   "cover": "0"
+  },
+  "rendered_default_prompt": "Build an animated sky hero background in raw WebGL2: raymarched volumetric clouds (level-of-detail noise) with the sun and palette driven by a time of day, stars at night, cloud cover, wind and a slowly swaying camera; render at a reduced scale, pause off-screen and respect prefers-reduced-motion.",
+  "unresolved_placeholders": []
+ }
+]

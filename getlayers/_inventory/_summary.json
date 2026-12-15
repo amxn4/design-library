@@ -1,0 +1,109 @@
+{
+ "totals": {
+  "template": 70,
+  "3d_scene": 222,
+  "section": 71,
+  "background": 530,
+  "tools": 32,
+  "docs": 38,
+  "mcp": 59,
+  "figma": 18,
+  "pages": 82,
+  "studio": 7,
+  "gradient": 1088
+ },
+ "action_ids": {
+  "getScenePanelAction": "404efe86ed938d44427c9146e655d0c910c437a637",
+  "getSceneVariantConfigsAction": "40b812057f3964659dba1d961334c9938acb820cf2",
+  "importLocalGradientHeartsAction": "40fefee1cc03b811a4e3f689c43333861d7f706c99",
+  "getCurrentPromoAction": "00437c48026c5cbe7658eb9de260924d1fc6ad4bc6",
+  "getCurrentAnnouncementAction": "00c1b58a20e2add53b8cf825817a5150ec6fcf8fa5",
+  "recordReferralIpTouchAction": "40cbe9ed22f4ee54b4e770af7059c7791a28044733",
+  "recordSessionAction": "4084ecfe80c33d02ad19f148024e57d10890b9eadc",
+  "subscribeNewsletterAction": "40c730fb66d4bfeac1660db0440e885438db65899c",
+  "getCustomFavouriteAction": "40aa737e6709de3e5dbbf63ceb58134860bf973e19",
+  "claimAffiliateCodeAction": "40f5c1c92b7a0cf8b59a8cbfd84d33fa266fa6e363",
+  "getAffiliateDashboardAction": "403ae55a9a3656bbcffca35370bbc52659ac651fee",
+  "getAffiliateStatusAction": "00f4b17348f11ed9f6192867806c6ae2ddc2b1c348",
+  "requestPayoutAction": "602256c70417db44278f279ad63a007724141c3c4e",
+  "submitAffiliateApplicationAction": "4058e6537421c96f9b2d384a1bf4ff7c429fc34e03",
+  "openSubscriptionPortalAction": "0073fe32fc9da36fc18769a32a3c29967ba9f96f7e",
+  "signInAction": "4017a2ee08894c8f6bcc2dfb9a3903357e965b2028",
+  "signInWithGoogleAction": "402e2dac7e0f99b862e578c80aa2075e08d0842bb5",
+  "getDiscordServerUrlAction": "008505e2240512c94b595a0b07f296bc0fac0b5ae1",
+  "getUserUsageQuotaAction": "4010131df2db40eb1e6dd44a4749930a26c63e8ff4",
+  "getMeAction": "00c7b784aa40459cc7fc576c2b5c5734f9c99d4f0b",
+  "signOutAction": "00d926fbacca8cb8c0188ec634e7be8cb5d250d8c7",
+  "setFavoriteAction": "60db182b85e0a9ab55c8f4c6e2bf16814eca48a617",
+  "updateMeAction": "40e50733f7e76d067ef97071812f3e3a9b59933534",
+  "deleteCustomFavouriteAction": "407a609f7c9c36f30586113863dc41831c1ba98373",
+  "listCustomFavouritesAction": "40a3b255b5c12ce1e529677778f837377c79e5264c",
+  "listLayerFavouritesAction": "6036dd965277aa4f400a5d4972861c10e1aeab3934",
+  "saveCustomFavouriteAction": "40f7b2860447fed642cb4faa3f17f446cc3b673b79",
+  "logSearchMissAction": "60c371fe7ed3890e9c223a15f1ef83d92802f1ef63",
+  "searchLibraryAction": "4090fc94cd3d280b47d9fc0c3047ba2b7a0c8a5ec0",
+  "recordProjectViewAction": "609105919ac78a20770821fe93f48f44bd302f445e",
+  "getBackgroundPromptAction": "703c9e41921a8e565819b12faabf10d3609e1b3f04",
+  "requestProjectDownloadAction": "609da789edf6a178c9da6186ef8c48ff284069c58b",
+  "composeLayerPromptAction": "4044e30ed45cc38d35d88a503444ab98db19be293e",
+  "getGradientVariantCardAction": "40857e811f86ebf1af877ab79e8fc5545aca4ef4ff",
+  "getGradientPromptAction": "60e5ddfe2fe0289480b9fafd8e6cc22d9fba3da36f",
+  "getGradientPalettesAction": "402666cd26ebb3e0b8b45862fea05d4e5ac669f3fb",
+  "getGradientSiblingsAction": "40a9b478dac741b381b366067689316e5005364dbd",
+  "getGradientVariantConfigsAction": "40b01f90dafe4e034c79e95aa27a4e26bbd7b2704d",
+  "getSimilarGradientsAction": "608e9e18b6aadb1d96b09bb984df5f22136b77cd19",
+  "getGradientGroupsAction": "7f2502dd44bd9b13d8d2b9cf7129706e00030d74a7",
+  "rollGradientStageAction": "7055f09b0828030a9acd039a9f680f38b0a3b1a649"
+ },
+ "categories": {
+  "templates": {
+   "live_count": 70
+  },
+  "3d-scenes": {
+   "live_count": 222
+  },
+  "sections": {
+   "live_count": 71
+  },
+  "backgrounds": {
+   "live_count": 530
+  },
+  "gradients": {
+   "live_count": 98,
+   "meta": {
+    "all": {
+     "page": 5,
+     "pageSize": 24,
+     "total": 98,
+     "totalGradients": 1088,
+     "hasMore": false
+    },
+    "Premium": {
+     "page": 4,
+     "pageSize": 24,
+     "total": 93,
+     "totalGradients": 1025,
+     "hasMore": false
+    },
+    "Free": {
+     "page": 1,
+     "pageSize": 24,
+     "total": 5,
+     "totalGradients": 63,
+     "hasMore": false
+    }
+   }
+  },
+  "tools": {
+   "live_count": 32
+  }
+ },
+ "prompt_path_status": {
+  "composeLayerPromptAction": "reached, 1:{\"_apiError\":{\"code\":\"rate_limited\"}} — anon daily copy already spent for this egress IP",
+  "getBackgroundPromptAction": "reached, 1:{\"_apiError\":{\"code\":\"forbidden\"}} for BOTH Free and Premium — product gate, not quota",
+  "getGradientPromptAction": "reached, Free -> rate_limited, Premium -> forbidden",
+  "requestProjectDownloadAction": "reached, 1:{\"_apiError\":{\"code\":\"forbidden\"}} — Full Stack gate",
+  "tools": "no server action; prompts built client-side from chunks",
+  "note": "no successful {prompt:...} body was obtained this intent; wire format confirmed from client code + error responses only"
+ }
+}

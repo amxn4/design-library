@@ -1,0 +1,2 @@
+0:{"a":"$@1","f":"","q":"","i":false}
+1:{"tunnel":{"spin":0.065,"scale":0.17,"steer":0.6,"swirl":0.39,"bgColor":"#0a0524","opacity":1.44,"atmoSize":24,"colorLow":"#180a3a","flameAmt":0.2,"parallax":0.12,"atmoColor":"#8fe6ff","atmoCount":300,"atmoSpeed":1,"colorHigh":"#2bf0ff","pointSize":5,"scrollFly":34,"brightness":0.4,"flameColor":"#2bf0ff","scrollRoll":0.05,"flameColor2":"#7a3cff","scrollSwirl":1.5,"pointerRadius":2.4,"pointerStrength":0.8}}

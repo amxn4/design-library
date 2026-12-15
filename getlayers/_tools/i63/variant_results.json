@@ -1,0 +1,79 @@
+[
+ [
+  "GC_tress",
+  "gradcard",
+  "/gradients",
+  200,
+  "DICT keys=['id', 'title', 'description', 'tier', 'likes', 'createdAt', 'shaderHash', 'previewVideo', 'heroVideo', 'poster', 'preset', 'nature'] len=888"
+ ],
+ [
+  "GC_strigil",
+  "gradcard",
+  "/gradients",
+  200,
+  "DICT keys=['id', 'title', 'description', 'tier', 'likes', 'createdAt', 'shaderHash', 'previewVideo', 'heroVideo', 'poster', 'preset', 'nature'] len=908"
+ ],
+ [
+  "GC_soffit",
+  "gradcard",
+  "/gradients",
+  200,
+  "DICT keys=['id', 'title', 'description', 'tier', 'likes', 'createdAt', 'shaderHash', 'previewVideo', 'heroVideo', 'poster', 'preset', 'nature'] len=997"
+ ],
+ [
+  "GC_flue",
+  "gradcard",
+  "/gradients",
+  200,
+  "DICT keys=['id', 'title', 'description', 'tier', 'likes', 'createdAt', 'shaderHash', 'previewVideo', 'heroVideo', 'poster', 'preset', 'nature'] len=1022"
+ ],
+ [
+  "GVC_tress",
+  "gradvar",
+  "/gradients",
+  200,
+  "DICT keys=['tress', 'tress-001', 'tress-002', 'tress-003', 'tress-004', 'tress-005', 'tress-006', 'tress-007', 'tress-008', 'tress-009', 'tress-010', 'tress-011'] len=13814"
+ ],
+ [
+  "GP_tress",
+  "gradpal",
+  "/gradients",
+  200,
+  "LIST len=20 first_keys=['name', 'group', 'colors', 'ramp', 'hue', 'tone', 'saturation']"
+ ],
+ [
+  "GVC_soffit",
+  "gradvar",
+  "/gradients",
+  200,
+  "DICT keys=['soffit', 'soffit-001', 'soffit-002', 'soffit-003', 'soffit-004', 'soffit-005'] len=4334"
+ ],
+ [
+  "GP_soffit",
+  "gradpal",
+  "/gradients",
+  200,
+  "LIST len=20 first_keys=['name', 'group', 'colors', 'ramp', 'hue', 'tone', 'saturation']"
+ ],
+ [
+  "SV_tunnel",
+  "scenevar",
+  "/layer/tunnel",
+  200,
+  "DICT keys=['tunnel'] len=455"
+ ],
+ [
+  "SV_tunnel-gallery",
+  "scenevar",
+  "/layer/tunnel-gallery",
+  200,
+  "DICT keys=['tunnel-gallery', 'tunnel-gallery-001', 'tunnel-gallery-002', 'tunnel-gallery-003', 'tunnel-gallery-004', 'tunnel-gallery-005'] len=1320"
+ ],
+ [
+  "SV_flow-wave",
+  "scenevar",
+  "/layer/flow-wave",
+  200,
+  "DICT keys=['flow-wave'] len=512"
+ ]
+]

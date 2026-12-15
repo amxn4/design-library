@@ -1,0 +1,257 @@
+{
+ "text-animations": {
+  "kind": "text_animation",
+  "module": 669002,
+  "chunks": [
+   "0j3a0tiptfj61.js"
+  ],
+  "target": 658915
+ },
+ "image-motion": {
+  "kind": "motion_showcase",
+  "module": 736587,
+  "chunks": [
+   "153pf1ipq8cvf.js",
+   "0-r95wwd33kyy.js"
+  ],
+  "target": 272681
+ },
+ "svg-to-3d": {
+  "kind": "svg_to_3d",
+  "module": 845033,
+  "chunks": [
+   "10dc8juhg265h.js"
+  ],
+  "target": 159862
+ },
+ "refract": {
+  "kind": "refract",
+  "module": 171823,
+  "chunks": [
+   "0trg0jbgbyvas.js"
+  ],
+  "target": 182862
+ },
+ "particle-forms": {
+  "kind": "particle_field",
+  "module": 71944,
+  "chunks": [
+   "0z.8c89dkvj~..js"
+  ],
+  "target": 874013
+ },
+ "holographic-cloth": {
+  "kind": "holocloth",
+  "module": 721001,
+  "chunks": [
+   "08hnn72ra~1.~.js"
+  ],
+  "target": 747998
+ },
+ "custom-cursors": {
+  "kind": "cursor_lab",
+  "module": 570580,
+  "chunks": [
+   "0l19b._35t5f5.js",
+   "0~xfh4ssguy20.js"
+  ],
+  "target": 862913
+ },
+ "dither-art": {
+  "kind": "dotforge",
+  "module": 219612,
+  "chunks": [
+   "0c0smvp6ztu-m.js"
+  ],
+  "target": 690816
+ },
+ "orb-studio": {
+  "kind": "orb_studio",
+  "module": 688944,
+  "chunks": [
+   "15xilzz02pb4p.js"
+  ],
+  "target": 212578
+ },
+ "shader-backgrounds": {
+  "kind": "shader_preset_lab",
+  "module": 572085,
+  "chunks": [
+   "0prrqu~lqaw3w.js"
+  ],
+  "target": 891157
+ },
+ "ascii-studio": {
+  "kind": "ascii_studio",
+  "module": 590883,
+  "chunks": [
+   "0287~oxoa3p4r.js"
+  ],
+  "target": 119611
+ },
+ "liquid-colour": {
+  "kind": "gradient_playground",
+  "module": 21688,
+  "chunks": [
+   "0p1pe.ek51nar.js",
+   "03a4n7ch0o1b9.js"
+  ],
+  "target": 31286
+ },
+ "dither-reveal": {
+  "kind": "dither_reveal",
+  "module": 973049,
+  "chunks": [
+   "01ac~ku~h0hpu.js"
+  ],
+  "target": 995268
+ },
+ "light-veils": {
+  "kind": "light_veils",
+  "module": 368053,
+  "chunks": [
+   "0i15w42a5.io_.js",
+   "0ko227xk67fn6.js"
+  ],
+  "target": 41083
+ },
+ "live-wire": {
+  "kind": "live_wire",
+  "module": 397522,
+  "chunks": [
+   "12at90ew0ojg7.js"
+  ],
+  "target": 838565
+ },
+ "holo-card": {
+  "kind": "holo_card",
+  "module": 289474,
+  "chunks": [
+   "0et00cr-c7zfy.js"
+  ],
+  "target": 237871
+ },
+ "ascii-type": {
+  "kind": "ascii_type",
+  "module": 85247,
+  "chunks": [
+   "06hx0oj0-2fqb.js"
+  ],
+  "target": 392304
+ },
+ "particle-type": {
+  "kind": "particle_type",
+  "module": 761512,
+  "chunks": [
+   "0ijebjedqb_fw.js"
+  ],
+  "target": 176745
+ },
+ "dot-globe": {
+  "kind": "dot_globe",
+  "module": 683677,
+  "chunks": [
+   "0q0zadwnbs8m1.js"
+  ],
+  "target": 332972
+ },
+ "fluid": {
+  "kind": "fluid",
+  "module": 594989,
+  "chunks": [
+   "0bjkez~9h4i1y.js",
+   "0b22kspf4t6vh.js"
+  ],
+  "target": 374855
+ },
+ "physics-drop": {
+  "kind": "physics_drop",
+  "module": 579700,
+  "chunks": [
+   "11k27pzc_uaf2.js"
+  ],
+  "target": 752949
+ },
+ "grain": {
+  "kind": "noise_lab",
+  "module": 53429,
+  "chunks": [
+   "02z5~-h-8qin~.js",
+   "0l_cdpwzc7vmx.js"
+  ],
+  "target": 577436
+ },
+ "ocean": {
+  "kind": "ocean",
+  "module": 589055,
+  "chunks": [
+   "00jhw0_op_0x4.js"
+  ],
+  "target": 552181
+ },
+ "stained-glass": {
+  "kind": "stained_glass",
+  "module": 540390,
+  "chunks": [
+   "02oiy4og_om4i.js"
+  ],
+  "target": 561544
+ },
+ "sketchify": {
+  "kind": "sketchify",
+  "module": 252006,
+  "chunks": [
+   "0p.cmcgk8ow5l.js"
+  ],
+  "target": 251003
+ },
+ "depth-swarm": {
+  "kind": "depth_swarm",
+  "module": 346901,
+  "chunks": null,
+  "target": null
+ },
+ "halftone-pulse": {
+  "kind": "halftone_pulse",
+  "module": 575477,
+  "chunks": [
+   "0hht3k9gg3hnu.js",
+   "0ybp7cuy9laz9.js"
+  ],
+  "target": 41692
+ },
+ "light-trails": {
+  "kind": "light_trails",
+  "module": 480405,
+  "chunks": [
+   "0mz_b5t0.cl24.js",
+   "0vrr5ol~_zey4.js"
+  ],
+  "target": 983781
+ },
+ "kinetic-type": {
+  "kind": "kinetic_type",
+  "module": 408928,
+  "chunks": [
+   "0n0k7kq3a7esg.js"
+  ],
+  "target": 708806
+ },
+ "cutout-type": {
+  "kind": "cutout_type",
+  "module": 693452,
+  "chunks": [
+   "0f~ymejeqn5pd.js"
+  ],
+  "target": 559722
+ },
+ "sky-clouds": {
+  "kind": "sky_clouds",
+  "module": 722152,
+  "chunks": [
+   "0ak2~j_g9-7db.js",
+   "100v4r4i4t4p2.js"
+  ],
+  "target": 467031
+ }
+}

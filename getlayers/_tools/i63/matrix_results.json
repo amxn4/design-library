@@ -1,0 +1,242 @@
+[
+ [
+  "C1_soda_min",
+  "compose /layer/soda -> HTTP 200 ERR rate_limited: You've used today's free copy \u2014 sign in for unlimited free prompts.",
+  {
+   "_apiError": {
+    "code": "rate_limited",
+    "message": "You've used today's free copy \u2014 sign in for unlimited free prompts."
+   }
+  }
+ ],
+ [
+  "C2_relay_premium",
+  "compose /layer/relay -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C3_relay_log=soda",
+  "compose /layer/relay -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C4_soda_log=relay",
+  "compose /layer/soda -> HTTP 200 ERR rate_limited: You've used today's free copy \u2014 sign in for unlimited free prompts.",
+  {
+   "_apiError": {
+    "code": "rate_limited",
+    "message": "You've used today's free copy \u2014 sign in for unlimited free prompts."
+   }
+  }
+ ],
+ [
+  "C5_relay_log=relay",
+  "compose /layer/relay -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C6_obj_body",
+  "compose /layer/relay -> HTTP 500 OTHER E{\"digest\":\"1978908228\"}",
+  "E{\"digest\":\"1978908228\"}"
+ ],
+ [
+  "C7_full_premium",
+  "compose /layer/relay -> HTTP 500 OTHER E{\"digest\":\"1978908228\"}",
+  "E{\"digest\":\"1978908228\"}"
+ ],
+ [
+  "C8_section_prem",
+  "compose /layer/mirror-hall -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C9_3d_prem",
+  "compose /layer/tunnel-gallery -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C10_3d_free",
+  "compose /layer/flow-wave -> HTTP 200 ERR rate_limited: You've used today's free copy \u2014 sign in for unlimited free prompts.",
+  {
+   "_apiError": {
+    "code": "rate_limited",
+    "message": "You've used today's free copy \u2014 sign in for unlimited free prompts."
+   }
+  }
+ ],
+ [
+  "C11_relay_log=bogus",
+  "compose /layer/relay -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "C12_relay_nullparams",
+  "compose /layer/relay -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "B1_sky_free",
+  "bg /layer/skylight-fish-swarm -> HTTP 200 ERR forbidden: Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download."
+   }
+  }
+ ],
+ [
+  "B2_violet_prem",
+  "bg /layer/violet-bloom-cap -> HTTP 200 ERR forbidden: Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download."
+   }
+  }
+ ],
+ [
+  "B3_sky_tplkey",
+  "bg /layer/skylight-fish-swarm -> HTTP 200 ERR forbidden: Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download."
+   }
+  }
+ ],
+ [
+  "B4_obj_body",
+  "bg /layer/skylight-fish-swarm -> HTTP 200 ERR not_found: Layer \"undefined\" not found.",
+  {
+   "_apiError": {
+    "code": "not_found",
+    "message": "Layer \"undefined\" not found."
+   }
+  }
+ ],
+ [
+  "B5_sky_extra",
+  "bg /layer/skylight-fish-swarm -> HTTP 200 ERR forbidden: Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Background prompts come with Unlimited Plus and Full Stack \u2014 free backgrounds stay free to download."
+   }
+  }
+ ],
+ [
+  "G1_soffit_free",
+  "grad /gradients -> HTTP 200 ERR rate_limited: You've used today's free copy \u2014 sign in for unlimited free prompts.",
+  {
+   "_apiError": {
+    "code": "rate_limited",
+    "message": "You've used today's free copy \u2014 sign in for unlimited free prompts."
+   }
+  }
+ ],
+ [
+  "G2_tress_prem",
+  "grad /gradients -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "G3_tress_preset",
+  "grad /gradients -> HTTP 200 ERR forbidden: Upgrade to access this prompt.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Upgrade to access this prompt."
+   }
+  }
+ ],
+ [
+  "G4_obj_body",
+  "grad /gradients -> HTTP 200 ERR not_found: Project \"undefined\" not found.",
+  {
+   "_apiError": {
+    "code": "not_found",
+    "message": "Project \"undefined\" not found."
+   }
+  }
+ ],
+ [
+  "D1_soda_free",
+  "dl /layer/soda -> HTTP 200 ERR forbidden: Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock."
+   }
+  }
+ ],
+ [
+  "D2_relay_prem",
+  "dl /layer/relay -> HTTP 200 ERR forbidden: Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock."
+   }
+  }
+ ],
+ [
+  "D3_obj_body",
+  "dl /layer/relay -> HTTP 200 ERR not_found: Project \"undefined\" not found.",
+  {
+   "_apiError": {
+    "code": "not_found",
+    "message": "Project \"undefined\" not found."
+   }
+  }
+ ],
+ [
+  "D4_extra",
+  "dl /layer/relay -> HTTP 200 ERR forbidden: Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock.",
+  {
+   "_apiError": {
+    "code": "forbidden",
+    "message": "Source code comes with Full Stack, free layers included \u2014 the prompt is free to copy. Upgrade to unlock."
+   }
+  }
+ ]
+]

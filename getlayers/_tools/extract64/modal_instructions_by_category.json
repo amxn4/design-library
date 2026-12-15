@@ -1,0 +1,237 @@
+{
+ "template": {
+  "title": "Instructions on how to use",
+  "subtitle": "From prompt to a live page",
+  "steps": [
+   {
+    "text": "The prompt carries the full page: layout, motion, and the stack notes the model needs. Full Stack downloads the repo instead.",
+    "title": "Copy the prompt or the source"
+   },
+   {
+    "text": "We test against Claude Opus 5; it holds design and motion language most faithfully. Also supported: Claude Fable 5, Claude Sonnet 5, GPT-5.6 Sol, Gemini 3.1 Pro, Grok 4.5, GLM-5.2, DeepSeek V4-Pro, MiniMax M3, Kimi K3. For anything you intend to ship, run it inside our next16 Claude starter rather than a single HTML file.",
+    "title": "Paste it into your AI"
+   },
+   {
+    "text": "Swap copy, colour tokens and images first, keeping the structure. The prompt is tuned to that structure; replacing content is cheap, rebuilding the skeleton is not.",
+    "title": "Make the content yours before you tune"
+   },
+   {
+    "text": "Hero, then grid, then modal. Describe what should change and how it should behave. Re-running the whole prompt overwrites everything you've refined.",
+    "title": "Iterate section by section"
+   },
+   {
+    "text": "Push to GitHub, connect Vercel, ship. The output is App Router + Tailwind, so there's nothing to configure.",
+    "title": "Deploy it"
+   }
+  ],
+  "faqs": null
+ },
+ "3d_scene": {
+  "title": "Instructions on how to use",
+  "subtitle": "Run the real scene here, tune it, then copy the prompt that rebuilds it",
+  "steps": [
+   {
+    "text": "The card and the hero are a recording. Press Launch and the actual three.js scene runs in the modal, sandboxed and self-contained. Everything past this point is the real thing responding to you, not a video.",
+    "title": "Launch the live preview"
+   },
+   {
+    "text": "Swatches recolour, sliders move the parameters that matter, randomize finds the accident you wouldn't have typed. Restart re-mounts with your current values when you change something structural â counts, geometry, density.",
+    "title": "Dial in the look"
+   },
+   {
+    "text": "Put a real page layout over the scene to see it doing its job behind content. Copy prompt + UI then returns both: the scene and the section built over it, in one instruction.",
+    "title": "Drop a UI on top (optional)"
+   },
+   {
+    "text": "It carries geometry, lighting, camera and material intent â with the values you dialled in, not the ones it shipped with. Full Stack can download the scene's source instead and skip regeneration entirely.",
+    "title": "Copy the prompt"
+   },
+   {
+    "text": "Geometry, then lighting, then camera, then materials. Describe the behaviour you want in plain words â \"the camera drifts closer as you scroll, particles lag behind it\". Scroll and hover motion usually takes several passes; that is normal for a scene.",
+    "title": "Paste it, then iterate one element at a time"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "Real. It runs the scene's own code in a sandboxed frame with its own pinned three.js version â no cookies, no storage, no access to the page around it. Close the modal and the GPU work stops.",
+    "q": "Is the preview the real scene, or still a video?"
+   },
+   {
+    "a": "Two reasons. A handful depend on assets we can't self-host, so they stay video-only. And Premium scenes launch for Unlimited Plus and Full Stack on a yearly or lifetime plan, on a desktop screen â every Free scene is fully editable by anyone, signed in or not.",
+    "q": "Why won't some scenes launch?"
+   },
+   {
+    "a": "Yes. The prompt describes the scene on your screen, not the one on the card. Roll it, recolour it, then copy.",
+    "q": "Do my slider values end up in the prompt?"
+   },
+   {
+    "a": "Heavier than a gradient, lighter than most video heroes â it's three.js plus the scene. Lazy-load it so the WebGL bundle stays off the critical path, and keep the poster clip as the fallback for anything that can't render it.",
+    "q": "How heavy is a 3D scene on a real page?"
+   },
+   {
+    "a": "Yes, at a lower render density. The preview's density control is the same lever you'd ship â drop it and the scene stays smooth on a mid-range phone.",
+    "q": "Does it run on phones?"
+   },
+   {
+    "a": "Save it to your account and it comes back next visit. Shared presets under the hero are other people's rolls of the same scene â apply one and it becomes your starting point.",
+    "q": "Can I keep a look, or use someone else's?"
+   }
+  ]
+ },
+ "background": {
+  "title": "Instructions on how to use",
+  "subtitle": "A finished asset â the work is in how you ship it",
+  "steps": [
+   {
+    "text": "Drop a UI template over the background. A backdrop only shows its hand when there is content fighting it â half of them read completely differently with a headline and a card on top. Copy prompt + UI then returns both: the background and the section built over it.",
+    "title": "See it under a real layout (optional)"
+   },
+   {
+    "text": "There is nothing to regenerate here â the asset already exists, so the prompt is a 10-minute download link plus what to do with the file. Your agent fetches it, unpacks it and puts it where this project keeps static assets. Prefer to handle it yourself? Download high-res does the same thing without the assistant.",
+    "title": "Copy the prompt, or take the file"
+   },
+   {
+    "text": "The archive holds a 4K master and a matching still. The master is the source, not the delivery â cut it to the sizes and formats your layout actually renders at. A hero that draws 1600px wide has no use for 4K, and shipping the master as-is is the fastest way to make a beautiful background feel slow.",
+    "title": "Re-encode before you ship it"
+   },
+   {
+    "text": "First child of a relative parent, your section above it. Muted, looping, playsinline, with the still as the poster frame so nothing flashes empty while the video decodes. Static backgrounds skip all of this â the image is the whole asset.",
+    "title": "Mount it behind your content"
+   },
+   {
+    "text": "Text over moving footage needs something between them: a scrim, a gradient wash, a blur, a drop in opacity. Tell your AI what sits on top â headline, cards, a form â and let it place that layer. Re-cutting the video to make words readable is the long way round.",
+    "title": "Fix contrast with a layer, not with the clip"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "An archive with a 4K master clip and a matching still poster â no code, no component, no dependency. Static backgrounds ship the still on its own. The asset is the product.",
+    "q": "What do I actually get when I download?"
+   },
+   {
+    "a": "A signed download link that lives for ten minutes, plus the handling instructions â fetch, unpack, re-encode for this layout, wire it up muted and looping with the poster in place. Same file you'd download by hand; the assistant just does the plumbing.",
+    "q": "If there's nothing to regenerate, what does Copy prompt copy?"
+   },
+   {
+    "a": "You can, and it will look right and load badly. It's a master: multiple megabytes, at a resolution no hero renders at. Re-encode it to what your layout uses and keep the still as the poster frame â that one step is the difference between an atmospheric page and a slow one.",
+    "q": "Why can't I just drop the 4K file into my project?"
+   },
+   {
+    "a": "Not on its own â moving footage under live text is a contrast problem by default. Put a scrim, a gradient or a blur between the two and tune it against your actual headline, not against the background alone.",
+    "q": "Will my text stay readable over it?"
+   },
+   {
+    "a": "It's a video file and a poster image. Anything that can render a video tag can use it â WordPress, Astro, Vue, a static site, an email landing page. This is the one category where the stack question doesn't apply.",
+    "q": "Does it work outside Next.js?"
+   },
+   {
+    "a": "Free backgrounds are open to everyone, signed in or not â one a day without an account, unlimited once you have one. Premium backgrounds come with Unlimited Plus and Full Stack. Either way the layer carries a commercial-use licence: ship it in any product or client project, no attribution required.",
+    "q": "Who can download which, and can I use them in client work?"
+   }
+  ]
+ },
+ "section": {
+  "title": "Instructions on how to use",
+  "subtitle": "One block, built to set the tone for the rest",
+  "steps": [
+   {
+    "text": "The prompt carries the block's layout, motion and stack notes. Full Stack gets the source instead.",
+    "title": "Copy the prompt or the source"
+   },
+   {
+    "text": "A section lands inside a page that already exists. Say what sits above and below it, which components and tokens you already have, and what data feeds it. That context is the difference between a paste and a graft.",
+    "title": "Tell your AI what surrounds it"
+   },
+   {
+    "text": "Layout, transition timing, hover states. Be specific about the effect rather than the code â \"the cards stagger in from below as the row enters view\" gets you closer than naming a property.",
+    "title": "Refine the one block"
+   },
+   {
+    "text": "Its spacing, motion and rhythm are a design system in miniature. Build the rest of the page to match it and the site reads as one thing instead of a collection of blocks.",
+    "title": "Let it set the direction"
+   },
+   {
+    "text": "Swap placeholder copy and images for yours last, once the motion is right. Changing content mid-iteration makes it hard to tell what actually moved.",
+    "title": "Wire it to real content"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "A template is a whole page; a section is one block of it â a hero, a feature row, a carousel, a loader. Take a template when you're starting a page, a section when you're finishing one.",
+    "q": "How is a section different from a template?"
+   },
+   {
+    "a": "Yes, one at a time. Pick the strongest one as the anchor and ask your AI to bring the others in line with its spacing and motion, rather than pasting five independent blocks and reconciling afterwards.",
+    "q": "Can I stack several sections into a full page?"
+   },
+   {
+    "a": "Only if you let it. Give the model your colour tokens and type scale up front and it will build the section in your language â the layout and motion are the part worth keeping, not the palette.",
+    "q": "Will it clash with what I already have?"
+   },
+   {
+    "a": "Spring-based animation, no CSS keyframes. If your project already has a motion library, say so in the prompt and the output will use it.",
+    "q": "What does the motion depend on?"
+   },
+   {
+    "a": "The prompt rebuilds the section in whatever stack you're in. Full Stack downloads the real files â same block, no regeneration, no drift.",
+    "q": "Prompt or source code?"
+   },
+   {
+    "a": "Yes. Every section, free or premium, carries a commercial licence, so you can ship the output as-is with no attribution.",
+    "q": "Can I use it in client work?"
+   }
+  ]
+ },
+ "gradient": {
+  "title": "Instructions on how to use",
+  "subtitle": "Tune it here, paste it once â it ships as a few kilobytes of WebGL",
+  "steps": [
+   {
+    "text": "Pick a palette, drag the sliders, roll the parameters. Everything you change here is part of what gets copied â the prompt describes the gradient you are looking at, not the one it shipped as.",
+    "title": "Dial it in on this page"
+   },
+   {
+    "text": "Drop a real page layout over the gradient to see it doing its actual job. Copy prompt + UI then returns both: the gradient and the section built on top of it, in one instruction.",
+    "title": "Choose a UI template (optional)"
+   },
+   {
+    "text": "One block of text. It carries the shader, the uniform values you set, and the palette â no assets, no package to install.",
+    "title": "Copy the prompt"
+   },
+   {
+    "text": "Claude, Cursor, Copilot â any of them. You get a self-contained canvas element you can drop into a hero, a card, or a full-bleed section.",
+    "title": "Paste it into your assistant"
+   },
+   {
+    "text": "The uniforms stay named and exposed, so the values you dialled in here are the values you edit there. Nothing is baked.",
+    "title": "Tune it again in code"
+   }
+  ],
+  "faqs": [
+   {
+    "a": "About a kilobyte of GLSL plus a canvas â no images, no video, no library. It renders on the GPU, so it costs a fraction of the equivalent looping background clip and it never blocks a page load.",
+    "q": "How heavy is a gradient on the page?"
+   },
+   {
+    "a": "Yes. Every gradient is WebGL2 with a WebGL1-safe fallback path, and the render resolution scales with the device â the same shader that fills a desktop hero runs at a lower density on a phone without you changing anything.",
+    "q": "Does it run on phones?"
+   },
+   {
+    "a": "A variant is a different gradient: its own parameter roll, its own card, its own prompt. A palette only recolours whatever is on screen â same motion, different paint. That is why applying a palette is instant while opening a variant loads a new one.",
+    "q": "What is a variant, and how is it different from a palette?"
+   },
+   {
+    "a": "It is already animating, and most of them answer the pointer. The prompt keeps the pointer rig wired up, so the version you paste in behaves like the one you tried here.",
+    "q": "Can I animate or interact with it?"
+   },
+   {
+    "a": "No. The copied prompt produces code you own outright â commercial projects and client work included. There is nothing to attribute and nothing to keep in sync.",
+    "q": "Do I need to credit anyone, or ship a licence file?"
+   },
+   {
+    "a": "Open the palette drawer and edit the stops directly, or roll until something lands. The prompt takes whatever is on screen when you press copy, so match your brand here rather than fixing hex values afterwards.",
+    "q": "The colours are close but not mine. What now?"
+   }
+  ]
+ }
+}

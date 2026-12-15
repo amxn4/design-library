@@ -1,0 +1,2 @@
+0:{"a":"$@1","f":"","q":"","i":false}
+1:{"flow-wave":{"flow":1,"tilt":0,"scale":0.275,"bgColor":"#02160c","camEndY":0.8,"camEndZ":-2,"opacity":0.26,"atmoSize":24,"colorLow":"#02160c","flameAmt":0.2,"lookEndZ":-16,"parallax":1.2,"atmoColor":"#7affbf","atmoCount":300,"atmoSpeed":1,"camStartY":7,"camStartZ":16,"colorHigh":"#34e89a","pointSize":5.5,"brightness":0.45,"flameColor":"#0aff7f","lookStartZ":2,"scrollRise":1,"waveHeight":3,"flameColor2":"#aef0c0","pointerRadius":7,"pointerStrength":0.9}}
