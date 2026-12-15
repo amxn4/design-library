@@ -1,0 +1,4122 @@
+{
+  "generated_at": "2026-12-15T02:35Z",
+  "source": "live https://www.getlayers.ai (anonymous, no login)",
+  "listing": "https://www.getlayers.ai/tools",
+  "counts": {
+    "listing_tiles_live": 32,
+    "tool_meta_entries_in_chunk": 53,
+    "manifest_entries": 32,
+    "tool_meta_not_listed": 21
+  },
+  "tier_counts_listed": {
+    "free": 27,
+    "unlimited_plus": 4,
+    "full_stack": 1
+  },
+  "tier_counts_all_meta": {
+    "unlimited_plus": 11,
+    "free": 40,
+    "full_stack": 2
+  },
+  "method": {
+    "metadata_and_prompt": "TOOL_META (turbopack module 180495) parsed out of /_next/static/chunks/0c8jvof95bs.z.js; 32/32 listed slugs carry a verbatim promptTemplate (0 placeholders-only gaps)",
+    "tier": "TOOL_META.tier per entry (free/unlimited_plus/full_stack); reconciled with ToolCopyPrompt gating helpers canAccessLayerPrompt/canAccessLiveGradient/canAccessLiveScene + derivePlan/hasUnlimitedPlusOrAbove in js/0c0b40ji5qxly.js",
+    "builder": "TOOL_KINDS -> buildToolPrompt switch (module ids) -> lazy chunk loader map in /_next/static/chunks/0mdp8b54v5mq5.js; 31/32 tools have a builder, image-compressor does not",
+    "assets": "/tools/<slug> page 200, /tool-previews/<slug>-film-v<ver>-poster.webp 200 (downloaded), -sm.mp4 200 (downloaded), .mp4 206 + total size, /tools/<slug>/opengraph-image 206/200 (downloaded)",
+    "builder_base_prompts_extracted": "10/32 tool builders' literal base prompt recovered offline; the remaining builders assemble text from module-scope helpers in sibling modules \u2014 for those the verbatim TOOL_META.promptTemplate is the authoritative shipped prompt"
+  },
+  "tool_meta_not_listed": [
+    {
+      "slug": "image-to-depth-scene",
+      "name": "Image to Depth Scene",
+      "tier": "unlimited_plus",
+      "family": "3d",
+      "prompt_len": 299,
+      "prompt": "Build a parallax depth scene from a single image.\n\nDisplace a subdivided plane by the estimated depth map at {{displacement}} strength.\nCamera drifts with pointer at {{parallax}} of travel, eased.\nEdges: {{edges}}.\n\nKeep the plane pixel-aligned at rest so the still reads as the original photograph.",
+      "badge": null
+    },
+    {
+      "slug": "text-to-3d-lettering",
+      "name": "3D Lettering",
+      "tier": "free",
+      "family": "3d",
+      "prompt_len": 193,
+      "prompt": "Render extruded 3D lettering.\n\nTypeface: {{face}}. Depth: {{depth}}. Finish: {{finish}}.\nCentre the word, light it so the bevel reads, and let it settle with a spring rather than a linear ease.",
+      "badge": null
+    },
+    {
+      "slug": "mesh-morph-lab",
+      "name": "Mesh Morph Lab",
+      "tier": "full_stack",
+      "family": "3d",
+      "prompt_len": 213,
+      "prompt": "Build a morph between two meshes.\n\n{{steps}} interpolation steps, driven by {{driver}}.\nWireframe overlay: {{wire}}.\nUse spring interpolation, never a linear tween \u2014 the shape should overshoot slightly and settle.",
+      "badge": null
+    },
+    {
+      "slug": "product-turntable",
+      "name": "Product Turntable",
+      "tier": "unlimited_plus",
+      "family": "3d",
+      "prompt_len": 209,
+      "prompt": "Build a scroll-driven product turntable.\n\nStage: {{stage}}. {{turns}} full rotations across the scroll range.\nContact shadow: {{shadow}}.\nLock the model's vertical position \u2014 only rotation is driven by scroll.",
+      "badge": null
+    },
+    {
+      "slug": "mesh-gradient-builder",
+      "name": "Mesh Gradient Builder",
+      "tier": "unlimited_plus",
+      "family": "gradient",
+      "prompt_len": 270,
+      "prompt": "Write a WebGL2 fragment shader for an animated mesh gradient.\n\n{{points}} colour points, blend softness {{blur}}.\nMotion: {{motion}}. Film grain: {{grain}}.\n\nExpose every colour through a CONFIG uniform map so the palette can be swapped without touching the shader body.",
+      "badge": null
+    },
+    {
+      "slug": "palette-from-image",
+      "name": "Palette from Image",
+      "tier": "free",
+      "family": "gradient",
+      "prompt_len": 234,
+      "prompt": "Extract a {{size}}-swatch palette from the supplied image in {{space}}.\n\nEnforce AA contrast pairs: {{contrast}}.\nReturn design tokens \u2014 a named role for each swatch (ground, surface, ink, muted, accent), not raw hex values in a list.",
+      "badge": null
+    },
+    {
+      "slug": "gradient-roller",
+      "name": "Gradient Roller",
+      "tier": "unlimited_plus",
+      "family": "gradient",
+      "prompt_len": 164,
+      "prompt": "Generate an animated gradient shader.\n\nMood: {{mood}}. Complexity: {{complexity}} of 10.\nKeep the motion under a two-second loop and expose the palette as uniforms.",
+      "badge": null
+    },
+    {
+      "slug": "css-gradient-generator",
+      "name": "CSS Gradient Generator",
+      "tier": "free",
+      "family": "gradient",
+      "prompt_len": 214,
+      "prompt": "Write a {{type}} CSS gradient at {{angle}} with {{stops}} stops.\n\nInterpolate in OKLCH so midpoints keep their chroma.\nInclude an sRGB fallback: {{fallback}}.\nEmit it as a custom property, not an inline background.",
+      "badge": null
+    },
+    {
+      "slug": "colour-ramp-studio",
+      "name": "Colour Ramp Studio",
+      "tier": "free",
+      "family": "gradient",
+      "prompt_len": 210,
+      "prompt": "Build a {{steps}}-step perceptual colour ramp from the seed colour.\n\nLightness curve: {{curve}}. Emit a dark-mode twin: {{dark}}.\nHold chroma steady across the ramp so no step reads muddier than its neighbours.",
+      "badge": null
+    },
+    {
+      "slug": "duotone-mapper",
+      "name": "Duotone Mapper",
+      "tier": "free",
+      "family": "gradient",
+      "prompt_len": 197,
+      "prompt": "Apply a luminance-mapped duotone to the supplied image.\n\nMidpoint {{midpoint}}, contrast {{contrast}}, grain {{grain}}.\nMap through luminance, never a multiply blend \u2014 the shadows must keep detail.",
+      "badge": null
+    },
+    {
+      "slug": "noise-texture-maker",
+      "name": "Noise Texture Maker",
+      "tier": "free",
+      "family": "background",
+      "prompt_len": 182,
+      "prompt": "Generate a seamless {{kind}} texture, {{size}} tile, density {{density}}.\n\nEmit it as a base64 data URI in a CSS custom property so it ships with the stylesheet and costs no request.",
+      "badge": null
+    },
+    {
+      "slug": "animated-mesh-backdrop",
+      "name": "Animated Mesh Backdrop",
+      "tier": "unlimited_plus",
+      "family": "background",
+      "prompt_len": 206,
+      "prompt": "Build a full-bleed animated mesh backdrop.\n\nDrift {{speed}}, contrast {{contrast}}, vignette {{vignette}}.\nKeep luminance variation under 20% across the frame so overlaid text stays legible without a scrim.",
+      "badge": null
+    },
+    {
+      "slug": "caustics-generator",
+      "name": "Caustics Generator",
+      "tier": "unlimited_plus",
+      "family": "background",
+      "prompt_len": 169,
+      "prompt": "Write a caustics shader with a seamless {{loop}} loop.\n\nIntensity {{intensity}}, apparent depth {{depth}}.\nUse two offset noise octaves so the loop point is not visible.",
+      "badge": null
+    },
+    {
+      "slug": "grain-overlay",
+      "name": "Grain Overlay",
+      "tier": "free",
+      "family": "background",
+      "prompt_len": 167,
+      "prompt": "Add a grain overlay at {{opacity}} opacity to break gradient banding.\n\nAnimated: {{animate}}.\nApply it as a pseudo-element on the section, with `pointer-events: none`.",
+      "badge": null
+    },
+    {
+      "slug": "pattern-tiler",
+      "name": "Pattern Tiler",
+      "tier": "free",
+      "family": "background",
+      "prompt_len": 169,
+      "prompt": "Build a tileable {{motif}} pattern at {{scale}}.\n\nWang tiling: {{wang}} \u2014 so the repeat is not readable at full-page scale.\nEmit as an SVG data URI in a custom property.",
+      "badge": null
+    },
+    {
+      "slug": "section-composer",
+      "name": "Section Composer",
+      "tier": "unlimited_plus",
+      "family": "layout",
+      "prompt_len": 230,
+      "prompt": "Build a {{skeleton}} page section.\n\nVertical rhythm {{rhythm}}. Sticky media column: {{sticky}}.\nUse real landmarks and one `h2` \u2014 never a `div` where a `section` belongs.\nLay siblings out with grid `gap`, not per-element margins.",
+      "badge": null
+    },
+    {
+      "slug": "type-scale-builder",
+      "name": "Type Scale Builder",
+      "tier": "free",
+      "family": "layout",
+      "prompt_len": 203,
+      "prompt": "Build a fluid modular type scale.\n\nRatio {{ratio}}, base {{base}}, {{steps}} steps.\nEmit each step as a `clamp()` custom property so it interpolates on viewport width rather than snapping at breakpoints.",
+      "badge": null
+    },
+    {
+      "slug": "grid-generator",
+      "name": "Grid Generator",
+      "tier": "free",
+      "family": "layout",
+      "prompt_len": 196,
+      "prompt": "Write an intrinsic CSS grid.\n\nMinimum column {{min}}, gap {{gap}}, dense packing {{dense}}.\nUse `repeat(auto-fit, minmax(...))` \u2014 no media queries, and pick a column count the items actually fill.",
+      "badge": null
+    },
+    {
+      "slug": "spring-motion-tuner",
+      "name": "Spring Motion Tuner",
+      "tier": "free",
+      "family": "layout",
+      "prompt_len": 203,
+      "prompt": "Animate {{property}} with a spring at tension {{tension}}, friction {{friction}}.\n\nUse @react-spring/web. No CSS transitions and no keyframes \u2014 the motion must be spring-driven so it stays interruptible.",
+      "badge": "beta"
+    },
+    {
+      "slug": "shadow-stack-builder",
+      "name": "Shadow Stack Builder",
+      "tier": "free",
+      "family": "layout",
+      "prompt_len": 193,
+      "prompt": "Build a layered box-shadow stack.\n\nElevation {{elevation}}, {{layers}} layers, light from {{light}}.\nSeparate ambient from direct shadow and tint both toward the surface hue \u2014 never pure black.",
+      "badge": null
+    },
+    {
+      "slug": "focus-ring-designer",
+      "name": "Focus Ring Designer",
+      "tier": "free",
+      "family": "layout",
+      "prompt_len": 196,
+      "prompt": "Design a `:focus-visible` ring.\n\nWidth {{width}}, offset {{offset}}, inner contrast ring {{inner}}.\nVerify 3:1 against every surface it lands on, and never remove the outline without replacing it.",
+      "badge": null
+    }
+  ],
+  "entries": [
+    {
+      "slug": "depth-swarm",
+      "id": "depth-swarm",
+      "title": "Depth Swarm",
+      "title_meta": "Depth Swarm",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d",
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-19",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Drop a picture and it becomes a cloud of particles with real depth \u2014 swarm, melt, trails.",
+      "lede": "Drop up to four pictures: an in-browser depth model turns each into a 3D cloud of particles that gathers into the image, drifts, splashes on the cursor and swarms or melts into the next one. Tune the drift, depth, point size, light and trails, then export a PNG and copy the prompt that rebuilds it.",
+      "metaTitle": "Depth Swarm \u2014 3D Particle Image Effect",
+      "metaDescription": "Drop a picture and an in-browser depth model turns it into a 3D particle cloud that swarms, melts and splashes on the cursor. Export a PNG and copy the prompt.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "depth",
+          "label": "Depth",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 1
+        },
+        {
+          "kind": "select",
+          "key": "travel",
+          "label": "Travel",
+          "options": [
+            "Swarm",
+            "Melt"
+          ],
+          "value": "Swarm"
+        }
+      ],
+      "prompt": "Turn an image into a 3D particle cloud: estimate depth in the browser, place one point per sampled pixel at its depth, let the points gather into the image, drift and react to the cursor, and swarm or melt into the next image; pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "depth_swarm",
+        "module": 346901,
+        "loader_chunks": [],
+        "loader_chunks_downloaded": [],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "0h8fh7b25kd2v.js",
+            "text": "Build a \"depth swarm\" effect in raw WebGL2 + onnxruntime-web@${T}: up to four pictures, each turned into a 3D cloud of ~131k points by an in-browser depth model, gathering into the picture, drifting, splashing on the cursor and swarming or melting into the next one."
+          }
+        ],
+        "builder_base_prompt": null
+      },
+      "version": "v7",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/depth-swarm",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/depth-swarm-film-v7-poster.webp",
+          "local": "tools/assets/depth-swarm/depth-swarm-film-v7-poster.webp",
+          "bytes": 48828,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/depth-swarm-film-v7-sm.mp4",
+          "local": "tools/assets/depth-swarm/depth-swarm-film-v7-sm.mp4",
+          "bytes": 2746849,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/depth-swarm-film-v7.mp4",
+          "local": null,
+          "bytes": 6931558,
+          "http_status": 206,
+          "content_range": "bytes 0-0/6931558",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/depth-swarm/opengraph-image",
+          "local": "tools/assets/depth-swarm/depth-swarm-opengraph.png",
+          "bytes": 607574,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "ocean",
+      "id": "ocean",
+      "title": "Ocean",
+      "title_meta": "Ocean",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "3d",
+        "gradient-shader"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-11",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A real-time sea under a living sky \u2014 calm swell to storm, dawn to night.",
+      "lede": "A realistic ocean surface that moves in real time: tune the wave height, choppiness, wind and water colour, set the sun and the sky, fly the camera low over the water or high above it, and copy the prompt that rebuilds the scene as a hero background.",
+      "metaTitle": "Ocean \u2014 Realistic 3D Ocean Background",
+      "metaDescription": "A real-time sea under a living sky, from calm swell to storm and dawn to night. Tune the waves, wind, water and sun, fly the camera and copy the hero prompt.",
+      "inputs": [
+        "color"
+      ],
+      "outputs": [
+        "prompt",
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "waveHeight",
+          "label": "Wave height",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "value": 1
+        },
+        {
+          "kind": "range",
+          "key": "sunElevation",
+          "label": "Sun",
+          "min": -5,
+          "max": 90,
+          "step": 1,
+          "value": 4
+        }
+      ],
+      "prompt": "Build a real-time 3D ocean hero in three.js: a large water plane with normal-mapped waves, sun reflection and a physically based sky, a slowly drifting camera; pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "ocean",
+        "module": 589055,
+        "loader_chunks": [
+          "00jhw0_op_0x4.js"
+        ],
+        "loader_chunks_downloaded": [
+          "00jhw0_op_0x4.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v5",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/ocean",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/ocean-film-v5-poster.webp",
+          "local": "tools/assets/ocean/ocean-film-v5-poster.webp",
+          "bytes": 38226,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/ocean-film-v5-sm.mp4",
+          "local": "tools/assets/ocean/ocean-film-v5-sm.mp4",
+          "bytes": 1115158,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/ocean-film-v5.mp4",
+          "local": null,
+          "bytes": 2904074,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2904074",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/ocean/opengraph-image",
+          "local": "tools/assets/ocean/ocean-opengraph.png",
+          "bytes": 508270,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "sketchify",
+      "id": "sketchify",
+      "title": "Sketchify",
+      "title_meta": "Sketchify",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "image-fx",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-11",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Turn any SVG into a hand-drawn sketch \u2014 rough strokes, hatching, and an animated draw-on.",
+      "lede": "Drop an SVG \u2014 a logo, an icon, a diagram \u2014 and redraw it by hand: rough strokes, pencil or marker, hachure, cross-hatch or zig-zag fills, a wobble that re-rolls, and an animated draw-on. Export the sketched SVG or copy the prompt that rebuilds it.",
+      "metaTitle": "Sketchify \u2014 Hand-Drawn SVG Sketch Effect",
+      "metaDescription": "Turn any SVG into a hand-drawn sketch: rough pencil or marker strokes, hachure and cross-hatch fills, a wobble and an animated draw-on. Export the sketched SVG.",
+      "inputs": [
+        "svg"
+      ],
+      "outputs": [
+        "svg",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "roughness",
+          "label": "Roughness",
+          "min": 0,
+          "max": 4,
+          "step": 0.1,
+          "value": 1.4
+        },
+        {
+          "kind": "select",
+          "key": "fill",
+          "label": "Fill",
+          "options": [
+            "Hachure",
+            "Cross-hatch",
+            "Zig-zag",
+            "Dots",
+            "Solid"
+          ],
+          "value": "Hachure"
+        }
+      ],
+      "prompt": "Redraw an SVG in a hand-drawn sketch style: rough strokes, hachure fills, a fixed seed so it does not flicker, and an animated draw-on of each path (stroke-dashoffset driven by a spring); respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "sketchify",
+        "module": 252006,
+        "loader_chunks": [
+          "0p.cmcgk8ow5l.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0p.cmcgk8ow5l.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/sketchify",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/sketchify-film-v3-poster.webp",
+          "local": "tools/assets/sketchify/sketchify-film-v3-poster.webp",
+          "bytes": 54550,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/sketchify-film-v3-sm.mp4",
+          "local": "tools/assets/sketchify/sketchify-film-v3-sm.mp4",
+          "bytes": 631262,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/sketchify-film-v3.mp4",
+          "local": null,
+          "bytes": 1561456,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1561456",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/sketchify/opengraph-image",
+          "local": "tools/assets/sketchify/sketchify-opengraph.png",
+          "bytes": 604689,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "physics-drop",
+      "id": "physics-drop",
+      "title": "Physics Drop",
+      "title_meta": "Physics Drop",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "interaction",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-10",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Logos, tags and words that fall, pile up and can be thrown around.",
+      "lede": "Drop your logos, words or tags into a box and watch them fall, bounce and stack with real 2D physics \u2014 grab and throw them, tune gravity, bounce and friction, and copy the prompt that rebuilds the section on your site.",
+      "metaTitle": "Physics Drop \u2014 Falling Logos & Tags Section",
+      "metaDescription": "Logos, tags and words that fall, bounce and stack with real 2D physics, and can be grabbed and thrown. Tune gravity, bounce and friction, then copy the prompt.",
+      "inputs": [
+        "text",
+        "image"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "gravity",
+          "label": "Gravity",
+          "min": 0,
+          "max": 3,
+          "step": 0.1,
+          "value": 1
+        },
+        {
+          "kind": "range",
+          "key": "bounce",
+          "label": "Bounce",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "value": 0.4
+        }
+      ],
+      "prompt": "Build a 2D rigid-body physics section: words, pills or logo images fall into a box, collide and stack, and the pointer can grab and throw them; start when the section scrolls into view and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "physics_drop",
+        "module": 579700,
+        "loader_chunks": [
+          "11k27pzc_uaf2.js"
+        ],
+        "loader_chunks_downloaded": [
+          "11k27pzc_uaf2.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v5",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/physics-drop",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/physics-drop-film-v5-poster.webp",
+          "local": "tools/assets/physics-drop/physics-drop-film-v5-poster.webp",
+          "bytes": 23940,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/physics-drop-film-v5-sm.mp4",
+          "local": "tools/assets/physics-drop/physics-drop-film-v5-sm.mp4",
+          "bytes": 511755,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/physics-drop-film-v5.mp4",
+          "local": null,
+          "bytes": 1306466,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1306466",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/physics-drop/opengraph-image",
+          "local": "tools/assets/physics-drop/physics-drop-opengraph.png",
+          "bytes": 346593,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "holo-card",
+      "id": "holo-card",
+      "title": "Holo Card",
+      "title_meta": "Holo Card",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-07",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A holographic foil card that tilts to the cursor and catches the light \u2014 with your art and your words.",
+      "lede": "A real foil card in WebGL: it tilts toward the cursor on a spring, flips on a drag, and catches the light in twelve foils from rainbow holo to cracked ice, chrome and gold leaf. Drop your artwork (transparent pixels turn into bare foil), write the text, shape it as a trading card, membership card, pricing tier, ticket or badge, and copy the prompt that rebuilds it.",
+      "metaTitle": "Holo Card \u2014 Holographic Foil Card Maker",
+      "metaDescription": "Make a holographic foil card that tilts and catches the light: twelve foils, your art and text, as a trading card, membership card, pricing tier, ticket or badge.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "prompt",
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "tilt",
+          "label": "Tilt",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "value": 22
+        },
+        {
+          "kind": "range",
+          "key": "sparkle",
+          "label": "Sparkle",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 0.7
+        },
+        {
+          "kind": "range",
+          "key": "glare",
+          "label": "Glare",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 1
+        }
+      ],
+      "prompt": "Build a holographic foil card in raw WebGL2: an extruded rounded card that tilts toward the cursor on an under-damped spring, with foil colour from a diffraction grating in the card's tangent frame (tilt {{tilt}}), flake glints {{sparkle}}, a clear-coat glare {{glare}}, a foil mask and embossed type, bloom, and a coloured glow under it. Pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "glare",
+        "sparkle",
+        "tilt"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "holo_card",
+        "module": 289474,
+        "loader_chunks": [
+          "0et00cr-c7zfy.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0et00cr-c7zfy.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "0et00cr-c7zfy.js",
+            "text": "Build a holographic foil card in raw WebGL2: a ${c.name.toLowerCase()} card that tilts toward the cursor and catches light."
+          }
+        ],
+        "builder_base_prompt": null
+      },
+      "version": "v4",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/holo-card",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/holo-card-film-v4-poster.webp",
+          "local": "tools/assets/holo-card/holo-card-film-v4-poster.webp",
+          "bytes": 37092,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/holo-card-film-v4-sm.mp4",
+          "local": "tools/assets/holo-card/holo-card-film-v4-sm.mp4",
+          "bytes": 1121335,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/holo-card-film-v4.mp4",
+          "local": null,
+          "bytes": 2834540,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2834540",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/holo-card/opengraph-image",
+          "local": "tools/assets/holo-card/holo-card-opengraph.png",
+          "bytes": 720654,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "ascii-type",
+      "id": "ascii-type",
+      "title": "ASCII Type",
+      "title_meta": "ASCII Type",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "text-ascii",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A word set in live ASCII \u2014 it waves, tilts to the cursor and scrambles under it.",
+      "lede": "Type a word and it becomes a field of ASCII glyphs on a tilting 3D plane \u2014 waves, chromatic split, colour gradient and hue shift, a scramble around the cursor and ripples on click. Pick a character set and palette, tune the motion, and copy the prompt that rebuilds it in WebGL2.",
+      "metaTitle": "ASCII Type \u2014 3D ASCII Text Effect",
+      "metaDescription": "Type a word and it becomes a field of ASCII glyphs on a tilting 3D plane that waves, scrambles under the cursor and ripples on click. Copy the WebGL2 prompt.",
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "cellSize",
+          "label": "Cell size",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "value": 8,
+          "unit": "px"
+        },
+        {
+          "kind": "range",
+          "key": "waves",
+          "label": "Waves",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 1
+        },
+        {
+          "kind": "range",
+          "key": "scramble",
+          "label": "Scramble",
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "value": 0.6
+        }
+      ],
+      "prompt": "Build a WebGL2 ASCII-text effect: rasterise a word to a texture, project it on a tilting, waving plane, and draw each screen cell as a glyph from an atlas chosen by brightness. Add a colour gradient, chromatic offset, cursor scramble, click ripples and a decode intro.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "ascii_type",
+        "module": 85247,
+        "loader_chunks": [
+          "06hx0oj0-2fqb.js"
+        ],
+        "loader_chunks_downloaded": [
+          "06hx0oj0-2fqb.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v6",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/ascii-type",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-type-film-v6-poster.webp",
+          "local": "tools/assets/ascii-type/ascii-type-film-v6-poster.webp",
+          "bytes": 45476,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-type-film-v6-sm.mp4",
+          "local": "tools/assets/ascii-type/ascii-type-film-v6-sm.mp4",
+          "bytes": 1727724,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-type-film-v6.mp4",
+          "local": null,
+          "bytes": 3742980,
+          "http_status": 206,
+          "content_range": "bytes 0-0/3742980",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/ascii-type/opengraph-image",
+          "local": "tools/assets/ascii-type/ascii-type-opengraph.png",
+          "bytes": 481958,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "light-veils",
+      "id": "light-veils",
+      "title": "Light Veils",
+      "title_meta": "Light Veils",
+      "category": "tools",
+      "family": "gradient",
+      "tags": [
+        "gradient-shader"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "50 animated hero backgrounds of flowing prism light \u2014 tune one behind your headline and drop it in.",
+      "lede": "Veils, halos, ribbons and beams of moving light on a dark ground \u2014 50 hand-made looks with grain, a chromatic lens or soft masks. Retune the shape, colours, motion and the light that follows the cursor over a sample hero, then copy a drop-in React component with your exact settings.",
+      "metaTitle": "Light Veils \u2014 Animated Hero Backgrounds",
+      "metaDescription": "50 animated hero backgrounds of flowing prism light \u2014 veils, halos and beams with grain, lens and masks. Tune one live and copy a drop-in React component.",
+      "inputs": [
+        "color",
+        "palette"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "mode",
+          "label": "Mode",
+          "options": [
+            "Central",
+            "Diagonal",
+            "Edge Glass",
+            "Halo",
+            "Ripple"
+          ],
+          "value": "Central"
+        },
+        {
+          "kind": "range",
+          "key": "glow",
+          "label": "Glow",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 43
+        },
+        {
+          "kind": "range",
+          "key": "grain",
+          "label": "Grain",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 50
+        }
+      ],
+      "prompt": "Build a full-bleed WebGL2 hero background of flowing prism light in {{mode}} mode \u2014 layered, wave-displaced bands of colour with glow {{glow}} and film grain {{grain}} \u2014 that fills its positioned section behind the content, pauses off-screen and shows a still frame under prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "glow",
+        "grain",
+        "mode"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "light_veils",
+        "module": 368053,
+        "loader_chunks": [
+          "0i15w42a5.io_.js",
+          "0ko227xk67fn6.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0i15w42a5.io_.js",
+          "0ko227xk67fn6.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v5",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/light-veils",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/light-veils-film-v5-poster.webp",
+          "local": "tools/assets/light-veils/light-veils-film-v5-poster.webp",
+          "bytes": 44888,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/light-veils-film-v5-sm.mp4",
+          "local": "tools/assets/light-veils/light-veils-film-v5-sm.mp4",
+          "bytes": 805200,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/light-veils-film-v5.mp4",
+          "local": null,
+          "bytes": 2327781,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2327781",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/light-veils/opengraph-image",
+          "local": "tools/assets/light-veils/light-veils-opengraph.png",
+          "bytes": 540874,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "ascii-studio",
+      "id": "ascii-studio",
+      "title": "ASCII Studio",
+      "title_meta": "ASCII Studio",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx",
+        "text-ascii"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Turn a photo or video into shader-based ASCII art, then copy it as a prompt.",
+      "lede": "Drop a photo or use the default clip and watch it become ASCII in real time \u2014 pick the character set, tune the cell grid, tone, edges, temporal stability and colour, then export a PNG or copy the prompt that rebuilds the effect in WebGL2.",
+      "metaTitle": "ASCII Studio \u2014 ASCII Art from Photo & Video",
+      "metaDescription": "Turn any photo or video into shader-based ASCII art in your browser \u2014 flicker-free video, edge glyphs, colour modes, PNG export and a prompt that rebuilds it.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "charset",
+          "label": "Charset",
+          "options": [
+            "Classic 70",
+            "Blocks",
+            "Minimal",
+            "Shade",
+            "Code",
+            "Binary"
+          ],
+          "value": "Classic 70"
+        },
+        {
+          "kind": "range",
+          "key": "cellSize",
+          "label": "Cell size",
+          "min": 4,
+          "max": 64,
+          "step": 1,
+          "value": 12,
+          "unit": "px"
+        },
+        {
+          "kind": "range",
+          "key": "levels",
+          "label": "Tone levels",
+          "min": 2,
+          "max": 32,
+          "step": 1,
+          "value": 16
+        },
+        {
+          "kind": "range",
+          "key": "stability",
+          "label": "Stability",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "value": 60,
+          "unit": "%"
+        },
+        {
+          "kind": "select",
+          "key": "colorMode",
+          "label": "Colour",
+          "options": [
+            "Source",
+            "Mono",
+            "Duotone",
+            "Palette"
+          ],
+          "value": "Source"
+        }
+      ],
+      "prompt": "Build a WebGL2 ASCII shader that renders a photo or video frame as ASCII art. Reduce the frame to a cell grid (box-reduce each cell via a mip \u2014 never point-sample, or video strobes), compute luma in linear light, quantise to N tone levels and pick a glyph from a CALIBRATED atlas (measure each glyph's ink coverage and space the ramp evenly \u2014 the canonical ramps are not monotone). Add per-cell temporal hysteresis in a ping-pong state texture so video does not crawl, optional edge-following glyphs from a Sobel over the grid, and colour + composite the ink. Preview and export share one render function.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "ascii_studio",
+        "module": 590883,
+        "loader_chunks": [
+          "0287~oxoa3p4r.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0287~oxoa3p4r.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/ascii-studio",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-studio-film-v3-poster.webp",
+          "local": "tools/assets/ascii-studio/ascii-studio-film-v3-poster.webp",
+          "bytes": 77448,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-studio-film-v3-sm.mp4",
+          "local": "tools/assets/ascii-studio/ascii-studio-film-v3-sm.mp4",
+          "bytes": 1616128,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/ascii-studio-film-v3.mp4",
+          "local": null,
+          "bytes": 3461378,
+          "http_status": 206,
+          "content_range": "bytes 0-0/3461378",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/ascii-studio/opengraph-image",
+          "local": "tools/assets/ascii-studio/ascii-studio-opengraph.png",
+          "bytes": 923549,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "holographic-cloth",
+      "id": "holographic-cloth",
+      "title": "Holographic Cloth",
+      "title_meta": "Holographic Cloth",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d",
+        "interaction"
+      ],
+      "tier": "unlimited_plus",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A floating sheet of holographic foil you can grab, poke and tune.",
+      "lede": "Drag a real-time cloth simulation, drop your artwork onto the fabric, and dial in the holographic foil \u2014 where the rainbow rides the reflection, not a glowing gradient. Tune it here, export the frame, and copy the prompt that rebuilds it in three.js.",
+      "metaTitle": "Holographic Cloth Generator",
+      "metaDescription": "Poke a real-time holographic cloth simulation, drop artwork onto the fabric, tune the foil, then export a PNG and copy a three.js prompt that rebuilds it.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "specTint",
+          "label": "Spec tint",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "value": 0.33
+        },
+        {
+          "kind": "range",
+          "key": "holoIntensity",
+          "label": "Holo intensity",
+          "min": 0,
+          "max": 8,
+          "step": 0.01,
+          "value": 3.78
+        },
+        {
+          "kind": "range",
+          "key": "wind",
+          "label": "Wind",
+          "min": 0,
+          "max": 2,
+          "step": 0.01,
+          "value": 0.85
+        },
+        {
+          "kind": "select",
+          "key": "finish",
+          "label": "Finish",
+          "options": [
+            "Glossy",
+            "Satin",
+            "Matte"
+          ],
+          "value": "Matte"
+        }
+      ],
+      "prompt": "Build a real-time holographic cloth in three.js: a CPU verlet simulation rendered with a stock MeshPhysicalMaterial plus onBeforeCompile injections. Tint the SPECULAR with a view-angle rainbow at {{specTint}}, keep the emissive holo layer the small half at {{holoIntensity}}, drive folds with a travelling-wave wind at {{wind}}, and use a {{finish}} finish. Grabbable and pokeable; image-based lighting only.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "finish",
+        "holoIntensity",
+        "specTint",
+        "wind"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "holocloth",
+        "module": 721001,
+        "loader_chunks": [
+          "08hnn72ra~1.~.js"
+        ],
+        "loader_chunks_downloaded": [
+          "08hnn72ra~1.~.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "08hnn72ra~1.~.js",
+            "text": "Build a real-time holographic cloth in three.js (WebGL2): a sheet of verlet cloth floating in zero gravity, rendered with a holographic-foil MeshPhysicalMaterial. Current look: \"${g}\" preset, ${s.finish} finish. Everything below is the exact state of the reference preview \u2014 reproduce it 1:1."
+          }
+        ],
+        "builder_base_prompt": "Build a real-time holographic cloth in three.js (WebGL2): a sheet of verlet cloth floating in zero gravity, rendered with a holographic-foil MeshPhysicalMaterial. Current look: \"${g}\" preset, ${s.finish} finish. Everything below is the exact state of the reference preview \u2014 reproduce it 1:1.",
+        "builder_chunk": "08hnn72ra~1.~.js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/holographic-cloth",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/holographic-cloth-film-v3-poster.webp",
+          "local": "tools/assets/holographic-cloth/holographic-cloth-film-v3-poster.webp",
+          "bytes": 41424,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/holographic-cloth-film-v3-sm.mp4",
+          "local": "tools/assets/holographic-cloth/holographic-cloth-film-v3-sm.mp4",
+          "bytes": 774845,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/holographic-cloth-film-v3.mp4",
+          "local": null,
+          "bytes": 2232984,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2232984",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/holographic-cloth/opengraph-image",
+          "local": "tools/assets/holographic-cloth/holographic-cloth-opengraph.png",
+          "bytes": 688292,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "refract",
+      "id": "refract",
+      "title": "Refract",
+      "title_meta": "Refract",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "See any image through procedural obscure glass \u2014 fluted to frosted.",
+      "lede": "Drop an image and view it through a pane of fluted, reeded, glass-block, hammered or flemish glass. Real refraction with per-channel dispersion, not a displacement filter \u2014 tune it here and take the shader away as a prompt.",
+      "metaTitle": "Refract \u2014 Obscure Glass Effect",
+      "metaDescription": "View any image through procedural obscure glass \u2014 fluted, reeded, glass block, hammered \u2014 with real refraction and dispersion, then export it as a prompt.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "pattern",
+          "label": "Pattern",
+          "options": [
+            "Fluted",
+            "Cross-reeded",
+            "Glass block",
+            "Ripple",
+            "Rain",
+            "Wave",
+            "Hammered",
+            "Flemish",
+            "Frosted"
+          ],
+          "value": "Cross-reeded"
+        },
+        {
+          "kind": "range",
+          "key": "scale",
+          "label": "Cell size",
+          "min": 6,
+          "max": 220,
+          "step": 1,
+          "value": 26
+        },
+        {
+          "kind": "range",
+          "key": "relief",
+          "label": "Relief",
+          "min": 0,
+          "max": 3,
+          "step": 0.01,
+          "value": 1.07
+        },
+        {
+          "kind": "range",
+          "key": "thickness",
+          "label": "Depth",
+          "min": 0,
+          "max": 200,
+          "step": 1,
+          "value": 91
+        },
+        {
+          "kind": "range",
+          "key": "dispersion",
+          "label": "Dispersion",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "value": 0.1
+        }
+      ],
+      "prompt": "Build a WebGL fragment shader that renders an image as if seen through obscure glass.\n\nPattern: {{pattern}}. Cell size {{scale}}, relief {{relief}}, depth {{thickness}}, dispersion {{dispersion}}.\nRefract (build a height field \u2192 surface normal \u2192 refract() a ray through glass of the given thickness), don't displace UVs. Refract red/green/blue at three indices for edge fringing. Measure lengths against a 1200px long edge and compute slope per cell, not per pixel, so exports scale. Fold the UVs at the frame edge rather than clamping. No animation loop \u2014 draw only when a parameter changes.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "dispersion",
+        "pattern",
+        "relief",
+        "scale",
+        "thickness"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "refract",
+        "module": 171823,
+        "loader_chunks": [
+          "0trg0jbgbyvas.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0trg0jbgbyvas.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/refract",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/refract-film-v3-poster.webp",
+          "local": "tools/assets/refract/refract-film-v3-poster.webp",
+          "bytes": 36206,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/refract-film-v3-sm.mp4",
+          "local": "tools/assets/refract/refract-film-v3-sm.mp4",
+          "bytes": 1164791,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/refract-film-v3.mp4",
+          "local": null,
+          "bytes": 2952005,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2952005",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/refract/opengraph-image",
+          "local": "tools/assets/refract/refract-opengraph.png",
+          "bytes": 635587,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "dither-art",
+      "id": "dither-art",
+      "title": "Dither Art",
+      "title_meta": "Dither Art",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx",
+        "gradient-shader"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Dithered generative art \u2014 51 effects, 27 post effects, copy it as a prompt.",
+      "lede": "Pick from 145 dithered-art presets \u2014 plasma, matrix rain, halftone swirls, ASCII terrain \u2014 tune the effect, palette, dither and a stackable post-processing chain on a live canvas, and copy the prompt that rebuilds it in Canvas 2D.",
+      "metaTitle": "Dither Art \u2014 Generative Dithered Art",
+      "metaDescription": "Generate animated dithered art from 51 effects, 9 dither patterns, 27 post effects and 145 presets. Tune it live and copy a Canvas 2D prompt that rebuilds it.",
+      "inputs": [
+        "color"
+      ],
+      "outputs": [
+        "prompt",
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "intensity",
+          "label": "Intensity",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 50
+        },
+        {
+          "kind": "range",
+          "key": "scale",
+          "label": "Scale",
+          "min": 1,
+          "max": 20,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "range",
+          "key": "speed",
+          "label": "Speed",
+          "min": 0.1,
+          "max": 5,
+          "step": 0.1,
+          "value": 1,
+          "unit": "\u00d7"
+        }
+      ],
+      "prompt": "Build an animated generative Canvas-2D artwork: an effect fills a grayscale field, an ordered-dither pass thresholds it to two colours, and a stack of post-processing passes finishes it. Render on a single <canvas> with a requestAnimationFrame loop, at devicePixelRatio, and pause when off-screen.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "dotforge",
+        "module": 219612,
+        "loader_chunks": [
+          "0c0smvp6ztu-m.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0c0smvp6ztu-m.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "01ac~ku~h0hpu.js",
+            "text": "Build a \"dither reveal\" image effect in raw WebGL2: an image rendered as a dither that turns back into the real photo under the cursor. ${p}"
+          },
+          {
+            "chunk": "0prrqu~lqaw3w.js",
+            "text": "Render it single-pass and stateless: every pixel of every frame is a closed-form function of (uv, time, params). u_time advances at 1 rad/s and wraps at 2\u03c0, so the whole look loops seamlessly every ${A.toFixed(3)} s and any frame renders independently \u2014 every animated term must be periodic in u_time (sin/cos of u_time, or integer multiples). Disabled effects should cost nothing. Add sub-LSB triangular dither before output to kill 8-bit banding."
+          }
+        ],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/dither-art",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-art-film-v3-poster.webp",
+          "local": "tools/assets/dither-art/dither-art-film-v3-poster.webp",
+          "bytes": 52686,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-art-film-v3-sm.mp4",
+          "local": "tools/assets/dither-art/dither-art-film-v3-sm.mp4",
+          "bytes": 2567744,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-art-film-v3.mp4",
+          "local": null,
+          "bytes": 6986701,
+          "http_status": 206,
+          "content_range": "bytes 0-0/6986701",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/dither-art/opengraph-image",
+          "local": "tools/assets/dither-art/dither-art-opengraph.png",
+          "bytes": 743968,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "kinetic-type",
+      "id": "kinetic-type",
+      "title": "Kinetic Type",
+      "title_meta": "Kinetic Type",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "text-ascii",
+        "motion",
+        "3d"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-19",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Kinetic typography \u2014 text bent, stacked, twisted and spun in 3D.",
+      "lede": "Type a word and set it in motion: tunnels, coils, waves, stacks, spheres, twisted ribbons, flags and marquees of text that flow, twist and spin in 3D in one seamless loop. Pick the form and its knobs, the font, repeats, speed, camera and colours, export a PNG or a looping video, and copy the prompt that rebuilds it.",
+      "metaTitle": "Kinetic Type \u2014 3D Kinetic Typography Maker",
+      "metaDescription": "Kinetic typography: text bent into tunnels, coils, waves, spheres and ribbons that spin in 3D in one seamless loop. Export a PNG or a looping video, copy the prompt.",
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "form",
+          "label": "Form",
+          "options": [
+            "Tunnel",
+            "Coil",
+            "Wave",
+            "Stack",
+            "Sphere",
+            "Ribbon",
+            "Flag",
+            "Marquee"
+          ],
+          "value": "Coil"
+        },
+        {
+          "kind": "range",
+          "key": "speed",
+          "label": "Speed",
+          "min": 0,
+          "max": 3,
+          "step": 0.05,
+          "value": 1
+        }
+      ],
+      "prompt": "Animate a word as kinetic typography: repeat it along a 3D form (tunnel, coil, wave, stack, sphere, twisted ribbon, flag or marquee), twist and spin it over time, render crisp text; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "kinetic_type",
+        "module": 408928,
+        "loader_chunks": [
+          "0n0k7kq3a7esg.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0n0k7kq3a7esg.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "0n0k7kq3a7esg.js",
+            "text": "Build a \"kinetic type\" effect in raw WebGL2: the word \"${e.text}\" repeated along a 3D form that twists and spins in one seamless loop \u2014 the text drawn once into a canvas strip, uploaded as a REPEAT texture and mapped on an instanced strip mesh bent into the form in the vertex shader; MSAA with alpha-to-coverage for crisp letters."
+          }
+        ],
+        "builder_base_prompt": "Build a \"kinetic type\" effect in raw WebGL2: the word \"${e.text}\" repeated along a 3D form that twists and spins in one seamless loop \u2014 the text drawn once into a canvas strip, uploaded as a REPEAT texture and mapped on an instanced strip mesh bent into the form in the vertex shader; MSAA with alpha-to-coverage for crisp letters.",
+        "builder_chunk": "0n0k7kq3a7esg.js"
+      },
+      "version": "v4",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/kinetic-type",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/kinetic-type-film-v4-poster.webp",
+          "local": "tools/assets/kinetic-type/kinetic-type-film-v4-poster.webp",
+          "bytes": 28688,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/kinetic-type-film-v4-sm.mp4",
+          "local": "tools/assets/kinetic-type/kinetic-type-film-v4-sm.mp4",
+          "bytes": 1356490,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/kinetic-type-film-v4.mp4",
+          "local": null,
+          "bytes": 3132570,
+          "http_status": 206,
+          "content_range": "bytes 0-0/3132570",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/kinetic-type/opengraph-image",
+          "local": "tools/assets/kinetic-type/kinetic-type-opengraph.png",
+          "bytes": 371955,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "halftone-pulse",
+      "id": "halftone-pulse",
+      "title": "Halftone Pulse",
+      "title_meta": "Halftone Pulse",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "motion",
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-19",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Turn a logo into a pulsing halftone dot field \u2014 an AI \"thinking\" indicator.",
+      "lede": "Drop an SVG logo, type a word or pick a preset and turn it into a field of halftone dots that breathes, ripples and sweeps \u2014 a branded \"thinking\u2026\" indicator for AI chats and agents. Tune the grid, dot shape, pulse and colours, export an SVG or video, and copy the prompt that rebuilds it.",
+      "metaTitle": "Halftone Pulse \u2014 AI Thinking Indicator",
+      "metaDescription": "Turn a logo or a word into a pulsing halftone dot field, a branded \u201cthinking\u2026\u201d indicator for AI chats and agents. Tune the grid, dots and pulse; export SVG or video.",
+      "inputs": [
+        "svg"
+      ],
+      "outputs": [
+        "svg",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "grid",
+          "label": "Grid",
+          "min": 6,
+          "max": 48,
+          "step": 1,
+          "value": 18
+        },
+        {
+          "kind": "select",
+          "key": "pulse",
+          "label": "Pulse",
+          "options": [
+            "Breathe",
+            "Ripple",
+            "Sweep"
+          ],
+          "value": "Ripple"
+        }
+      ],
+      "prompt": "Render a logo as an animated halftone dot field (dot size from the logo's coverage per cell) that pulses as a loading / AI thinking indicator; loop seamlessly, pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "halftone_pulse",
+        "module": 575477,
+        "loader_chunks": [
+          "0hht3k9gg3hnu.js",
+          "0ybp7cuy9laz9.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0hht3k9gg3hnu.js",
+          "0ybp7cuy9laz9.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v6",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/halftone-pulse",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/halftone-pulse-film-v6-poster.webp",
+          "local": "tools/assets/halftone-pulse/halftone-pulse-film-v6-poster.webp",
+          "bytes": 27178,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/halftone-pulse-film-v6-sm.mp4",
+          "local": "tools/assets/halftone-pulse/halftone-pulse-film-v6-sm.mp4",
+          "bytes": 691401,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/halftone-pulse-film-v6.mp4",
+          "local": null,
+          "bytes": 1353601,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1353601",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/halftone-pulse/opengraph-image",
+          "local": "tools/assets/halftone-pulse/halftone-pulse-opengraph.png",
+          "bytes": 348749,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "fluid",
+      "id": "fluid",
+      "title": "Fluid",
+      "title_meta": "Fluid",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "gradient-shader",
+        "interaction"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-10",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Real-time ink and smoke you stir with the cursor \u2014 in your brand colours.",
+      "lede": "A GPU fluid simulation that runs right in the page: pick a look, pour in your brand palette, let ambient emitters keep it moving with no cursor, tune swirl, fade and light \u2014 bloom, sunrays, paint on a light stage or transparent over the page \u2014 and copy the prompt that rebuilds it 1:1 as a hero background.",
+      "metaTitle": "Fluid \u2014 WebGL Fluid Simulation Background",
+      "metaDescription": "A real-time GPU fluid you stir with the cursor, in your brand colours: ink, smoke and paint looks with bloom and sunrays. Copy the prompt that rebuilds the hero.",
+      "inputs": [
+        "color"
+      ],
+      "outputs": [
+        "prompt",
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "curl",
+          "label": "Swirl",
+          "min": 0,
+          "max": 50,
+          "step": 1,
+          "value": 30
+        },
+        {
+          "kind": "range",
+          "key": "dissipation",
+          "label": "Fade",
+          "min": 0,
+          "max": 4,
+          "step": 0.1,
+          "value": 1
+        }
+      ],
+      "prompt": "Build a WebGL fluid simulation (stable fluids: advection, divergence, pressure solve, curl/vorticity confinement) that the pointer stirs with coloured splats, rendered as a full-bleed background; pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "fluid",
+        "module": 594989,
+        "loader_chunks": [
+          "0bjkez~9h4i1y.js",
+          "0b22kspf4t6vh.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0bjkez~9h4i1y.js",
+          "0b22kspf4t6vh.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v6",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/fluid",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/fluid-film-v6-poster.webp",
+          "local": "tools/assets/fluid/fluid-film-v6-poster.webp",
+          "bytes": 52870,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/fluid-film-v6-sm.mp4",
+          "local": "tools/assets/fluid/fluid-film-v6-sm.mp4",
+          "bytes": 2321963,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/fluid-film-v6.mp4",
+          "local": null,
+          "bytes": 5233341,
+          "http_status": 206,
+          "content_range": "bytes 0-0/5233341",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/fluid/opengraph-image",
+          "local": "tools/assets/fluid/fluid-opengraph.png",
+          "bytes": 907387,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "grain",
+      "id": "grain",
+      "title": "Grain",
+      "title_meta": "Grain",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx",
+        "gradient-shader"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-10",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Animated film grain and screen overlays \u2014 old reels, silent film, film burns, Polaroids, Super 8, TV static, VHS, CRT, late-night TV.",
+      "lede": "Pick a look \u2014 a dusty archive print, a 16 mm reel, Super 8, silver 35 mm, a 1920s silent film, a cine projector, a film burn, a faded Polaroid, fine digital noise, analog static, VHS tracking, a paused VCR, CRT phosphor, a late-night TV, a lost signal or night vision \u2014 and tune the grain, the dust and scratches, flicker, vignette, light leak, burn, fade, gate weave, the TV tube, rolling bar, sync slip, tearing and the colour wash over a sample hero, a colour, a gradient or your own image. Download the seamless transparent PNG tile or your image with the look applied, copy the CSS, and copy the prompt that rebuilds it.",
+      "metaTitle": "Grain \u2014 Film Grain & Noise Overlay Maker",
+      "metaDescription": "Animated film grain, film burns, TV static, VHS, CRT and old-TV overlays for the web: a seamless PNG tile, CSS with mix-blend-mode and a rebuild prompt.",
+      "inputs": [
+        "image",
+        "color"
+      ],
+      "outputs": [
+        "image",
+        "css",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "type",
+          "label": "Grain",
+          "options": [
+            "Film",
+            "Fine",
+            "Coarse",
+            "Paper",
+            "Chroma",
+            "Halftone",
+            "Archive",
+            "Static",
+            "VHS",
+            "CRT",
+            "Scanlines"
+          ],
+          "value": "Archive"
+        },
+        {
+          "kind": "range",
+          "key": "amount",
+          "label": "Amount",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 50,
+          "unit": "%"
+        }
+      ],
+      "prompt": "Build a seamless {{type}} grain overlay: render one tileable transparent tile in WebGL2 (power-of-two grain cells so it repeats with no seam), lay it over the section as a repeating background with mix-blend-mode at amount {{amount}}, optionally re-rolling it at 8\u201324 fps; pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "amount",
+        "type"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "noise_lab",
+        "module": 53429,
+        "loader_chunks": [
+          "02z5~-h-8qin~.js",
+          "0l_cdpwzc7vmx.js"
+        ],
+        "loader_chunks_downloaded": [
+          "02z5~-h-8qin~.js",
+          "0l_cdpwzc7vmx.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v6",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/grain",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/grain-film-v6-poster.webp",
+          "local": "tools/assets/grain/grain-film-v6-poster.webp",
+          "bytes": 36154,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/grain-film-v6-sm.mp4",
+          "local": "tools/assets/grain/grain-film-v6-sm.mp4",
+          "bytes": 1708423,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/grain-film-v6.mp4",
+          "local": null,
+          "bytes": 5030099,
+          "http_status": 206,
+          "content_range": "bytes 0-0/5030099",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/grain/opengraph-image",
+          "local": "tools/assets/grain/grain-opengraph.png",
+          "bytes": 656022,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "dither-reveal",
+      "id": "dither-reveal",
+      "title": "Dither Reveal",
+      "title_meta": "Dither Reveal",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A dithered image that turns back into the photo wherever the cursor passes.",
+      "lede": "Drop an image and watch it become a 1-bit (or few-level) dither \u2014 Bayer, blue noise, Floyd\u2013Steinberg, Atkinson or engraving lines. Move the cursor and the original photo shows through a soft, lingering trail; click for a shockwave. Tune ink, paper, pattern and reveal, then copy the prompt that rebuilds it in WebGL2.",
+      "metaTitle": "Dither Reveal \u2014 Dithered Image Hover Effect",
+      "metaDescription": "A dithered image that turns back into the photo wherever the cursor passes. Pick the pattern, pixel size and reveal radius, then copy the WebGL rebuild prompt.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "pattern",
+          "label": "Pattern",
+          "options": [
+            "Bayer",
+            "Blue noise",
+            "Floyd\u2013Steinberg",
+            "Atkinson",
+            "Lines"
+          ],
+          "value": "Floyd\u2013Steinberg"
+        },
+        {
+          "kind": "range",
+          "key": "pixelSize",
+          "label": "Pixel size",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "value": 2,
+          "unit": "px"
+        },
+        {
+          "kind": "range",
+          "key": "revealRadius",
+          "label": "Reveal radius",
+          "min": 40,
+          "max": 300,
+          "step": 5,
+          "value": 200,
+          "unit": "px"
+        }
+      ],
+      "prompt": "Build a WebGL2 dither-reveal effect: render an image as an ordered or error-diffused dither in two colours (ink / paper), and reveal the original photo wherever the pointer passes via a ping-pong mask texture that fades over time. Add a click shockwave and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "dither_reveal",
+        "module": 973049,
+        "loader_chunks": [
+          "01ac~ku~h0hpu.js"
+        ],
+        "loader_chunks_downloaded": [
+          "01ac~ku~h0hpu.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "01ac~ku~h0hpu.js",
+            "text": "Build a \"dither reveal\" image effect in raw WebGL2: an image rendered as a dither that turns back into the real photo under the cursor. ${p}"
+          }
+        ],
+        "builder_base_prompt": "Build a \"dither reveal\" image effect in raw WebGL2: an image rendered as a dither that turns back into the real photo under the cursor. ${p}",
+        "builder_chunk": "01ac~ku~h0hpu.js"
+      },
+      "version": "v7",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/dither-reveal",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-reveal-film-v7-poster.webp",
+          "local": "tools/assets/dither-reveal/dither-reveal-film-v7-poster.webp",
+          "bytes": 113752,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-reveal-film-v7-sm.mp4",
+          "local": "tools/assets/dither-reveal/dither-reveal-film-v7-sm.mp4",
+          "bytes": 4307952,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/dither-reveal-film-v7.mp4",
+          "local": null,
+          "bytes": 8676986,
+          "http_status": 206,
+          "content_range": "bytes 0-0/8676986",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/dither-reveal/opengraph-image",
+          "local": "tools/assets/dither-reveal/dither-reveal-opengraph.png",
+          "bytes": 808739,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "particle-type",
+      "id": "particle-type",
+      "title": "Particle Type",
+      "title_meta": "Particle Type",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "text-ascii",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A headline built from thousands of particles \u2014 they gather in, scatter on click and flee the cursor.",
+      "lede": "Type a headline and it assembles from particles \u2014 gathering, raining, spiralling or scanning in. The cursor pushes them aside, a click bursts them, and they glow with a highlight colour as they move. Tune the shape, density, intro and physics, then copy the prompt that rebuilds it in Canvas 2D.",
+      "metaTitle": "Particle Type \u2014 Particle Text Animation",
+      "metaDescription": "A headline built from thousands of particles: they gather in, flee the cursor and burst on click. Tune the shape, density, intro and physics, then copy the prompt.",
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "intro",
+          "label": "Intro",
+          "options": [
+            "Gather",
+            "Rain",
+            "Spiral",
+            "Scan"
+          ],
+          "value": "Gather"
+        },
+        {
+          "kind": "range",
+          "key": "density",
+          "label": "Density",
+          "min": 2,
+          "max": 8,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "range",
+          "key": "particleSize",
+          "label": "Particle size",
+          "min": 1,
+          "max": 4,
+          "step": 0.1,
+          "value": 2
+        }
+      ],
+      "prompt": "Build a Canvas 2D particle-text effect: sample a headline's glyph pixels into particle targets, animate them in with a {{intro}} intro, push them away from the pointer, burst them on click with a damped spring back, and colour them by motion with an optional glow.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "intro"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "particle_type",
+        "module": 761512,
+        "loader_chunks": [
+          "0ijebjedqb_fw.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0ijebjedqb_fw.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "0ijebjedqb_fw.js",
+            "text": "Build a particle headline (Canvas 2D, no libraries) \u2014 the \"${r}\" look from GetLayers Particle Type: a headline sampled into ${\"line\"===e.shape?\"strokes\":\"particles\"} that fly in, flee the cursor and burst on click."
+          }
+        ],
+        "builder_base_prompt": "Build a particle headline (Canvas 2D, no libraries) \u2014 the \"${r}\" look from GetLayers Particle Type: a headline sampled into ${\"line\"===e.shape?\"strokes\":\"particles\"} that fly in, flee the cursor and burst on click.",
+        "builder_chunk": "0ijebjedqb_fw.js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/particle-type",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-type-film-v3-poster.webp",
+          "local": "tools/assets/particle-type/particle-type-film-v3-poster.webp",
+          "bytes": 20910,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-type-film-v3-sm.mp4",
+          "local": "tools/assets/particle-type/particle-type-film-v3-sm.mp4",
+          "bytes": 1163422,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-type-film-v3.mp4",
+          "local": null,
+          "bytes": 2589441,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2589441",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/particle-type/opengraph-image",
+          "local": "tools/assets/particle-type/particle-type-opengraph.png",
+          "bytes": 155810,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "text-animations",
+      "id": "text-animations",
+      "title": "Text Animations",
+      "title_meta": "Text Animations",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "text-ascii",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Spring-based text animation presets you can copy as a prompt.",
+      "lede": "Pick a text-animation preset, preview it on your own words, and copy a prompt that rebuilds it with the spring-text-engine \u2014 the same engine the whole site animates with.",
+      "metaTitle": "Text Animation Presets",
+      "metaDescription": "Preview spring-based text animation presets on your own words and copy a ready-to-paste prompt that rebuilds each one with spring-text-engine.",
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [],
+      "prompt": "Animate this text with the `spring-text-engine` library, spring-driven (no CSS transitions or framer-motion). Split it into letters/words/lines and stagger each from an out state to an in state.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "text_animation",
+        "module": 669002,
+        "loader_chunks": [
+          "0j3a0tiptfj61.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0j3a0tiptfj61.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/text-animations",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/text-animations-film-v3-poster.webp",
+          "local": "tools/assets/text-animations/text-animations-film-v3-poster.webp",
+          "bytes": 27690,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/text-animations-film-v3-sm.mp4",
+          "local": "tools/assets/text-animations/text-animations-film-v3-sm.mp4",
+          "bytes": 875707,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/text-animations-film-v3.mp4",
+          "local": null,
+          "bytes": 2128073,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2128073",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/text-animations/opengraph-image",
+          "local": "tools/assets/text-animations/text-animations-opengraph.png",
+          "bytes": 413640,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "particle-forms",
+      "id": "particle-forms",
+      "title": "Particle Forms",
+      "title_meta": "Particle Forms",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d"
+      ],
+      "tier": "unlimited_plus",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Scatter a mesh into points and give the cloud behaviour.",
+      "lede": "Turns any geometry into a particle field with flow, noise and pointer response \u2014 the backdrop pattern behind most immersive heroes.",
+      "metaTitle": "Particle Forms \u2014 3D Particle Shapes",
+      "metaDescription": "Turn geometry into an animated GPU particle field with noise and pointer response, tune it in the browser, and export it as a ready-to-paste scene prompt.",
+      "inputs": [
+        "model3d",
+        "svg"
+      ],
+      "outputs": [
+        "model3d",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "count",
+          "label": "Particles",
+          "min": 1000,
+          "max": 200000,
+          "step": 1000,
+          "value": 40000
+        },
+        {
+          "kind": "range",
+          "key": "turbulence",
+          "label": "Turbulence",
+          "min": 0,
+          "max": 100,
+          "step": 5,
+          "value": 30,
+          "unit": "%"
+        },
+        {
+          "kind": "select",
+          "key": "response",
+          "label": "Pointer response",
+          "options": [
+            "Attract",
+            "Repel",
+            "Swirl",
+            "None"
+          ],
+          "value": "Repel"
+        }
+      ],
+      "prompt": "Scatter the supplied geometry into a GPU particle field.\n\n{{count}} points, curl-noise turbulence at {{turbulence}}.\nPointer: {{response}}, with a falloff radius of roughly a fifth of the viewport.\nInstanced draw, one buffer, no per-frame allocation.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "count",
+        "response",
+        "turbulence"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "particle_field",
+        "module": 71944,
+        "loader_chunks": [
+          "0z.8c89dkvj~..js"
+        ],
+        "loader_chunks_downloaded": [
+          "0z.8c89dkvj~..js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": "Build a Three.js GPU particle field: one THREE.Points cloud of ${i} points that forms a \"${a}\" \u2014 a procedural structure of curves and surfaces the particles flow along (bake the structure into a float texture; each particle stores where it sits and how fast it travels, and the vertex shader advances it every frame).",
+        "builder_chunk": "0z.8c89dkvj~..js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/particle-forms",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-forms-film-v3-poster.webp",
+          "local": "tools/assets/particle-forms/particle-forms-film-v3-poster.webp",
+          "bytes": 52078,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-forms-film-v3-sm.mp4",
+          "local": "tools/assets/particle-forms/particle-forms-film-v3-sm.mp4",
+          "bytes": 2651403,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/particle-forms-film-v3.mp4",
+          "local": null,
+          "bytes": 8222556,
+          "http_status": 206,
+          "content_range": "bytes 0-0/8222556",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/particle-forms/opengraph-image",
+          "local": "tools/assets/particle-forms/particle-forms-opengraph.png",
+          "bytes": 730890,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "image-motion",
+      "id": "image-motion",
+      "title": "Image Motion",
+      "title_meta": "Image Motion",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "image-fx",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Arrange your images in a looping 3D motion, copy it as a prompt.",
+      "lede": "Drop in your images, pick a motion \u2014 a spinning ring, a card tunnel, an isometric deck \u2014 tune it, and copy a prompt that rebuilds the animated showcase in code with @react-spring/web.",
+      "metaTitle": "Image Motion \u2014 Animated 3D Image Showcases",
+      "metaDescription": "Drop in your images, pick a looping 3D motion \u2014 ring, tunnel, isometric deck \u2014 tune it, and copy a React + @react-spring/web component that rebuilds it.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [],
+      "prompt": "Build an animated image showcase that arranges my images in a looping 3D composition with `@react-spring/web` (spring-driven, no CSS transitions or framer-motion). Use CSS 3D transforms \u2014 perspective on the stage, transform-style: preserve-3d on the rig.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "motion_showcase",
+        "module": 736587,
+        "loader_chunks": [
+          "153pf1ipq8cvf.js",
+          "0-r95wwd33kyy.js"
+        ],
+        "loader_chunks_downloaded": [
+          "153pf1ipq8cvf.js",
+          "0-r95wwd33kyy.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "02oiy4og_om4i.js",
+            "text": "Build a \"stained glass\" image effect in raw WebGL2 + d3-delaunay@${T} (ISC): a photo rebuilt from Voronoi / Delaunay cells, drawn as stained glass, low-poly facets, crystal shards, mosaic tiles or line art, with a pointer-driven backlight and motion."
+          }
+        ],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/image-motion",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/image-motion-film-v3-poster.webp",
+          "local": "tools/assets/image-motion/image-motion-film-v3-poster.webp",
+          "bytes": 33092,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/image-motion-film-v3-sm.mp4",
+          "local": "tools/assets/image-motion/image-motion-film-v3-sm.mp4",
+          "bytes": 1069345,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/image-motion-film-v3.mp4",
+          "local": null,
+          "bytes": 2468455,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2468455",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/image-motion/opengraph-image",
+          "local": "tools/assets/image-motion/image-motion-opengraph.png",
+          "bytes": 610465,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "liquid-colour",
+      "id": "liquid-colour",
+      "title": "Liquid Colour",
+      "title_meta": "Liquid Colour",
+      "category": "tools",
+      "family": "gradient",
+      "tags": [
+        "gradient-shader"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "29 colour styles and 350+ looks \u2014 tune one live and take it with you.",
+      "lede": "Flowing fields, silk, watercolour, aurora, glass tiles, prisms, misty scenes and more \u2014 29 styles of moving colour, each with its own hand-tuned palettes. Pick a look or a composition, tune its colours, shape, blur, grain and motion, then export a 2\u00d7 PNG or a video, or copy the prompt that rebuilds it.",
+      "metaTitle": "Liquid Colour \u2014 Animated Colour Backgrounds",
+      "metaDescription": "Design flowing, animated colour backgrounds \u2014 silk, watercolour, aurora, prism, glass tiles, 350+ looks. Tune it live, export PNG or video, or copy the prompt.",
+      "inputs": [
+        "color",
+        "palette"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "type",
+          "label": "Type",
+          "options": [
+            "Flow",
+            "Silk",
+            "Aurora",
+            "Watercolors",
+            "Prism",
+            "Glassy"
+          ],
+          "value": "Flow"
+        },
+        {
+          "kind": "range",
+          "key": "blur",
+          "label": "Blur",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "value": 0
+        },
+        {
+          "kind": "range",
+          "key": "grain",
+          "label": "Grain",
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "value": 0
+        },
+        {
+          "kind": "range",
+          "key": "speed",
+          "label": "Speed",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "value": 40
+        }
+      ],
+      "prompt": "Build a full-bleed {{type}} gradient background from 2\u20138 colour stops. Render it into a canvas sized to its box \u00d7 devicePixelRatio; blur the field by {{blur}} (CSS blur, over-scaled so the edges stay off-frame), overlay a static noise tile for grain {{grain}}, and animate at speed {{speed}} \u2014 pausing off-screen and under prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "blur",
+        "grain",
+        "speed",
+        "type"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "gradient_playground",
+        "module": 21688,
+        "loader_chunks": [
+          "0p1pe.ek51nar.js",
+          "03a4n7ch0o1b9.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0p1pe.ek51nar.js",
+          "03a4n7ch0o1b9.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": "Animate the Mist scene \u2014 ${t.summary}. Render the ridges once (they carry the blur filters) and move the veils (the radial-gradient ellipse painted after each ridge, before the next), the sun's halo and the ridges' parallax, every animation frame:",
+        "builder_chunk": "03a4n7ch0o1b9.js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/liquid-colour",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/liquid-colour-film-v3-poster.webp",
+          "local": "tools/assets/liquid-colour/liquid-colour-film-v3-poster.webp",
+          "bytes": 18642,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/liquid-colour-film-v3-sm.mp4",
+          "local": "tools/assets/liquid-colour/liquid-colour-film-v3-sm.mp4",
+          "bytes": 713452,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/liquid-colour-film-v3.mp4",
+          "local": null,
+          "bytes": 1788827,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1788827",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/liquid-colour/opengraph-image",
+          "local": "tools/assets/liquid-colour/liquid-colour-opengraph.png",
+          "bytes": 260290,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "shader-backgrounds",
+      "id": "shader-backgrounds",
+      "title": "Shader Backgrounds",
+      "title_meta": "Shader Backgrounds",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "gradient-shader"
+      ],
+      "tier": "full_stack",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Apply our shader presets to anything and tune them live.",
+      "lede": "Every shader preset in the library, running live, with the whole CONFIG map exposed. Change it here, take the file away.",
+      "metaTitle": "Shader Backgrounds \u2014 Animated WebGL",
+      "metaDescription": "Run and tune the GetLayers shader presets live in your browser, then export the animated WebGL background as shader code, standalone HTML or a prompt.",
+      "inputs": [
+        "shader",
+        "image",
+        "svg"
+      ],
+      "outputs": [
+        "shader",
+        "html",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "preset",
+          "label": "Preset",
+          "options": [
+            "Caustics",
+            "Liquid metal",
+            "Aurora",
+            "Silk",
+            "Plasma",
+            "Halftone"
+          ],
+          "value": "Caustics"
+        },
+        {
+          "kind": "range",
+          "key": "speed",
+          "label": "Speed",
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "kind": "range",
+          "key": "scale",
+          "label": "Scale",
+          "min": 25,
+          "max": 400,
+          "step": 25,
+          "value": 100,
+          "unit": "%"
+        },
+        {
+          "kind": "toggle",
+          "key": "pointer",
+          "label": "Pointer reactive",
+          "value": true
+        }
+      ],
+      "prompt": "Apply the {{preset}} shader preset as a full-bleed background.\n\nSpeed {{speed}}, scale {{scale}}, pointer reactive {{pointer}}.\nDrive every colour through the CONFIG uniform map \u2014 never edit the shader body to re-tint it.\nPause the render loop when the canvas leaves the viewport.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "pointer",
+        "preset",
+        "scale",
+        "speed"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "shader_preset_lab",
+        "module": 572085,
+        "loader_chunks": [
+          "0prrqu~lqaw3w.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0prrqu~lqaw3w.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/shader-backgrounds",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/shader-backgrounds-film-v3-poster.webp",
+          "local": "tools/assets/shader-backgrounds/shader-backgrounds-film-v3-poster.webp",
+          "bytes": 27934,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/shader-backgrounds-film-v3-sm.mp4",
+          "local": "tools/assets/shader-backgrounds/shader-backgrounds-film-v3-sm.mp4",
+          "bytes": 696546,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/shader-backgrounds-film-v3.mp4",
+          "local": null,
+          "bytes": 1711840,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1711840",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/shader-backgrounds/opengraph-image",
+          "local": "tools/assets/shader-backgrounds/shader-backgrounds-opengraph.png",
+          "bytes": 457080,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "cutout-type",
+      "id": "cutout-type",
+      "title": "Cut-out Type",
+      "title_meta": "Cut-out Type",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "text-ascii",
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-19",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Ransom-note lettering \u2014 every letter cut from a different scrap of paper.",
+      "lede": "Type a phrase and set it ransom-note style: every letter cut from its own scrap \u2014 different papers, inks, fonts and tilts, with torn edges, tape and shadows. Re-roll any letter, tune the mix and jitter, export a PNG or SVG and copy the prompt that rebuilds it.",
+      "metaTitle": "Cut-out Type \u2014 Ransom Note Text Generator",
+      "metaDescription": "Ransom-note lettering: every letter cut from a different scrap of paper, ink and font, with torn edges, tape and shadows. Re-roll letters, export a PNG or SVG.",
+      "inputs": [
+        "text"
+      ],
+      "outputs": [
+        "image",
+        "svg",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "rotation",
+          "label": "Rotation",
+          "min": 0,
+          "max": 30,
+          "step": 0.5,
+          "value": 8
+        },
+        {
+          "kind": "select",
+          "key": "mix",
+          "label": "Mix",
+          "options": [
+            "Magazine",
+            "Newspaper",
+            "Zine",
+            "Luxury",
+            "Punk",
+            "Kids",
+            "Retro",
+            "Pastel"
+          ],
+          "value": "Magazine"
+        }
+      ],
+      "prompt": "Set a phrase as ransom-note lettering: each letter on its own seeded paper scrap with its own font, colour, rotation, torn edge and shadow; letters can be re-rolled; render as SVG/HTML.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "cutout_type",
+        "module": 693452,
+        "loader_chunks": [
+          "0f~ymejeqn5pd.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0f~ymejeqn5pd.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "03a4n7ch0o1b9.js",
+            "text": "Build a full-bleed ${i.toLowerCase()} gradient background (\"${s.presetName}\") \u2014 the \"${i}\" type (\\`${t.type}\\`) of the gradient engine."
+          },
+          {
+            "chunk": "0ijebjedqb_fw.js",
+            "text": "Build a particle headline (Canvas 2D, no libraries) \u2014 the \"${r}\" look from GetLayers Particle Type: a headline sampled into ${\"line\"===e.shape?\"strokes\":\"particles\"} that fly in, flee the cursor and burst on click."
+          }
+        ],
+        "builder_base_prompt": null
+      },
+      "version": "v4",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/cutout-type",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/cutout-type-film-v4-poster.webp",
+          "local": "tools/assets/cutout-type/cutout-type-film-v4-poster.webp",
+          "bytes": 26742,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/cutout-type-film-v4-sm.mp4",
+          "local": "tools/assets/cutout-type/cutout-type-film-v4-sm.mp4",
+          "bytes": 778153,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/cutout-type-film-v4.mp4",
+          "local": null,
+          "bytes": 2115134,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2115134",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/cutout-type/opengraph-image",
+          "local": "tools/assets/cutout-type/cutout-type-opengraph.png",
+          "bytes": 407648,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "stained-glass",
+      "id": "stained-glass",
+      "title": "Stained Glass",
+      "title_meta": "Stained Glass",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-11",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Turn a photo into a living Voronoi mosaic \u2014 stained glass, low-poly or crystal cells.",
+      "lede": "Drop a photo and rebuild it from Voronoi cells \u2014 stained glass with lead lines, flat low-poly facets or soft crystal shards. Tune the cell count, how cells follow the image's edges, the line weight and the motion, then export a PNG or SVG and copy the prompt that rebuilds it.",
+      "metaTitle": "Stained Glass \u2014 Voronoi Photo Mosaic",
+      "metaDescription": "Turn a photo into a living Voronoi mosaic: stained glass with lead lines, low-poly facets or crystal shards. Tune the cells and lines, then export a PNG or SVG.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image",
+        "svg",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "cells",
+          "label": "Cells",
+          "min": 50,
+          "max": 5000,
+          "step": 50,
+          "value": 900
+        },
+        {
+          "kind": "select",
+          "key": "style",
+          "label": "Style",
+          "options": [
+            "Stained glass",
+            "Low-poly",
+            "Crystal"
+          ],
+          "value": "Stained glass"
+        }
+      ],
+      "prompt": "Rebuild an image as a Voronoi / Delaunay mosaic: sample seed points weighted by the image's edges, fill each cell with its mean colour, draw lead lines, optionally drift the seeds over time; export PNG and SVG.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "stained_glass",
+        "module": 540390,
+        "loader_chunks": [
+          "02oiy4og_om4i.js"
+        ],
+        "loader_chunks_downloaded": [
+          "02oiy4og_om4i.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "02oiy4og_om4i.js",
+            "text": "Build a \"stained glass\" image effect in raw WebGL2 + d3-delaunay@${T} (ISC): a photo rebuilt from Voronoi / Delaunay cells, drawn as stained glass, low-poly facets, crystal shards, mosaic tiles or line art, with a pointer-driven backlight and motion."
+          }
+        ],
+        "builder_base_prompt": "Build a \"stained glass\" image effect in raw WebGL2 + d3-delaunay@${T} (ISC): a photo rebuilt from Voronoi / Delaunay cells, drawn as stained glass, low-poly facets, crystal shards, mosaic tiles or line art, with a pointer-driven backlight and motion.",
+        "builder_chunk": "02oiy4og_om4i.js"
+      },
+      "version": "v7",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/stained-glass",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/stained-glass-film-v7-poster.webp",
+          "local": "tools/assets/stained-glass/stained-glass-film-v7-poster.webp",
+          "bytes": 77660,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/stained-glass-film-v7-sm.mp4",
+          "local": "tools/assets/stained-glass/stained-glass-film-v7-sm.mp4",
+          "bytes": 1678961,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/stained-glass-film-v7.mp4",
+          "local": null,
+          "bytes": 3732470,
+          "http_status": 206,
+          "content_range": "bytes 0-0/3732470",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/stained-glass/opengraph-image",
+          "local": "tools/assets/stained-glass/stained-glass-opengraph.png",
+          "bytes": 665104,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "light-trails",
+      "id": "light-trails",
+      "title": "Light Trails",
+      "title_meta": "Light Trails",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "gradient-shader",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-19",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Luminous strokes that streak and fade \u2014 a long-exposure light background.",
+      "lede": "Glowing light strokes that streak across the frame and fade into long-exposure tails \u2014 twisting silk ribbons, spirograph rosettes, a neon knot, fireworks or a warp jump. Tune the count, speed, length, glow and palette, then export a PNG and copy the prompt that rebuilds the background.",
+      "metaTitle": "Light Trails \u2014 Long-Exposure Light Background",
+      "metaDescription": "Luminous strokes that streak across the frame and fade into long-exposure tails: silk ribbons, spirographs, fireworks or a warp jump. Tune the count, speed and glow, export a PNG.",
+      "inputs": [
+        "color"
+      ],
+      "outputs": [
+        "image",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "count",
+          "label": "Strokes",
+          "min": 1,
+          "max": 60,
+          "step": 1,
+          "value": 14
+        },
+        {
+          "kind": "range",
+          "key": "tail",
+          "label": "Tail",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "value": 0.7
+        }
+      ],
+      "prompt": "Draw luminous light strokes that move along smooth paths and leave fading long-exposure tails with additive glow, as an animated hero background; pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "light_trails",
+        "module": 480405,
+        "loader_chunks": [
+          "0mz_b5t0.cl24.js",
+          "0vrr5ol~_zey4.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0mz_b5t0.cl24.js",
+          "0vrr5ol~_zey4.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v7",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/light-trails",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/light-trails-film-v7-poster.webp",
+          "local": "tools/assets/light-trails/light-trails-film-v7-poster.webp",
+          "bytes": 23906,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/light-trails-film-v7-sm.mp4",
+          "local": "tools/assets/light-trails/light-trails-film-v7-sm.mp4",
+          "bytes": 775046,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/light-trails-film-v7.mp4",
+          "local": null,
+          "bytes": 1547659,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1547659",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/light-trails/opengraph-image",
+          "local": "tools/assets/light-trails/light-trails-opengraph.png",
+          "bytes": 416709,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "sky-clouds",
+      "id": "sky-clouds",
+      "title": "Sky Clouds",
+      "title_meta": "Sky Clouds",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "gradient-shader",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-10",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "A living sky for your hero \u2014 volumetric clouds from dawn to a starry night.",
+      "lede": "Volumetric clouds you can direct like a sky: slide the time from dawn through noon and sunset to a night full of stars, lay the clouds as a sea below, a deck overhead, scattered cumulus or high cirrus, give the sun its bloom and the moon its phase, and copy the prompt that drops the exact shader into your hero section.",
+      "metaTitle": "Sky Clouds \u2014 Animated Cloud Hero Backgrounds",
+      "metaDescription": "Volumetric clouds from dawn to a starry night \u2014 set the time, cover, wind and camera, and copy the prompt that drops the sky into your hero.",
+      "inputs": [
+        "color"
+      ],
+      "outputs": [
+        "prompt",
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "hour",
+          "label": "Time of day",
+          "min": 0,
+          "max": 24,
+          "step": 0.25,
+          "value": 18
+        },
+        {
+          "kind": "range",
+          "key": "cover",
+          "label": "Cloud cover",
+          "min": -1,
+          "max": 1,
+          "step": 0.05,
+          "value": 0
+        }
+      ],
+      "prompt": "Build an animated sky hero background in raw WebGL2: raymarched volumetric clouds (level-of-detail noise) with the sun and palette driven by a time of day, stars at night, cloud cover, wind and a slowly swaying camera; render at a reduced scale, pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "sky_clouds",
+        "module": 722152,
+        "loader_chunks": [
+          "0ak2~j_g9-7db.js",
+          "100v4r4i4t4p2.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0ak2~j_g9-7db.js",
+          "100v4r4i4t4p2.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v7",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/sky-clouds",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/sky-clouds-film-v7-poster.webp",
+          "local": "tools/assets/sky-clouds/sky-clouds-film-v7-poster.webp",
+          "bytes": 23274,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/sky-clouds-film-v7-sm.mp4",
+          "local": "tools/assets/sky-clouds/sky-clouds-film-v7-sm.mp4",
+          "bytes": 587869,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/sky-clouds-film-v7.mp4",
+          "local": null,
+          "bytes": 1446261,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1446261",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/sky-clouds/opengraph-image",
+          "local": "tools/assets/sky-clouds/sky-clouds-opengraph.png",
+          "bytes": 423788,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "live-wire",
+      "id": "live-wire",
+      "title": "Live Wire",
+      "title_meta": "Live Wire",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "image-fx"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Your logo traced in living electricity \u2014 strands, arcs and a glow that answers the cursor.",
+      "lede": "Drop an SVG logo and it is outlined by crackling electric strands: tune the colour, glow, thickness, number of strands, bend, crackle and arcs, and let the cursor heat it up and clicks send pulses. Copy the prompt that rebuilds it in WebGL2.",
+      "metaTitle": "Live Wire \u2014 Electric Logo Outline Effect",
+      "metaDescription": "Your logo traced in living electricity: crackling strands, arcs and a glow that heat up under the cursor. Drop an SVG, tune it and copy the WebGL2 prompt.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "strands",
+          "label": "Strands",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "value": 4
+        },
+        {
+          "kind": "range",
+          "key": "crackle",
+          "label": "Crackle",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 1.5
+        },
+        {
+          "kind": "range",
+          "key": "glow",
+          "label": "Glow",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 1
+        }
+      ],
+      "prompt": "Build a WebGL2 electric-logo effect: trace the logo into a signed distance field, then draw several noise-warped electric strands along its outline with a glow halo, short random arcs between edge points, cursor heat and click pulses. Pause off-screen and respect prefers-reduced-motion.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "live_wire",
+        "module": 397522,
+        "loader_chunks": [
+          "12at90ew0ojg7.js"
+        ],
+        "loader_chunks_downloaded": [
+          "12at90ew0ojg7.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "12at90ew0ojg7.js",
+            "text": "Build a WebGL2 \"live wire\" logo effect: the logo is outlined by ${s.strands} animated electric strands with a glow, short arcs that jump between edge points, cursor heat and click pulses."
+          }
+        ],
+        "builder_base_prompt": "Build a WebGL2 \"live wire\" logo effect: the logo is outlined by ${s.strands} animated electric strands with a glow, short arcs that jump between edge points, cursor heat and click pulses.",
+        "builder_chunk": "12at90ew0ojg7.js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/live-wire",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/live-wire-film-v3-poster.webp",
+          "local": "tools/assets/live-wire/live-wire-film-v3-poster.webp",
+          "bytes": 19584,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/live-wire-film-v3-sm.mp4",
+          "local": "tools/assets/live-wire/live-wire-film-v3-sm.mp4",
+          "bytes": 831048,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/live-wire-film-v3.mp4",
+          "local": null,
+          "bytes": 2089637,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2089637",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/live-wire/opengraph-image",
+          "local": "tools/assets/live-wire/live-wire-opengraph.png",
+          "bytes": 480446,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "dot-globe",
+      "id": "dot-globe",
+      "title": "Dot Globe",
+      "title_meta": "Dot Globe",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d"
+      ],
+      "tier": "free",
+      "badge": "new",
+      "createdAt": "2026-11-01",
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Earth built from dots \u2014 drag to spin it, pick dots, glyphs or a shaded sphere.",
+      "lede": "A 3D globe whose land is drawn in thousands of dots, glyphs or a shaded surface \u2014 realistic with clouds and city lights, a flat map, coast contours or a hologram. Tune the dot shape, layout, colour, grid, glow and scene, spin it to any continent, export PNG, SVG, a 3D model or a live embed, and copy the prompt that rebuilds it in three.js.",
+      "metaTitle": "Dot Globe \u2014 Dotted 3D Earth Globe Maker",
+      "metaDescription": "Earth built from dots: drag to spin it, pick dots, glyphs or a shaded sphere, tune the colour and glow, and export a PNG, an SVG, a 3D model or a live embed.",
+      "inputs": [],
+      "outputs": [
+        "image",
+        "svg",
+        "model3d",
+        "html",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "style",
+          "label": "Style",
+          "options": [
+            "Dots",
+            "Realistic",
+            "Flat map",
+            "Contour",
+            "Hologram"
+          ],
+          "value": "Dots"
+        },
+        {
+          "kind": "range",
+          "key": "density",
+          "label": "Dots on land",
+          "min": 500,
+          "max": 20000,
+          "step": 250,
+          "value": 6000
+        },
+        {
+          "kind": "range",
+          "key": "size",
+          "label": "Dot size",
+          "min": 0.8,
+          "max": 10,
+          "step": 0.1,
+          "value": 3.2,
+          "unit": "px"
+        }
+      ],
+      "prompt": "Build a three.js dotted globe: sample points on a sphere (Fibonacci spiral, latitude rows or random), keep the ones that fall on land in an equirectangular land mask, and draw them as {{style}} point sprites from a shape atlas with back-face fade, plus a graticule, a filled core sphere, a rim glow and OrbitControls with auto-rotate.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "style"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "dot_globe",
+        "module": 683677,
+        "loader_chunks": [
+          "0q0zadwnbs8m1.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0q0zadwnbs8m1.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [
+          {
+            "chunk": "0q0zadwnbs8m1.js",
+            "text": "Build a three.js dotted globe (three r158, no other libraries) \u2014 the \"${a}\" look from GetLayers Dot Globe: Earth's land drawn ${\"dots\"===e.style?\"in point sprites on a sphere\":\"by a shaded sphere\"}, orbit-drag to spin it."
+          }
+        ],
+        "builder_base_prompt": "Build a three.js dotted globe (three r158, no other libraries) \u2014 the \"${a}\" look from GetLayers Dot Globe: Earth's land drawn ${\"dots\"===e.style?\"in point sprites on a sphere\":\"by a shaded sphere\"}, orbit-drag to spin it.",
+        "builder_chunk": "0q0zadwnbs8m1.js"
+      },
+      "version": "v4",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/dot-globe",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/dot-globe-film-v4-poster.webp",
+          "local": "tools/assets/dot-globe/dot-globe-film-v4-poster.webp",
+          "bytes": 31746,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/dot-globe-film-v4-sm.mp4",
+          "local": "tools/assets/dot-globe/dot-globe-film-v4-sm.mp4",
+          "bytes": 1110476,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/dot-globe-film-v4.mp4",
+          "local": null,
+          "bytes": 2606721,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2606721",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/dot-globe/opengraph-image",
+          "local": "tools/assets/dot-globe/dot-globe-opengraph.png",
+          "bytes": 638862,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "custom-cursors",
+      "id": "custom-cursors",
+      "title": "Custom Cursors",
+      "title_meta": "Custom Cursors",
+      "category": "tools",
+      "family": "layout",
+      "tags": [
+        "interaction",
+        "motion"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Design a custom cursor \u2014 static SVG or live JS effect \u2014 and copy it as a prompt.",
+      "lede": "Pick from 11 static SVG cursors, 16 animated effects \u2014 dot-and-ring, velocity squish, cursor trails, magnetic fields \u2014 and 10 ink trails that paint a living brush stroke on wet paper behind the page, tune every parameter on a live stage, and copy the prompt that rebuilds the cursor.",
+      "metaTitle": "Custom Cursors \u2014 Animated Cursor Effects",
+      "metaDescription": "Design a custom cursor from 11 static SVG cursors and 17 animated effects \u2014 trails, magnetic fields, velocity squish \u2014 and copy the prompt that rebuilds it.",
+      "inputs": [
+        "prompt"
+      ],
+      "outputs": [
+        "prompt",
+        "html"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "ease",
+          "label": "Follow",
+          "min": 0.04,
+          "max": 0.4,
+          "step": 0.01,
+          "value": 0.14
+        },
+        {
+          "kind": "range",
+          "key": "ring",
+          "label": "Ring size",
+          "min": 18,
+          "max": 90,
+          "step": 1,
+          "value": 36,
+          "unit": "px"
+        }
+      ],
+      "prompt": "Build a custom cursor effect in vanilla JS + CSS (no libraries). Track the pointer on a single requestAnimationFrame loop, size any canvas to devicePixelRatio, respect prefers-reduced-motion, and clean up listeners on teardown.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "cursor_lab",
+        "module": 570580,
+        "loader_chunks": [
+          "0l19b._35t5f5.js",
+          "0~xfh4ssguy20.js"
+        ],
+        "loader_chunks_downloaded": [
+          "0l19b._35t5f5.js",
+          "0~xfh4ssguy20.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v6",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/custom-cursors",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/custom-cursors-film-v6-poster.webp",
+          "local": "tools/assets/custom-cursors/custom-cursors-film-v6-poster.webp",
+          "bytes": 29910,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/custom-cursors-film-v6-sm.mp4",
+          "local": "tools/assets/custom-cursors/custom-cursors-film-v6-sm.mp4",
+          "bytes": 884461,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/custom-cursors-film-v6.mp4",
+          "local": null,
+          "bytes": 1964718,
+          "http_status": 206,
+          "content_range": "bytes 0-0/1964718",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/custom-cursors/opengraph-image",
+          "local": "tools/assets/custom-cursors/custom-cursors-opengraph.png",
+          "bytes": 474619,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "image-compressor",
+      "id": "image-compressor",
+      "title": "Image Compressor",
+      "title_meta": "Image Compressor",
+      "category": "tools",
+      "family": "background",
+      "tags": [
+        "utility"
+      ],
+      "tier": "free",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Compress and convert images to WebP, AVIF, JPEG \u2014 100% in your browser.",
+      "lede": "Drop any image \u2014 JPEG, PNG, WebP, AVIF, JPEG XL, even iPhone HEIC \u2014 and compress or convert it entirely in your browser. Real WASM codecs (never canvas.toBlob), a target-file-size search, quality-measured SSIM, resize, EXIF-orientation and metadata stripping, and batch ZIP export. Nothing is ever uploaded.",
+      "metaTitle": "Image Compressor & Converter \u2014 In-Browser",
+      "metaDescription": "Compress and convert images to WebP, AVIF, JPEG, PNG or JPEG XL in your browser \u2014 target file size, HEIC support, batch ZIP. Nothing is ever uploaded.",
+      "inputs": [
+        "image"
+      ],
+      "outputs": [
+        "image"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "format",
+          "label": "Format",
+          "options": [
+            "Auto",
+            "JPEG",
+            "PNG",
+            "WebP",
+            "AVIF",
+            "JPEG XL",
+            "Keep source"
+          ],
+          "value": "Auto"
+        },
+        {
+          "kind": "range",
+          "key": "quality",
+          "label": "Quality",
+          "min": 1,
+          "max": 100,
+          "step": 1,
+          "value": 75
+        },
+        {
+          "kind": "range",
+          "key": "targetKb",
+          "label": "Target size",
+          "min": 20,
+          "max": 5000,
+          "step": 10,
+          "value": 200,
+          "unit": "KB"
+        },
+        {
+          "kind": "toggle",
+          "key": "strip",
+          "label": "Strip metadata (GPS/EXIF)",
+          "value": true
+        }
+      ],
+      "prompt": "Build a 100% client-side image compressor/converter. Output {{format}} at quality {{quality}} (or search quality to hit {{targetKb}} KB). Use WASM codecs (jSquash) for every encode \u2014 never canvas.toBlob(), which silently falls back to PNG. Run codecs in a Web Worker pool, bake EXIF orientation into pixels before {{strip}} metadata, matte alpha when the target is JPEG, resize in linear light, and skip the re-encode if it comes out larger. Nothing leaves the tab.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "format",
+        "quality",
+        "strip",
+        "targetKb"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": null,
+        "module": null,
+        "loader_chunks": [],
+        "loader_chunks_downloaded": [],
+        "has_builder": false,
+        "note": "NOT in TOOL_KINDS / no buildToolPrompt switch case -> image-compressor ships only the static promptTemplate (no interactively built prompt)",
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/image-compressor",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/image-compressor-film-v3-poster.webp",
+          "local": "tools/assets/image-compressor/image-compressor-film-v3-poster.webp",
+          "bytes": 43460,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/image-compressor-film-v3-sm.mp4",
+          "local": "tools/assets/image-compressor/image-compressor-film-v3-sm.mp4",
+          "bytes": 1027118,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/image-compressor-film-v3.mp4",
+          "local": null,
+          "bytes": 2886590,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2886590",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/image-compressor/opengraph-image",
+          "local": "tools/assets/image-compressor/image-compressor-opengraph.png",
+          "bytes": 693315,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "svg-to-3d",
+      "id": "svg-to-3d",
+      "title": "SVG to 3D",
+      "title_meta": "SVG to 3D",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d"
+      ],
+      "tier": "unlimited_plus",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Drop an SVG, get an extruded, bevelled mesh you can light.",
+      "lede": "Upload any SVG \u2014 a logo, an icon, a piece of lettering \u2014 and it comes back as real geometry with depth, bevels and a material. Tune it here, then take the prompt into your own scene.",
+      "metaTitle": "SVG to 3D \u2014 Extrude Any SVG Into a 3D Model",
+      "metaDescription": "Turn any SVG into an extruded 3D model with bevels, materials and lighting. Tune it in the browser and export the scene as a prompt or HTML.",
+      "inputs": [
+        "svg"
+      ],
+      "outputs": [
+        "model3d",
+        "prompt",
+        "html"
+      ],
+      "params": [
+        {
+          "kind": "range",
+          "key": "depth",
+          "label": "Extrusion depth",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "value": 60,
+          "unit": "px"
+        },
+        {
+          "kind": "range",
+          "key": "bevel",
+          "label": "Bevel",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "value": 4,
+          "unit": "px"
+        },
+        {
+          "kind": "select",
+          "key": "material",
+          "label": "Material",
+          "options": [
+            "Brushed metal",
+            "Frosted glass",
+            "Matte plastic",
+            "Liquid chrome",
+            "Clay"
+          ],
+          "value": "Liquid chrome"
+        },
+        {
+          "kind": "select",
+          "key": "lighting",
+          "label": "Lighting",
+          "options": [
+            "Studio three-point",
+            "Rim + fill",
+            "Single key",
+            "Overcast dome"
+          ],
+          "value": "Rim + fill"
+        },
+        {
+          "kind": "toggle",
+          "key": "spin",
+          "label": "Idle rotation",
+          "value": true
+        }
+      ],
+      "prompt": "Build a Three.js scene that extrudes the supplied SVG path into a 3D mesh.\n\nGeometry: extrude to {{depth}} with a {{bevel}} bevel, smooth normals.\nMaterial: {{material}}, physically based, subtle roughness variation.\nLighting: {{lighting}}, soft shadows, neutral environment.\nMotion: {{spin}} idle rotation on Y.\n\nRender at device pixel ratio, resize with the container, and pause the loop when off-screen.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [
+        "bevel",
+        "depth",
+        "lighting",
+        "material",
+        "spin"
+      ],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "svg_to_3d",
+        "module": 845033,
+        "loader_chunks": [
+          "10dc8juhg265h.js"
+        ],
+        "loader_chunks_downloaded": [
+          "10dc8juhg265h.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": null
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/svg-to-3d",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/svg-to-3d-film-v3-poster.webp",
+          "local": "tools/assets/svg-to-3d/svg-to-3d-film-v3-poster.webp",
+          "bytes": 18752,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/svg-to-3d-film-v3-sm.mp4",
+          "local": "tools/assets/svg-to-3d/svg-to-3d-film-v3-sm.mp4",
+          "bytes": 894290,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/svg-to-3d-film-v3.mp4",
+          "local": null,
+          "bytes": 2272960,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2272960",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/svg-to-3d/opengraph-image",
+          "local": "tools/assets/svg-to-3d/svg-to-3d-opengraph.png",
+          "bytes": 311204,
+          "content_type": "image/png"
+        }
+      }
+    },
+    {
+      "slug": "orb-studio",
+      "id": "orb-studio",
+      "title": "Orb Studio",
+      "title_meta": "Orb Studio",
+      "category": "tools",
+      "family": "3d",
+      "tags": [
+        "3d",
+        "interaction"
+      ],
+      "tier": "unlimited_plus",
+      "badge": null,
+      "createdAt": null,
+      "stack": [
+        "Next.js (Turbopack client chunks)",
+        "React"
+      ],
+      "tone": null,
+      "mood": null,
+      "description": "Tune a voice-reactive WebGL orb, then copy the prompt that ships it.",
+      "lede": "A glass sphere with a galaxy inside that reacts to a voice. Pick a structure, recolour it, dial in the motion and audio response, drive it through six product states, test it against your microphone, then copy the prompt that rebuilds it.",
+      "metaTitle": "Orb Studio \u2014 Voice-Reactive Orb Generator",
+      "metaDescription": "Design a voice-reactive WebGL orb \u2014 structure, colour, motion and six product states \u2014 test it on your microphone and copy the prompt that rebuilds it.",
+      "inputs": [],
+      "outputs": [
+        "html",
+        "prompt"
+      ],
+      "params": [
+        {
+          "kind": "select",
+          "key": "state",
+          "label": "State",
+          "options": [
+            "Idle",
+            "Listening",
+            "Thinking",
+            "Speaking",
+            "Success",
+            "Error"
+          ],
+          "value": "Idle"
+        },
+        {
+          "kind": "select",
+          "key": "quality",
+          "label": "Quality",
+          "options": [
+            "Low",
+            "Balanced",
+            "High"
+          ],
+          "value": "Balanced"
+        },
+        {
+          "kind": "range",
+          "key": "intensity",
+          "label": "Intensity",
+          "min": 0.25,
+          "max": 2,
+          "step": 0.05,
+          "value": 0.95
+        },
+        {
+          "kind": "range",
+          "key": "glow",
+          "label": "Glow",
+          "min": 0,
+          "max": 2,
+          "step": 0.05,
+          "value": 0.9
+        },
+        {
+          "kind": "range",
+          "key": "size",
+          "label": "Size",
+          "min": 96,
+          "max": 420,
+          "step": 4,
+          "value": 264,
+          "unit": "px"
+        }
+      ],
+      "prompt": "Add a voice-reactive WebGL orb using the `orbloom` npm package (one canvas, one fullscreen shader, no runtime deps). Install and wrap it \u2014 do not reimplement it. Import it client-only (the controller touches document in its constructor), create it once with createOrb and destroy on unmount, and push theme/state/quality changes through setTheme/setState/setQuality. Resolve the theme with createOrbTheme, drive the ambient float from theme.ambientMotion, handle a denied microphone, and fall back to the static gradient when WebGL is absent.",
+      "prompt_verbatim": true,
+      "prompt_placeholders": [],
+      "prompt_source": "TOOL_META.promptTemplate (verbatim, extracted offline from live chunk https://www.getlayers.ai/_next/static/chunks/0c8jvof95bs.z.js, turbopack module 180495)",
+      "prompt_builder": {
+        "kind": "orb_studio",
+        "module": 688944,
+        "loader_chunks": [
+          "15xilzz02pb4p.js"
+        ],
+        "loader_chunks_downloaded": [
+          "15xilzz02pb4p.js"
+        ],
+        "has_builder": true,
+        "note": null,
+        "base_prompt_candidates": [],
+        "builder_base_prompt": "Render at diameter ${e.size}px (set \\`--orb-diameter: ${e.size}px\\` on \\`.orb-motion\\`) with quality \\`${e.quality}\\` (balanced is the right default for a UI orb \u2014 high is for a hero placement), via \\`createOrb(canvas, { theme, quality: ${JSON.stringify(e.quality)}, state: ${JSON.stringify(e.state)}, reducedMotion: \"user\" })\\`.",
+        "builder_chunk": "15xilzz02pb4p.js"
+      },
+      "version": "v3",
+      "http_status": {
+        "page": 200,
+        "poster": 200,
+        "preview_video_sm": 200,
+        "film_video": 206,
+        "opengraph": 200
+      },
+      "assets": {
+        "page_url": "https://www.getlayers.ai/tools/orb-studio",
+        "poster": {
+          "url": "https://www.getlayers.ai/tool-previews/orb-studio-film-v3-poster.webp",
+          "local": "tools/assets/orb-studio/orb-studio-film-v3-poster.webp",
+          "bytes": 22612,
+          "content_type": "image/webp"
+        },
+        "preview_video_sm": {
+          "url": "https://www.getlayers.ai/tool-previews/orb-studio-film-v3-sm.mp4",
+          "local": "tools/assets/orb-studio/orb-studio-film-v3-sm.mp4",
+          "bytes": 924388,
+          "content_type": "video/mp4"
+        },
+        "film_video": {
+          "url": "https://www.getlayers.ai/tool-previews/orb-studio-film-v3.mp4",
+          "local": null,
+          "bytes": 2425888,
+          "http_status": 206,
+          "content_range": "bytes 0-0/2425888",
+          "note": "HTTP status + total size probe (Range bytes=0-0); not downloaded here (bulk video download = goal #48)"
+        },
+        "opengraph": {
+          "url": "https://www.getlayers.ai/tools/orb-studio/opengraph-image",
+          "local": "tools/assets/orb-studio/orb-studio-opengraph.png",
+          "bytes": 380756,
+          "content_type": "image/png"
+        }
+      }
+    }
+  ],
+  "field_mapping": {
+    "title": "listing tile title (live /tools page); title_meta = TOOL_META.name",
+    "tags": "TOOL_META.kinds",
+    "description": "TOOL_META.blurb (TOOL_META has no separate description field for tools)",
+    "createdAt": "TOOL_META.publishedAt",
+    "tier": "TOOL_META.tier verbatim (free|unlimited|unlimited_plus|full_stack)",
+    "stack": "not defined for tools in TOOL_META (stack/tone/mood are layer-category fields: templates/3d/sections/backgrounds); the observed runtime for every tool page is Next.js with Turbopack client chunks, recorded in stack",
+    "tone": "null - not present in tools TOOL_META",
+    "mood": "null - not present in tools TOOL_META",
+    "prompt": "TOOL_META.promptTemplate verbatim, with {{param}} placeholders listed separately",
+    "http_status": "measured GET status per asset + /tools/<slug> page"
+  },
+  "gating_evidence": {
+    "canAccessLayerPrompt_source": "js/0c0b40ji5qxly.js: canAccessLayerPrompt(e,t,n){ ... \"Free\"===e.tier || ... } - for category!==\"background\"/\"gradient\" the gate is simply \"Free\"===e.tier||isSubscriber(...)",
+    "isPromptQuotaCategory": "js/0c0b40ji5qxly.js: isPromptQuotaCategory = template|3d_scene|section|gradient  => tools are NOT a prompt-quota category at all",
+    "anon_grant": "js/0apzaty62jez3.js: anonGrantsLeftToday/markAnonGrantUsed backed only by localStorage keys gl-anon-last-copy / gl-anon-last-download / gl-anon-last-source (client-side bookkeeping, no server gate for tools)",
+    "conclusion": "no server-side gate exists for the tools category: the prompt arrives in the public client chunk and the tier only drives UI/upsell copy"
+  }
+}
